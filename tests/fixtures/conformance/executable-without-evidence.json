@@ -1,0 +1,10 @@
+{
+  "id": "synthetic-host",
+  "name": "Synthetic Host",
+  "classification": "executable_verified",
+  "distribution": {"mechanism": "synthetic local package", "official_source_urls": []},
+  "support_model": "Synthetic fixture only.",
+  "local_requirements": [],
+  "known_limits": [],
+  "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+}

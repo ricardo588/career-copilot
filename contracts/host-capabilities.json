@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "purpose": "Canonical offline classification for host portability. Markdown readability alone is never executable support.",
+  "support_taxonomy": [
+    "executable_verified",
+    "package_compatible_pending",
+    "native_adapter_required",
+    "guide_only",
+    "not_prioritized"
+  ],
+  "hosts": [
+    {
+      "id": "hermes-agent",
+      "name": "Hermes Agent",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "repository portable Agent Plugins v1 package; catalog admission is not implied", "official_source_urls": []},
+      "support_model": "Portable skill package is present locally; lifecycle conformance has not been run in a clean Hermes installation for this contract.",
+      "local_requirements": ["local checkout", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
+      "known_limits": ["The repository doctor validates the package only, not marketplace admission.", "No Phase 0 lifecycle evidence upgrades this entry to executable_verified."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "local skill adapter in .claude/skills/career-copilot", "official_source_urls": ["https://docs.anthropic.com/en/docs/claude-code/plugins"]},
+      "support_model": "A local skill adapter exists, but clean install and lifecycle conformance are pending.",
+      "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
+      "known_limits": ["Markdown compatibility alone is not executable support.", "No Claude Code adapter lifecycle was run by Phase 0."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "local skill adapter in .openclaw/skills/career-copilot", "official_source_urls": ["https://docs.openclaw.ai/clawhub"]},
+      "support_model": "A local skill adapter exists, but clean install and lifecycle conformance are pending.",
+      "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
+      "known_limits": ["No ClawHub publication or admission is implied.", "No OpenClaw lifecycle was run by Phase 0."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "classification": "guide_only",
+      "distribution": {"mechanism": "repository guidance at agent-adapters/chatgpt/INSTRUCTIONS.md", "official_source_urls": []},
+      "support_model": "Guidance may explain the workflow but must not claim local script execution or access to a private workspace.",
+      "local_requirements": [],
+      "known_limits": ["No executable local-workspace support is claimed by default."],
+      "conformance": {"lifecycle_status": "not_applicable", "evidence": {}}
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "unverified; no adapter or marketplace submission in this repository", "official_source_urls": []},
+      "support_model": "Documentary classification only; a minimal adapter and clean lifecycle evidence are required before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No marketplace compatibility is asserted."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "codex-chatgpt-plugins",
+      "name": "Codex/ChatGPT Plugins",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "unverified compatibility with the repository portable package", "official_source_urls": ["https://developers.openai.com/codex/plugins"]},
+      "support_model": "Documentary classification only; sandboxed local lifecycle evidence is required before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No plugin installation, marketplace listing, or ChatGPT local execution is claimed."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "unverified native marketplace/package layout", "official_source_urls": ["https://docs.github.com/en/copilot/concepts/customizations/plugins"]},
+      "support_model": "Documentary classification only; a minimal adapter and clean lifecycle evidence are required before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No Copilot package, hook, or marketplace submission exists in this phase."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "google-antigravity",
+      "name": "Google Antigravity",
+      "classification": "package_compatible_pending",
+      "distribution": {"mechanism": "unverified; no adapter or marketplace submission in this repository", "official_source_urls": []},
+      "support_model": "Documentary classification only; adapter and lifecycle evidence are required before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No compatibility or distribution channel is asserted."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "classification": "native_adapter_required",
+      "distribution": {"mechanism": "native extension work is required before any distribution claim", "official_source_urls": ["https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md"]},
+      "support_model": "Requires a host-native adapter and lifecycle evidence before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No native extension is implemented or published."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "grok-cli",
+      "name": "Grok CLI",
+      "classification": "not_prioritized",
+      "distribution": {"mechanism": "not evaluated for distribution", "official_source_urls": []},
+      "support_model": "No executable support is planned in this phase.",
+      "local_requirements": [],
+      "known_limits": ["No marketplace or plugin compatibility is asserted."],
+      "conformance": {"lifecycle_status": "not_applicable", "evidence": {}}
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "classification": "native_adapter_required",
+      "distribution": {"mechanism": "native adapter investigation is required", "official_source_urls": []},
+      "support_model": "Requires a host-native adapter and lifecycle evidence before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No Cline adapter or marketplace submission exists."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "roo-code",
+      "name": "Roo Code",
+      "classification": "native_adapter_required",
+      "distribution": {"mechanism": "native adapter investigation is required", "official_source_urls": []},
+      "support_model": "Requires a host-native adapter and lifecycle evidence before executable support.",
+      "local_requirements": ["private workspace outside the checkout and Git repositories", "safe local Python execution"],
+      "known_limits": ["No Roo Code adapter or marketplace submission exists."],
+      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+    },
+    {
+      "id": "muse-code",
+      "name": "Muse Code",
+      "classification": "not_prioritized",
+      "distribution": {"mechanism": "not evaluated for distribution", "official_source_urls": []},
+      "support_model": "No executable support is planned in this phase.",
+      "local_requirements": [],
+      "known_limits": ["No marketplace or plugin compatibility is asserted."],
+      "conformance": {"lifecycle_status": "not_applicable", "evidence": {}}
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "classification": "not_prioritized",
+      "distribution": {"mechanism": "not evaluated for distribution", "official_source_urls": []},
+      "support_model": "No executable support is planned in this phase.",
+      "local_requirements": [],
+      "known_limits": ["No package registry or marketplace compatibility is asserted."],
+      "conformance": {"lifecycle_status": "not_applicable", "evidence": {}}
+    }
+  ]
+}

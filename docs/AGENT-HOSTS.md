@@ -2,33 +2,36 @@
 
 Versión en español: [docs/es/AGENT-HOSTS.md](es/AGENT-HOSTS.md).
 
-Career Copilot is a local-first workflow package, not a single-agent product. Its portable core is `skills/career-copilot/`: a `SKILL.md`, deterministic Python scripts, references, templates and synthetic examples. It contains no candidate data, credentials or host-specific profile state.
+Career Copilot is local-first. Its canonical portable core is `skills/career-copilot/`: a `SKILL.md`, deterministic Python scripts, references, templates and synthetic examples. It contains no candidate data, credentials or host-profile state.
 
-## Supported hosts in v0.12.1
+## Canonical matrix
 
-| Host | Support | Entry point |
-| --- | --- | --- |
-| Hermes Agent | Executable adapter | `distribution.yaml`, `install.sh` and `Install_Career_Copilot.command` |
-| Claude Code | Executable skill adapter | `.claude/skills/career-copilot/SKILL.md` |
-| OpenClaw | Executable skill adapter | `.openclaw/skills/career-copilot/SKILL.md` |
-| ChatGPT | Guidance only | `agent-adapters/chatgpt/INSTRUCTIONS.md` |
+`contracts/host-capabilities.json` is the versioned, offline source of truth for host classification. It intentionally uses JSON rather than YAML so the repository can validate it with the Python standard library and no new dependency. Read [the host contract](../contracts/host-contract.md) before changing it.
 
-The Claude Code and OpenClaw adapters point to the same portable core. They do not create a profile, install dependencies, obtain credentials or grant external-action permission.
+The Phase 0 matrix classifies Hermes Agent, Claude Code, OpenClaw, ChatGPT, Cursor, Codex/ChatGPT Plugins, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code and OpenCode. It records only documented distribution mechanisms and official URLs where this repository has an applicable source. An empty source list is uncertainty, not confirmation.
 
-## Use with an executable local host
+The classifications mean:
 
-1. Clone the repository and use the host's documented local-skill discovery method.
-2. Ensure Python 3.11+ is available to the host if it will execute the scripts.
-3. Create a private workspace outside the clone and every Git repository.
-4. Read `skills/career-copilot/SKILL.md` before operating. Run only the workflow that the user explicitly requested.
-5. Pass explicit paths below the private workspace. Default to `draft_only`; do not perform an external action without the required current authorization.
+- `executable_verified`: a real adapter passed the contract's clean local lifecycle evidence. Markdown readability is never enough.
+- `package_compatible_pending`: a package/format might work, but clean install, discovery, synthetic operation and removal are not proven.
+- `native_adapter_required`: an adapter/layout must be built before a host can be tested.
+- `guide_only`: instructions may explain the workflow but cannot claim local execution or private-workspace access.
+- `not_prioritized`: no compatibility or support commitment.
 
-The Python scripts are host-neutral, but a host is not automatically supported merely because it can read Markdown. It must preserve the private-workspace and explicit-action boundaries and must be able to execute local Python safely.
+Phase 0 currently has no `executable_verified` entry. Existing local Hermes, Claude Code and OpenClaw artifacts remain available for their documented use, but this phase does not treat them as lifecycle-verified cross-host support.
 
-## ChatGPT boundary
+## How to update the matrix
 
-The ChatGPT package explains the workflow and can prepare reviewable instructions. It does not have access to a local workspace or terminal by default and must not claim that it ran a script, checked a vacancy, updated a tracker, sent a message or submitted an application. Use a supported executable local host for those steps.
+1. Do not promote a host for Markdown compatibility alone.
+2. Add only official URLs that support the stated distribution fact; leave uncertain facts pending.
+3. Keep local requirements and known limits explicit.
+4. Before using `executable_verified`, implement a thin adapter and attach reviewable evidence for every [contract criterion](../contracts/host-contract.md#executable-gate-and-evidence), including a real local lifecycle result.
+5. Run `python3 scripts/validate_bundle.py` and `python3 -m unittest discover -s tests -v`. The shared synthetic suite validates the contract; it does not pretend uninstalled hosts were tested.
 
-## Hermes-specific distribution
+Marketplace text in the matrix is documentation, not a publication, listing, account, submission or admission. Phase 0 adds no host runtime, MCP, hooks, network, telemetry, dependency, permission or adapter.
 
-Hermes remains a supported optional adapter. Its profile installer, commands and troubleshooting guidance are documented in [INSTALL.md](INSTALL.md), [QUICKSTART.md](QUICKSTART.md) and [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Those commands do not apply to Claude Code, OpenClaw or ChatGPT.
+## Local-host boundary
+
+Any future executable local host must use Python 3.11+ for the core scripts and a private workspace outside the checkout and every Git repository. It must begin in `draft_only` and require current, exact human authorization before an external action. Removing a host package must not remove that external private workspace.
+
+ChatGPT remains guide-only by default: it can prepare reviewable instructions but must not claim it ran a local script, accessed a private workspace, checked a vacancy, updated a tracker, sent a message or submitted an application.

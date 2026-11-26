@@ -111,6 +111,10 @@ REQUIRED = [
     "docs/es/ROADMAP-0.14.0.md",
     "docs/AGENT-HOSTS.md",
     "docs/es/AGENT-HOSTS.md",
+    "contracts/host-capabilities.json",
+    "contracts/conformance.py",
+    "contracts/host-contract.md",
+    "contracts/host-contract.es.md",
     ".claude/skills/career-copilot/SKILL.md",
     ".openclaw/skills/career-copilot/SKILL.md",
     "agent-adapters/chatgpt/INSTRUCTIONS.md",
@@ -155,12 +159,27 @@ DOC_LINK_PAIRS = [
     ("cron/README.md", "cron/README.es.md", "README.es.md"),
 ]
 
+CONTRACT_DOC_LINK_PAIRS = [
+    ("contracts/host-contract.md", "contracts/host-contract.es.md", "host-contract.es.md", "host-contract.md"),
+]
+
 
 def load_privacy_module():
     module_path = ROOT / "skills/career-copilot/scripts/privacy_scan.py"
     spec = importlib.util.spec_from_file_location("career_privacy_scan", module_path)
     if spec is None or spec.loader is None:
         raise RuntimeError("unable to load privacy scanner")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_host_conformance_module():
+    module_path = ROOT / "contracts/conformance.py"
+    spec = importlib.util.spec_from_file_location("host_conformance", module_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("unable to load host conformance module")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -217,6 +236,17 @@ def main() -> int:
 
     errors.extend(validate_frontmatter(ROOT / "skills/career-copilot/SKILL.md"))
 
+    try:
+        matrix = json.loads((ROOT / "contracts/host-capabilities.json").read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"host-capabilities.json is not valid JSON: {exc}")
+    else:
+        conformance = load_host_conformance_module()
+        errors.extend(
+            f"host capabilities: {error}"
+            for error in conformance.validate_matrix(matrix, conformance.REQUIRED_HOST_IDS)
+        )
+
     for source_rel, spanish_rel, spanish_link in DOC_LINK_PAIRS:
         source = (ROOT / source_rel).read_text(encoding="utf-8")
         spanish = (ROOT / spanish_rel).read_text(encoding="utf-8")
@@ -236,6 +266,14 @@ def main() -> int:
             expected_back_link = "README.md"
         if expected_back_link not in spanish:
             errors.append(f"missing English link in {spanish_rel}: {expected_back_link}")
+
+    for source_rel, spanish_rel, spanish_link, english_link in CONTRACT_DOC_LINK_PAIRS:
+        source = (ROOT / source_rel).read_text(encoding="utf-8")
+        spanish = (ROOT / spanish_rel).read_text(encoding="utf-8")
+        if spanish_link not in source:
+            errors.append(f"missing Spanish link in {source_rel}: {spanish_link}")
+        if english_link not in spanish:
+            errors.append(f"missing English link in {spanish_rel}: {english_link}")
 
     privacy = load_privacy_module()
     for finding in privacy.scan(ROOT):
