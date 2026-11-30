@@ -34,6 +34,14 @@ claude plugin list
 
 Retirar el plugin debe borrar sólo la copia instalada por Claude. Mantén el workspace del usuario externo al marketplace, checkout y repositorios Git; retirar el plugin no debe borrarlo.
 
-## Límite real
+## Lifecycle local verificado
 
-Esta máquina reporta `claude: command not found`. Por ello, Fase 1 completó sólo la preparación estructural local: no ejecutó `claude plugin validate`, add marketplace, install, discover, disable ni remove. Claude Code permanece `package_compatible_pending` en la matriz. No se usó Claude CLI, gestor de paquetes, solicitud de red, cuenta, login, envío al directorio de Anthropic ni publicación.
+Con Claude Code `2.1.326`, ahora pasa el lifecycle desechable:
+
+```bash
+python3 scripts/claude_lifecycle.py
+```
+
+Construye y valida el marketplace local, lo agrega a un `CLAUDE_CONFIG_DIR` desechable, instala y descubre `career-copilot@career-copilot-local`, ejecuta la demo sintética desde el núcleo **instalado**, lo deshabilita/elimina, retira el marketplace y comprueba que sobrevive el workspace privado externo sintético. `claude plugin details` reporta un skill y cero hooks, servidores MCP o servidores LSP.
+
+El lifecycle no usa cuenta Claude, login, configuración de proveedor, envío al directorio de Anthropic ni Marketplace público. El paquete es `executable_verified` sólo para este lifecycle local probado; no implica listado público ni autorización de publicación.

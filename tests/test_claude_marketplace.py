@@ -34,7 +34,9 @@ class ClaudeMarketplaceBuilderTests(unittest.TestCase):
                 (output / "plugins" / "career-copilot" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
             )
             self.assertEqual("career-copilot-local", marketplace["name"])
+            self.assertTrue(marketplace["description"])
             self.assertEqual("Career Copilot contributors", marketplace["owner"]["name"])
+            self.assertEqual("Career Copilot contributors", manifest["author"]["name"])
             self.assertEqual("career-copilot", marketplace["plugins"][0]["name"])
             self.assertEqual("./plugins/career-copilot", marketplace["plugins"][0]["source"])
             self.assertNotIn("..", Path(marketplace["plugins"][0]["source"]).parts)
@@ -43,6 +45,16 @@ class ClaudeMarketplaceBuilderTests(unittest.TestCase):
             self.assertFalse(builder.FORBIDDEN_MANIFEST_KEYS.intersection(manifest))
             copied = output / "plugins" / "career-copilot" / "skills" / "career-copilot"
             self.assertEqual(tree_hashes(CORE), tree_hashes(copied))
+
+    def test_ignores_generated_python_cache_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "core"
+            cache = source / "scripts" / "__pycache__"
+            cache.mkdir(parents=True)
+            (source / "SKILL.md").write_text("synthetic skill\n", encoding="utf-8")
+            (cache / "synthetic.pyc").write_bytes(b"not a distributed file")
+            files = builder.source_files(source)
+            self.assertEqual([source / "SKILL.md"], files)
 
     def test_refuses_output_inside_the_repository(self) -> None:
         with self.assertRaisesRegex(ValueError, "outside the repository"):

@@ -20,9 +20,9 @@ Las clasificaciones significan:
 
 Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su ciclo real local `file://` de install, enable/discover, operación sintética de la copia instalada, disable y remove en un `HERMES_HOME` desechable, y comprueba que sobrevivió un workspace externo sintético. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
 
-Claude Code permanece `package_compatible_pending`: `scripts/build_claude_marketplace.py` crea y comprueba con SHA-256 un marketplace local sólo-skill, pero esta máquina no tiene ejecutable `claude`. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
+Claude Code es `executable_verified`: `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace local sólo-skill, después lo valida, instala, descubre, ejecuta la demo sintética desde el núcleo instalado, lo deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. El lifecycle comprueba un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
 
-OpenClaw permanece `package_compatible_pending`: su source canónico es `skills/career-copilot/`, pero el CLI 2026.5.18 instalado documenta sólo un instalador por slug de ClawHub. `scripts/openclaw_lifecycle.py` captura ese límite sin intentar una instalación de red. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
+OpenClaw permanece `package_compatible_pending`: su source canónico es `skills/career-copilot/`, pero el CLI 2026.5.18 instalado rechaza el source local documentado como `Invalid skill slug` antes de acceder a red/ClawHub. `scripts/openclaw_lifecycle.py` captura ese límite en estado desechable. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
 
 ## Cómo actualizar la matriz
 

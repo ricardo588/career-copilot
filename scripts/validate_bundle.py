@@ -120,6 +120,7 @@ REQUIRED = [
     "contracts/host-contract.md",
     "contracts/host-contract.es.md",
     "scripts/build_claude_marketplace.py",
+    "scripts/claude_lifecycle.py",
     "scripts/hermes_lifecycle.py",
     "scripts/openclaw_lifecycle.py",
     ".claude/skills/career-copilot/SKILL.md",

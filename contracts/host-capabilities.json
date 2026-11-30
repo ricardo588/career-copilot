@@ -38,12 +38,23 @@
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "classification": "package_compatible_pending",
-      "distribution": {"mechanism": "stdlib local marketplace builder at scripts/build_claude_marketplace.py", "official_source_urls": ["https://docs.anthropic.com/en/docs/claude-code/plugins"]},
-      "support_model": "A local skill-only marketplace can be generated and hash-validated from the canonical core, but clean CLI lifecycle conformance is pending.",
-      "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
-      "known_limits": ["Markdown compatibility alone is not executable support.", "claude: command not found on the local verification machine; no Claude lifecycle was run."],
-      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+      "classification": "executable_verified",
+      "distribution": {"mechanism": "stdlib local marketplace builder and local Claude CLI lifecycle at scripts/build_claude_marketplace.py and scripts/claude_lifecycle.py", "official_source_urls": ["https://docs.anthropic.com/en/docs/claude-code/plugins"]},
+      "support_model": "A generated skill-only local marketplace passed clean Claude CLI lifecycle conformance from the canonical core.",
+      "local_requirements": ["Claude Code CLI", "local checkout", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
+      "known_limits": ["Markdown compatibility alone is not executable support.", "No Anthropic directory submission, account login, provider configuration, or public marketplace publication is implied."],
+      "conformance": {
+        "lifecycle_status": "passed",
+        "lifecycle": {"install": "scripts/claude_lifecycle.py validates and adds a generated local marketplace, then installs the plugin.", "discover": "scripts/claude_lifecycle.py checks `claude plugin list` and `claude plugin details`, which reports exactly one skill and zero hooks/MCP/LSP servers.", "synthetic_operation": "scripts/claude_lifecycle.py runs the installed-core synthetic demo and requires zero external actions and no network execution.", "remove": "scripts/claude_lifecycle.py disables, uninstalls, removes the marketplace and requires an empty plugin list."},
+        "evidence": {
+          "private_workspace_outside_git": "scripts/claude_lifecycle.py creates a synthetic workspace outside both checkout and disposable CLAUDE_CONFIG_DIR.",
+          "draft_only_default": "The installed canonical core retains its draft_only workflow policy and the lifecycle performs only its synthetic demo.",
+          "exact_human_authorization": "The lifecycle performs no external action; canonical policy requires current exact authorization before any such action.",
+          "no_private_distribution_data": "The marketplace builder copies only the canonical core, hash-checks it and rejects private/runtime paths; lifecycle uses synthetic data only.",
+          "no_implicit_first_use": "The local generated marketplace lifecycle does not configure a provider, log in, contact Anthropic or execute an external action.",
+          "removal_preserves_workspace": "scripts/claude_lifecycle.py verifies the synthetic external workspace sentinel after disable, uninstall and marketplace removal."
+        }
+      }
     },
     {
       "id": "openclaw",

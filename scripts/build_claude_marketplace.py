@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "skills" / "career-copilot"
 PLUGIN_NAME = "career-copilot"
-FORBIDDEN_PARTS = frozenset({".git", ".env", "__pycache__", "auth.json", "memories", "sessions", "state.db", "local"})
+FORBIDDEN_PARTS = frozenset({".git", ".env", "auth.json", "memories", "sessions", "state.db", "local"})
+SKIPPED_DIRECTORIES = frozenset({"__pycache__", ".pytest_cache"})
 FORBIDDEN_MANIFEST_KEYS = frozenset(
     {"capabilities", "config_schema", "requires_env", "telemetry", "tools", "hooks", "middleware", "mcp", "lifecycle", "cron"}
 )
@@ -40,6 +41,8 @@ def source_files(source: Path) -> list[Path]:
         retained_dirs: list[str] = []
         for name in dirs:
             candidate = current_path / name
+            if name in SKIPPED_DIRECTORIES:
+                continue
             if name in FORBIDDEN_PARTS:
                 raise ValueError(f"refusing forbidden source directory: {candidate}")
             if candidate.is_symlink():
@@ -86,6 +89,7 @@ def build(output: Path) -> Path:
             "name": PLUGIN_NAME,
             "version": "0.16.0",
             "description": "Private, reviewable job-search skill with draft-only defaults.",
+            "author": {"name": "Career Copilot contributors"},
         }
         if FORBIDDEN_MANIFEST_KEYS.intersection(plugin_manifest):
             raise ValueError("plugin manifest declares prohibited capabilities")
@@ -95,6 +99,7 @@ def build(output: Path) -> Path:
 
         marketplace = {
             "name": "career-copilot-local",
+            "description": "Local, reviewable Career Copilot skill-only plugin package.",
             "owner": {"name": "Career Copilot contributors"},
             "plugins": [
                 {
