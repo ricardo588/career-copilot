@@ -5,7 +5,7 @@ description: Run Career Copilot from a private local workspace.
 
 # Career Copilot
 
-Use the portable core in this repository at `skills/career-copilot/`. Read its `SKILL.md` and the minimum linked reference needed for the task before operating.
+This is a legacy checkout pointer, not a self-contained OpenClaw package. The installable source is the canonical `skills/career-copilot/` directory. Read its `SKILL.md` and the minimum linked reference needed for the task before operating.
 
 ## Boundaries
 

@@ -12,31 +12,47 @@
     {
       "id": "hermes-agent",
       "name": "Hermes Agent",
-      "classification": "package_compatible_pending",
+      "classification": "executable_verified",
       "distribution": {"mechanism": "repository portable Agent Plugins v1 package; catalog admission is not implied", "official_source_urls": []},
-      "support_model": "Portable skill package is present locally; lifecycle conformance has not been run in a clean Hermes installation for this contract.",
+      "support_model": "Portable Agent Plugins v1 package passed a local file:// lifecycle in disposable HERMES_HOME state, including installed-core synthetic operation and removal.",
       "local_requirements": ["local checkout", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
-      "known_limits": ["The repository doctor validates the package only, not marketplace admission.", "No Phase 0 lifecycle evidence upgrades this entry to executable_verified."],
-      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+      "known_limits": ["The repository doctor validates the package only, not marketplace admission.", "Evidence is local and uses a disposable HERMES_HOME; it does not imply catalog admission or a configured provider."],
+      "conformance": {
+        "lifecycle_status": "passed",
+        "lifecycle": {
+          "install": "scripts/hermes_lifecycle.py executes hermes plugins install file://<checkout> --no-enable in a disposable HERMES_HOME.",
+          "discover": "scripts/hermes_lifecycle.py verifies disabled and enabled plugin listings after enable without tool override.",
+          "synthetic_operation": "scripts/hermes_lifecycle.py runs the installed copy's run_synthetic_demo.py and checks external_actions=0 and network_executed=false.",
+          "remove": "scripts/hermes_lifecycle.py disables, removes, and verifies an empty user-plugin listing."
+        },
+        "evidence": {
+          "private_workspace_outside_git": "scripts/hermes_lifecycle.py creates a synthetic private workspace outside the checkout and disposable HERMES_HOME.",
+          "draft_only_default": "Installed canonical SKILL.md retains career_copilot.external_action_mode default draft_only; synthetic operation reports zero external actions.",
+          "exact_human_authorization": "Installed canonical SKILL.md requires explicit approval for each external action; the lifecycle performs none.",
+          "no_private_distribution_data": "The lifecycle uses only repository synthetic fixtures and a synthetic external sentinel; no candidate data is copied into the package.",
+          "no_implicit_first_use": "Install/enable does not configure a provider or execute an external action; the only operation is the explicit local synthetic demo.",
+          "removal_preserves_workspace": "scripts/hermes_lifecycle.py verifies the external synthetic workspace sentinel after plugin removal."
+        }
+      }
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
       "classification": "package_compatible_pending",
-      "distribution": {"mechanism": "local skill adapter in .claude/skills/career-copilot", "official_source_urls": ["https://docs.anthropic.com/en/docs/claude-code/plugins"]},
-      "support_model": "A local skill adapter exists, but clean install and lifecycle conformance are pending.",
+      "distribution": {"mechanism": "stdlib local marketplace builder at scripts/build_claude_marketplace.py", "official_source_urls": ["https://docs.anthropic.com/en/docs/claude-code/plugins"]},
+      "support_model": "A local skill-only marketplace can be generated and hash-validated from the canonical core, but clean CLI lifecycle conformance is pending.",
       "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
-      "known_limits": ["Markdown compatibility alone is not executable support.", "No Claude Code adapter lifecycle was run by Phase 0."],
+      "known_limits": ["Markdown compatibility alone is not executable support.", "claude: command not found on the local verification machine; no Claude lifecycle was run."],
       "conformance": {"lifecycle_status": "not_run", "evidence": {}}
     },
     {
       "id": "openclaw",
       "name": "OpenClaw",
       "classification": "package_compatible_pending",
-      "distribution": {"mechanism": "local skill adapter in .openclaw/skills/career-copilot", "official_source_urls": ["https://docs.openclaw.ai/clawhub"]},
-      "support_model": "A local skill adapter exists, but clean install and lifecycle conformance are pending.",
+      "distribution": {"mechanism": "canonical skills/career-copilot source; legacy .openclaw pointer is not an install package", "official_source_urls": ["https://docs.openclaw.ai/clawhub"]},
+      "support_model": "The canonical source is structurally suitable, but clean OpenClaw local-source lifecycle conformance is pending.",
       "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
-      "known_limits": ["No ClawHub publication or admission is implied.", "No OpenClaw lifecycle was run by Phase 0."],
+      "known_limits": ["No ClawHub publication or admission is implied.", "OpenClaw 2026.5.18 rejects the documented local source `./skills/career-copilot` as `Invalid skill slug`; scripts/openclaw_lifecycle.py captures the parser-level block before network or lifecycle execution."],
       "conformance": {"lifecycle_status": "not_run", "evidence": {}}
     },
     {

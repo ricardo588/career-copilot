@@ -8,7 +8,7 @@ Career Copilot es local-first. Su núcleo portable canónico es `skills/career-c
 
 `contracts/host-capabilities.json` es la fuente de verdad versionada y offline para clasificar hosts. Usa JSON deliberadamente en vez de YAML para validarse con la librería estándar de Python, sin dependencias nuevas. Lee [el contrato de hosts](../../contracts/host-contract.es.md) antes de modificarla.
 
-La matriz de Fase 0 clasifica Hermes Agent, Claude Code, OpenClaw, ChatGPT, Cursor, Codex/ChatGPT Plugins, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code y OpenCode. Registra sólo mecanismos de distribución documentados y URLs oficiales cuando este repositorio cuenta con una fuente aplicable. Una lista vacía de fuentes es incertidumbre, no confirmación.
+La matriz de Fase 1 clasifica Hermes Agent, Claude Code, OpenClaw, ChatGPT, Cursor, Codex/ChatGPT Plugins, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code y OpenCode. Registra sólo mecanismos de distribución documentados y URLs oficiales cuando este repositorio cuenta con una fuente aplicable. Una lista vacía de fuentes es incertidumbre, no confirmación.
 
 Las clasificaciones significan:
 
@@ -18,7 +18,11 @@ Las clasificaciones significan:
 - `guide_only`: puede explicar el flujo, pero no afirmar ejecución local ni acceso al workspace privado.
 - `not_prioritized`: no hay afirmación de compatibilidad ni compromiso de soporte.
 
-La Fase 0 aún no tiene entradas `executable_verified`. Los artefactos locales existentes de Hermes, Claude Code y OpenClaw siguen disponibles para su uso documentado, pero esta fase no los trata como soporte cross-host verificado por ciclo de vida.
+Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su ciclo real local `file://` de install, enable/discover, operación sintética de la copia instalada, disable y remove en un `HERMES_HOME` desechable, y comprueba que sobrevivió un workspace externo sintético. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
+
+Claude Code permanece `package_compatible_pending`: `scripts/build_claude_marketplace.py` crea y comprueba con SHA-256 un marketplace local sólo-skill, pero esta máquina no tiene ejecutable `claude`. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
+
+OpenClaw permanece `package_compatible_pending`: su source canónico es `skills/career-copilot/`, pero el CLI 2026.5.18 instalado documenta sólo un instalador por slug de ClawHub. `scripts/openclaw_lifecycle.py` captura ese límite sin intentar una instalación de red. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
 
 ## Cómo actualizar la matriz
 
@@ -28,7 +32,7 @@ La Fase 0 aún no tiene entradas `executable_verified`. Los artefactos locales e
 4. Antes de usar `executable_verified`, implementa un adaptador delgado y adjunta evidencia revisable para cada [criterio del contrato](../../contracts/host-contract.es.md#gate-ejecutable-y-evidencia), incluido un resultado real de ciclo de vida local.
 5. Ejecuta `python3 scripts/validate_bundle.py` y `python3 -m unittest discover -s tests -v`. La suite sintética compartida valida el contrato; no finge que se probaron hosts no instalados.
 
-El texto de marketplace en la matriz es documentación, no publicación, ficha, cuenta, envío ni admisión. La Fase 0 no agrega runtime de host, MCP, hooks, red, telemetría, dependencia, permiso ni adaptador.
+El texto de marketplace en la matriz es documentación, no publicación, ficha, cuenta, envío ni admisión. La Fase 1 no agrega runtime de host, MCP, hooks, red, telemetría, dependencia, permiso, acción de cuenta ni publicación externa.
 
 ## Límite de hosts locales
 

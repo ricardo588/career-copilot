@@ -6,7 +6,7 @@
 
 Versión original en inglés: [README.md](README.md).
 
-Operaciones de búsqueda de empleo local-first y centradas en la privacidad para hosts de agentes de IA. Los artefactos locales de Hermes Agent, Claude Code y OpenClaw pueden ejecutar el núcleo portable; su estado de conformance de ciclo de vida en Fase 0 queda deliberadamente pendiente. ChatGPT cuenta con un paquete sólo de guía. Consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md).
+Operaciones de búsqueda de empleo local-first y centradas en la privacidad para hosts de agentes de IA. Hermes Agent completó una verificación local aislada de lifecycle. Claude Code tiene un generador de marketplace local comprobado por hashes, pero no evidencia local de lifecycle por falta del CLI; OpenClaw queda pendiente porque su CLI instalado sólo expone un instalador por slug de ClawHub. ChatGPT cuenta con un paquete sólo de guía. Consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md).
 
 ## Cómo ayuda Career Copilot en tu búsqueda de empleo
 

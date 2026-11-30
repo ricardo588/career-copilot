@@ -5,7 +5,7 @@ description: Run Career Copilot from a private local workspace.
 
 # Career Copilot
 
-Use the portable core in this repository at `skills/career-copilot/`. Read its `SKILL.md` and the minimum linked reference needed for the task before operating.
+This is a legacy checkout pointer, not the generated Claude Code plugin. Build the self-contained local marketplace from the canonical `skills/career-copilot/` directory with `scripts/build_claude_marketplace.py`; then read its `SKILL.md` and the minimum linked reference needed for the task before operating.
 
 ## Boundaries
 

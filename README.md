@@ -6,7 +6,7 @@
 
 Versión en español: [README.es.md](README.es.md).
 
-Privacy-first, local-first job-search operations for AI-agent hosts. Local Hermes Agent, Claude Code and OpenClaw artifacts may execute the portable core; their Phase 0 lifecycle-conformance status is intentionally pending. ChatGPT has a guidance-only package. See [agent hosts and portability](docs/AGENT-HOSTS.md).
+Privacy-first, local-first job-search operations for AI-agent hosts. Hermes Agent has completed a local isolated lifecycle verification. Claude Code has a hash-verified local marketplace builder but no local CLI lifecycle evidence; OpenClaw remains pending because its installed CLI exposes only a ClawHub-slug installer. ChatGPT has a guidance-only package. See [agent hosts and portability](docs/AGENT-HOSTS.md).
 
 ## How Career Copilot helps your job search
 
