@@ -62,7 +62,7 @@ Prefer a temporary JSON file with private permissions rather than embedding cand
 ```
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <WORKSPACE> cv-propose --json-file <PRIVATE_PROPOSAL_JSON>
 ```
 
@@ -73,7 +73,7 @@ The source path must match `documents.primary_cv`. Unsupported fields—includin
 After the user explicitly confirms the summary:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <WORKSPACE> cv-confirm \
   --overrides-json '{"profile.target_roles":["Transformation Director"]}' \
   --reject-fields-json '["profile.target_industries"]'
@@ -90,7 +90,7 @@ Changing `documents.primary_cv` clears fields still attributed to the previous C
 If local extraction cannot be completed:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <WORKSPACE> cv-skip --reason "local text extraction unavailable"
 ```
 

@@ -3,7 +3,7 @@
 Run:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/run_synthetic_demo.py --output-dir <TEMPORARY_DIRECTORY>
+python3 scripts/run_synthetic_demo.py --output-dir <TEMPORARY_DIRECTORY>
 ```
 
 The scenario uses only bundled synthetic JSON and a reserved `.test` URL. It must generate:

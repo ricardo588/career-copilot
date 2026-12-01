@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.17.0
+version: 0.18.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -32,7 +32,7 @@ Use this skill to run a structured job search from each user's private candidate
 4. Read the private profile policy when present. The onboarding-created safe default is `draft_only`; do not claim a host-injected action setting exists.
 5. If the user explicitly confirms a missing workspace path, read `references/onboarding.md` and bootstrap with:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/bootstrap_workspace.py --workspace <explicit-path>`
+   `python3 scripts/bootstrap_workspace.py --workspace <explicit-path>`
 
 6. If the user requests a locked profile, initialize/resume onboarding with `start --lock-draft-only`; when the private profile already has `external_action_mode_locked: true`, never offer a mode change.
 7. Read only the minimum private files needed for the current task.
@@ -42,7 +42,7 @@ Use this skill to run a structured job search from each user's private candidate
 
 1. Start or resume the checkpoint:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <explicit-path> start`
+   `python3 scripts/onboarding.py --workspace <explicit-path> start`
 
 2. Ask `documents.has_cv` first. If the user has a CV, read `references/cv-first-onboarding.md`, extract supported fields locally, show direct facts and inferences separately, and apply them only after explicit confirmation. Ask manually only for missing preferences and permissions.
 3. Ask one short phase at a time. Do not ask for passwords, tokens, government IDs or payment data. The default mode is `draft_only`; `confirm_each_external` requires explicit user opt-in.
@@ -51,7 +51,7 @@ Use this skill to run a structured job search from each user's private candidate
 6. Re-run `status` after each phase. Do not repeat sensitive values unnecessarily.
 7. Finalize only when `missing` is empty:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <explicit-path> finalize`
+   `python3 scripts/onboarding.py --workspace <explicit-path> finalize`
 
 7. Read back only completion status and paths unless the user asks to inspect values.
 8. Career-direction questions are optional. Preserve facts, interpretations and preferences separately; an unknown preference is never a filter and departure wording is reusable only after candidate approval.
@@ -83,36 +83,36 @@ For encrypted private-workspace backup, verification and non-destructive recover
 
 For deterministic local evaluation/tracking/brief generation, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/pipeline.py --profile <profile> --rules <rules> --vacancy <vacancy-json> --as-of <YYYY-MM-DD> [--human-path <private-json>] [--interviewer-research <private-json>] [--tracker <csv>] [--brief <md>]`
+`python3 scripts/pipeline.py --profile <profile> --rules <rules> --vacancy <vacancy-json> --as-of <YYYY-MM-DD> [--human-path <private-json>] [--interviewer-research <private-json>] [--tracker <csv>] [--brief <md>]`
 
 For a private, read-only vacancy-export import, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/vacancy_discovery.py --profile <private-profile-json> --rules <private-rules-json> --import-file <explicit-private-export.json-or-csv> --output <private-shortlist-json> --as-of <YYYY-MM-DD>`
+`python3 scripts/vacancy_discovery.py --profile <private-profile-json> --rules <private-rules-json> --import-file <explicit-private-export.json-or-csv> --output <private-shortlist-json> --as-of <YYYY-MM-DD>`
 
 This import never queries a portal, modifies a tracker or authorizes an external action.
 
 For deterministic local provider coverage guidance, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/provider_selection.py --workspace <private-workspace> --profile <private-profile-json> --rules <private-rules-json> --output <private-selection-json>`
+`python3 scripts/provider_selection.py --workspace <private-workspace> --profile <private-profile-json> --rules <private-rules-json> --output <private-selection-json>`
 
 Read `references/provider-selection.md` first. It performs no network request and never discovers a provider identifier; Greenhouse and Lever still require a separate, explicit candidate-confirmed read.
 
 
 For an explicit public, GET-only Greenhouse Job Board or Lever Postings read, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/vacancy_acquisition.py --adapter <greenhouse_public_board|lever_public_postings> --source-identifier <candidate-confirmed-id> --company <candidate-confirmed-label> --as-of <YYYY-MM-DD> --output <private-report.json>`
+`python3 scripts/vacancy_acquisition.py --adapter <greenhouse_public_board|lever_public_postings> --source-identifier <candidate-confirmed-id> --company <candidate-confirmed-label> --as-of <YYYY-MM-DD> --output <private-report.json>`
 
 Read `references/acquisition-and-actions.md` first. This command runs only when explicitly invoked; it has no credentials, application, contact or mutation path. Use `onboarding.py --workspace <explicit-path> catalog-audit --as-of <YYYY-MM-DD>` to identify local evidence entries due for human re-check without opening URLs.
 
 For a read-only overdue follow-up review, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/pipeline.py --review-tracker <csv> --as-of <YYYY-MM-DD>`
+`python3 scripts/pipeline.py --review-tracker <csv> --as-of <YYYY-MM-DD>`
 
 `follow_up_overdue` is a derived reminder only. It never changes process `status` or claims that another person failed to respond.
 
 For a local, snapshot-only Hunter process report or an explicit decision packet, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/hunter_process_review.py <report|packet> --snapshot <private-json> --mapping <private-yaml> --workspace <private-workspace> --as-of <YYYY-MM-DD> --output-json <private-json> --output-md <private-md>`
+`python3 scripts/hunter_process_review.py <report|packet> --snapshot <private-json> --mapping <private-yaml> --workspace <private-workspace> --as-of <YYYY-MM-DD> --output-json <private-json> --output-md <private-md>`
 
 Read `references/hunter-process-review.md` first. This command never accesses Sheets, the network, credentials, browsers, or external services, and never mutates its inputs, tracker, or Sheet.
 
@@ -120,25 +120,25 @@ The script supports the workflow; it does not replace current-source verificatio
 
 For deterministic story selection and evaluation/interview/CV views, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/story_bank.py --profile <profile> --stories <private-jsonl> [--vacancy <vacancy-json>] --mode <evaluation|interview|cv>`
+`python3 scripts/story_bank.py --profile <profile> --stories <private-jsonl> [--vacancy <vacancy-json>] --mode <evaluation|interview|cv>`
 
 Never copy rendered STAR/CAR/DAR wording back as a new factual source. CV mode exposes only candidate-confirmed, shareable stories.
 
 For guided private STAR capture, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/story_capture.py --input <private-capture-json>`
+`python3 scripts/story_capture.py --input <private-capture-json>`
 
 Read `references/guided-story-capture.md` first. It produces an unconfirmed review proposal only and never writes a story bank or treats an unknown as evidence.
 
 For guided private interview intake, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/interview_intake.py --input <private-interview-intake-json>`
+`python3 scripts/interview_intake.py --input <private-interview-intake-json>`
 
 Read `references/guided-interview-intake.md` first. It records confirmed logistics, hypotheses and unknowns without starting research or any external action; pass confirmed attendees only to the existing read-only interviewer-research and brief workflow.
 
 For a private LinkedIn connections export clue, use:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/linkedin_human_path_import.py --workspace <private-workspace> --export <private-connections-csv> --vacancy <private-vacancy-json>`
+`python3 scripts/linkedin_human_path_import.py --workspace <private-workspace> --export <private-connections-csv> --vacancy <private-vacancy-json>`
 
 Read `references/linkedin-human-path-import.md` first. The command is read-only and emits JSON to stdout only; its historical clues never establish identity, current employment, relationship strength, referral availability or authorization.
 
@@ -187,7 +187,7 @@ Read `references/adapters.md` before use.
 
 Run the bundled no-account demo when validating a new installation:
 
-`python3 ${HERMES_SKILL_DIR}/scripts/run_synthetic_demo.py --output-dir <temporary-directory>`
+`python3 scripts/run_synthetic_demo.py --output-dir <temporary-directory>`
 
 See `references/demo.md` for pass criteria.
 

@@ -43,7 +43,7 @@ Prefer evidence relevant to the opportunity. Do not invent numbers, certificatio
 Generate a private read-only brief:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/pipeline.py \
+python3 scripts/pipeline.py \
   --relationship-prep <PRIVATE_RELATIONSHIP_JSON> \
   [--meeting <PRIVATE_MEETING_JSON>] \
   --relationship-prep-md <PRIVATE_OUTPUT_MD>
@@ -72,7 +72,7 @@ Allowed outcomes are:
 Run:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/pipeline.py \
+python3 scripts/pipeline.py \
   --interview-debrief <PRIVATE_DEBRIEF_JSON> \
   --interview-debrief-md <PRIVATE_OUTPUT_MD>
 ```

@@ -1,10 +1,10 @@
-# Career Copilot 0.17.0 — Cumulative multi-host release
+# Career Copilot 0.18.0 — Cumulative multi-host release
 
-Spanish version: [docs/es/ROADMAP-0.17.0.md](es/ROADMAP-0.17.0.md).
+Spanish version: [docs/es/ROADMAP-0.18.0.md](es/ROADMAP-0.18.0.md).
 
 ## Release scope
 
-This cumulative release consolidates the portable marketplace package baseline with the multi-host portability work completed after `v0.16.0`.
+This cumulative release consolidates the portable marketplace package baseline with the multi-host portability work completed after `v0.18.0`.
 
 - Adds the versioned host contract and offline capability matrix for fourteen agent hosts.
 - Verifies complete disposable local lifecycles for **Hermes Agent**, **Claude Code**, and **OpenClaw**: install, host discovery, installed-core synthetic operation, and removal while preserving an external synthetic private workspace.
@@ -50,4 +50,4 @@ git diff --check
 
 ## Explicit non-claims
 
-`v0.17.0` does **not** publish to ClawHub, submit or admit an Hermes catalog entry, configure a model/provider/channel/gateway, create a user workspace, install a host runtime, or perform any candidate-facing external action. A release tag and GitHub release are repository publication only; each external marketplace or catalog action requires separate authorization and verification.
+`v0.18.0` does **not** publish to ClawHub, submit or admit an Hermes catalog entry, configure a model/provider/channel/gateway, create a user workspace, install a host runtime, or perform any candidate-facing external action. A release tag and GitHub release are repository publication only; each external marketplace or catalog action requires separate authorization and verification.

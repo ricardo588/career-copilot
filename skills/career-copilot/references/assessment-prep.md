@@ -7,7 +7,7 @@ Prepare private presentation, case or assessment materials without sending anyth
 ## Run
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/pipeline.py \
+python3 scripts/pipeline.py \
   --assessment-prep <PRIVATE_ASSESSMENT_PREP_JSON> \
   --assessment-prep-md <PRIVATE_OUTPUT_MD>
 ```

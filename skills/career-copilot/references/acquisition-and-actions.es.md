@@ -14,7 +14,7 @@ Ambos normalizadores producen la forma documentada de importación privada (`sou
 ## Ejecuta una lectura explícita
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/vacancy_acquisition.py \
+python3 scripts/vacancy_acquisition.py \
   --adapter greenhouse_public_board \
   --source-identifier <board-token-confirmado-por-la-persona> \
   --company '<etiqueta-de-empresa-confirmada-por-la-persona>' \
@@ -27,7 +27,7 @@ El comando realiza un solo `GET` saliente únicamente cuando se invoca. No recib
 ## Auditoría de frescura del catálogo
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <workspace-privado> catalog-audit \
   --as-of <YYYY-MM-DD> --max-age-days 90
 ```

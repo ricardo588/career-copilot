@@ -1,6 +1,6 @@
-# Career Copilot 0.16.0 — Portable Marketplace Plugin Release Candidate
+# Career Copilot 0.18.0 — Portable Marketplace Plugin Release Candidate
 
-Spanish version: [docs/es/ROADMAP-0.16.0.md](es/ROADMAP-0.16.0.md).
+Spanish version: [docs/es/ROADMAP-0.18.0.md](es/ROADMAP-0.18.0.md).
 
 ## Goal
 
@@ -8,7 +8,7 @@ Prepare the public repository as a portable Agent Plugins v1 package for later H
 
 ## Delivered local scope
 
-- Root `plugin.json` declares the Agent Plugins v1 schema, `career-copilot` identity, Apache-2.0 license and version `0.16.0`.
+- Root `plugin.json` declares the Agent Plugins v1 schema, `career-copilot` identity, Apache-2.0 license and version `0.18.0`.
 - The package directly reuses `skills/career-copilot/`; no duplicate skill tree was added.
 - The package is skill-only: no plugin code, tools, hooks, middleware, MCP server, service, cron, install/network hook, telemetry, secret/configuration requirement, or dependency manifest.
 - English and Spanish Marketplace documentation describes lifecycle commands, namespaces, route coexistence, privacy, optional integrations, workspace-safe removal, and the difference between local validation and catalog admission.

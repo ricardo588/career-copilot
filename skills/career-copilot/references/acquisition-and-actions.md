@@ -14,7 +14,7 @@ Both normalizers emit the documented private-import shape (`source`, `company`, 
 ## Run one explicit read
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/vacancy_acquisition.py \
+python3 scripts/vacancy_acquisition.py \
   --adapter greenhouse_public_board \
   --source-identifier <candidate-confirmed-board-token> \
   --company '<candidate-confirmed-company-label>' \
@@ -27,7 +27,7 @@ The command performs one outbound `GET` only when invoked. It has no credential 
 ## Catalog freshness audit
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <private-workspace> catalog-audit \
   --as-of <YYYY-MM-DD> --max-age-days 90
 ```

@@ -57,7 +57,7 @@ Completa los demás campos requeridos como en el ejemplo anterior.
 Crear o refrescar el registro privado:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/target_companies.py \
+python3 scripts/target_companies.py \
   --registry ~/Documents/CareerCopilot/targets/companies.json \
   --upsert ~/Documents/CareerCopilot/targets/acme-input.json \
   --as-of 2026-09-01
@@ -66,7 +66,7 @@ python3 ${HERMES_SKILL_DIR}/scripts/target_companies.py \
 Revisar frescura sin modificar el registro. Los umbrales son independientes y explícitos:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/target_companies.py \
+python3 scripts/target_companies.py \
   --registry ~/Documents/CareerCopilot/targets/companies.json \
   --review --as-of 2026-09-15 \
   --company-stale-after-days 14 \
@@ -76,7 +76,7 @@ python3 ${HERMES_SKILL_DIR}/scripts/target_companies.py \
 Archivar una empresa conservando toda la evidencia previa:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/target_companies.py \
+python3 scripts/target_companies.py \
   --registry ~/Documents/CareerCopilot/targets/companies.json \
   --archive company-<stable-id> \
   --reason "Cambio de foco declarado por la persona candidata." \

@@ -9,8 +9,8 @@ Create a candidate-owned workspace without storing personal information in the d
 Use the private workspace path explicitly supplied in the current request or confirmed with the user. The portable package has no injected workspace setting: installation or enablement never chooses or creates one. It must be outside the installed profile/distribution and outside any Git clone containing Career Copilot.
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/bootstrap_workspace.py --workspace <WORKSPACE>
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> start
+python3 scripts/bootstrap_workspace.py --workspace <WORKSPACE>
+python3 scripts/onboarding.py --workspace <WORKSPACE> start
 ```
 
 `start` resumes an existing checkpoint. Use `--reset` only when the user explicitly wants to discard the onboarding checkpoint; it does not delete profile, rules or tracker files.
@@ -33,7 +33,7 @@ Ask one phase at a time and allow the user to skip optional fields. The first qu
 List the machine-readable catalog with:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> questions
+python3 scripts/onboarding.py --workspace <WORKSPACE> questions
 ```
 
 ## Checkpoint each answer
@@ -41,7 +41,7 @@ python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> questi
 Use JSON values to preserve arrays, booleans and numbers:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <WORKSPACE> answer \
   --field profile.target_roles \
   --json-value '["Program Director","Transformation Director"]'
@@ -52,7 +52,7 @@ For a string, either use `--value '<text>'` or valid JSON with `--json-value`. D
 After each phase:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> status
+python3 scripts/onboarding.py --workspace <WORKSPACE> status
 ```
 
 Report progress and the next phase without echoing private answers unless requested.
@@ -76,10 +76,10 @@ Blank means unknown, never permission to infer.
 When a CV exists, use `read_file` locally, stage supported fields with `cv-propose`, present the proposal to the user, and call `cv-confirm` only after the user confirms or corrects it. If extraction cannot be completed locally, use `cv-skip` and continue manually.
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> \
+python3 scripts/onboarding.py --workspace <WORKSPACE> \
   cv-propose --json-file <PRIVATE_PROPOSAL_JSON>
 
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> \
+python3 scripts/onboarding.py --workspace <WORKSPACE> \
   cv-confirm --overrides-json '{}' --reject-fields-json '[]'
 ```
 
@@ -90,7 +90,7 @@ See `cv-first-onboarding.md` for the proposal schema, inference rules, privacy r
 Initialize a user/profile that must never perform external actions with:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py \
+python3 scripts/onboarding.py \
   --workspace <WORKSPACE> start --lock-draft-only
 ```
 
@@ -101,7 +101,7 @@ The lock persists through `start --reset`. The onboarding `answer` command canno
 When `missing` is empty:
 
 ```bash
-python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <WORKSPACE> finalize
+python3 scripts/onboarding.py --workspace <WORKSPACE> finalize
 ```
 
 Finalization:
