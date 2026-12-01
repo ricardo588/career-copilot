@@ -16,7 +16,7 @@ Use the host-specific guide, not a generic marketplace command:
 | Codex | `executable_verified` | Generate a local skill-only marketplace; do not treat it as a public directory listing. | [Codex](CODEX.md) |
 | ChatGPT | `guide_only` | Read the workflow only; no local execution or workspace access is claimed. | [Local-host boundary](#local-host-boundary) |
 
-All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.1`.
+All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.2`.
 
 ## Canonical matrix
 

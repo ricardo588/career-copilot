@@ -28,10 +28,10 @@ git --version
 
 ## Install a pinned release
 
-Clone the desired immutable release. The example uses the current released core, `v0.19.1`.
+Clone the desired immutable release. The example uses the current released core, `v0.19.2`.
 
 ```bash
-git clone --depth 1 --branch v0.19.1 \
+git clone --depth 1 --branch v0.19.2 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \

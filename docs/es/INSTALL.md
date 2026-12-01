@@ -4,7 +4,7 @@ Original English version: [docs/INSTALL.md](../INSTALL.md).
 
 Career Copilot tiene un único núcleo portable canónico, [`skills/career-copilot/`](../../skills/career-copilot/), y layouts de distribución delgados por host. Elige **una** ruta de host; los comandos no son intercambiables.
 
-El core liberado vigente es [`v0.19.1`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.1). Todos los artifactos oficiales de Career Copilot usan Apache-2.0. Un registro que aplique otra licencia no es una ruta de instalación para este proyecto.
+El core liberado vigente es [`v0.19.2`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.2). Todos los artifactos oficiales de Career Copilot usan Apache-2.0. Un registro que aplique otra licencia no es una ruta de instalación para este proyecto.
 
 ## Antes de instalar
 
@@ -40,7 +40,7 @@ Lee [distribución para Claude Code](CLAUDE_CODE.md) para procedencia del artifa
 
 ```bash
 # Fija el source al release actual; elige cualquier directorio fuente no privado.
-git clone --depth 1 --branch v0.19.1 \
+git clone --depth 1 --branch v0.19.2 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 # Apunta al agente OpenClaw existente y a su workspace configurado; nunca a datos de candidato.
@@ -61,7 +61,7 @@ Para actualizar, reemplaza sólo `$OPENCLAW_WORKSPACE/skills/career-copilot` por
 **Estado:** lifecycle ejecutable verificado con Hermes Agent 0.20.0+. Clona el release deseado e instala el perfil aislado completo desde ese checkout local:
 
 ```bash
-git clone --depth 1 --branch v0.19.1 \
+git clone --depth 1 --branch v0.19.2 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 hermes profile install "$HOME/src/career-copilot" \
   --name my-career-copilot --alias
