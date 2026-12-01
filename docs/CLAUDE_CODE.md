@@ -45,3 +45,7 @@ python3 scripts/claude_lifecycle.py
 It builds and validates the local marketplace, adds it into a disposable `CLAUDE_CONFIG_DIR`, installs and discovers `career-copilot@career-copilot-local`, runs the synthetic demo from the **installed** core, disables/uninstalls it, removes the marketplace, and verifies that the external synthetic private workspace survived. `claude plugin details` reports one skill and zero hooks, MCP servers, or LSP servers.
 
 The lifecycle uses no Claude account, login, provider configuration, Anthropic directory submission, or public marketplace. The package is `executable_verified` only for this tested local lifecycle; this does not imply public listing or authorization for publication.
+
+## v0.19 reviewable distribution boundary
+
+`v0.19.0` makes the generated Claude marketplace version follow the canonical portable manifest and records the release-preparation boundary. A distribution artifact may be published only from a validated, immutable upstream tag and must record that exact tag and full commit in its provenance. A public artifact repository or a successful local lifecycle is **not** evidence of Anthropic directory admission, searchability, or installation from an official marketplace.

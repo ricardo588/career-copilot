@@ -45,3 +45,7 @@ python3 scripts/claude_lifecycle.py
 Construye y valida el marketplace local, lo agrega a un `CLAUDE_CONFIG_DIR` desechable, instala y descubre `career-copilot@career-copilot-local`, ejecuta la demo sintética desde el núcleo **instalado**, lo deshabilita/elimina, retira el marketplace y comprueba que sobrevive el workspace privado externo sintético. `claude plugin details` reporta un skill y cero hooks, servidores MCP o servidores LSP.
 
 El lifecycle no usa cuenta Claude, login, configuración de proveedor, envío al directorio de Anthropic ni Marketplace público. El paquete es `executable_verified` sólo para este lifecycle local probado; no implica listado público ni autorización de publicación.
+
+## Límite de distribución revisable v0.19
+
+`v0.19.0` hace que la versión del marketplace Claude generado siga el manifiesto portable canónico y documenta el límite de preparación de release. Un artifacto de distribución sólo puede publicarse desde un tag upstream inmutable y validado, y debe registrar ese tag exacto y su commit completo en la procedencia. Un repositorio público de artifactos o un lifecycle local exitoso **no** prueban admisión, búsqueda ni instalación desde un directorio oficial de Anthropic.
