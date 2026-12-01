@@ -22,7 +22,7 @@ Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su 
 
 Claude Code es `executable_verified`: `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace local sólo-skill, después lo valida, instala, descubre, ejecuta la demo sintética desde el núcleo instalado, lo deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. El lifecycle comprueba un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
 
-OpenClaw permanece `package_compatible_pending`: su source canónico es `skills/career-copilot/`, pero el CLI 2026.5.18 instalado rechaza el source local documentado como `Invalid skill slug` antes de acceder a red/ClawHub. `scripts/openclaw_lifecycle.py` captura ese límite en estado desechable. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
+OpenClaw es `executable_verified`: `scripts/openclaw_lifecycle.py` copia el source canónico al root de skills gestionados configurado y desechable; verifica que OpenClaw reporte la copia como `openclaw-managed`, lista y visible; ejecuta la demo sintética desde la copia instalada; la retira y confirma que sobrevivió el workspace externo sintético. El CLI `2026.5.18` instalado aún no interpreta el formato más nuevo `openclaw skills install ./path`, pero sí descubre su root de estado `skills/`. No intervienen registry, ClawHub, gateway, login, credenciales, proveedor, canal, modelo, red ni publicación. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
 
 ## Cómo actualizar la matriz
 

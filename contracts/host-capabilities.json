@@ -59,12 +59,28 @@
     {
       "id": "openclaw",
       "name": "OpenClaw",
-      "classification": "package_compatible_pending",
-      "distribution": {"mechanism": "canonical skills/career-copilot source; legacy .openclaw pointer is not an install package", "official_source_urls": ["https://docs.openclaw.ai/clawhub"]},
-      "support_model": "The canonical source is structurally suitable, but clean OpenClaw local-source lifecycle conformance is pending.",
-      "local_requirements": ["local checkout", "host local-skill discovery", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
-      "known_limits": ["No ClawHub publication or admission is implied.", "OpenClaw 2026.5.18 rejects the documented local source `./skills/career-copilot` as `Invalid skill slug`; scripts/openclaw_lifecycle.py captures the parser-level block before network or lifecycle execution."],
-      "conformance": {"lifecycle_status": "not_run", "evidence": {}}
+      "classification": "executable_verified",
+      "distribution": {"mechanism": "canonical skills/career-copilot source copied into the configured OpenClaw managed state skills root by scripts/openclaw_lifecycle.py; legacy .openclaw pointer is not an install package", "official_source_urls": ["https://docs.openclaw.ai/tools/skills", "https://docs.openclaw.ai/cli/skills"]},
+      "support_model": "The canonical source passed a clean OpenClaw managed-skill lifecycle in disposable state, including host discovery and installed-core synthetic operation.",
+      "local_requirements": ["OpenClaw CLI", "local checkout", "Python 3.11+ for core scripts", "private workspace outside the checkout and Git repositories"],
+      "known_limits": ["No ClawHub publication or admission is implied.", "OpenClaw 2026.5.18 does not parse the newer `openclaw skills install ./path` CLI form; the verified lifecycle uses its configured managed state `skills/` root, which this installed version discovers as `openclaw-managed`."],
+      "conformance": {
+        "lifecycle_status": "passed",
+        "lifecycle": {
+          "install": "scripts/openclaw_lifecycle.py copies the canonical source to a disposable OPENCLAW_STATE_DIR/skills/career-copilot managed root.",
+          "discover": "scripts/openclaw_lifecycle.py requires OpenClaw skills info/check to report career-copilot as openclaw-managed, ready and visible to the model.",
+          "synthetic_operation": "scripts/openclaw_lifecycle.py runs the installed copy's run_synthetic_demo.py and requires external_actions=0 and network_executed=false.",
+          "remove": "scripts/openclaw_lifecycle.py removes the disposable managed skill, requires the host to report it absent, and verifies the external synthetic workspace sentinel."
+        },
+        "evidence": {
+          "private_workspace_outside_git": "scripts/openclaw_lifecycle.py creates a synthetic private workspace outside the checkout and disposable state directory.",
+          "draft_only_default": "The installed canonical SKILL.md retains its draft_only workflow policy and the lifecycle reports zero external actions.",
+          "exact_human_authorization": "The lifecycle performs no external action; the installed canonical policy requires exact current authorization before any such action.",
+          "no_private_distribution_data": "The lifecycle copies only the canonical source and uses synthetic data; no candidate data is placed in the managed skill.",
+          "no_implicit_first_use": "The managed lifecycle configures no provider, registry, gateway, channel, model, login, credential or network action.",
+          "removal_preserves_workspace": "scripts/openclaw_lifecycle.py verifies the external synthetic workspace sentinel after removal."
+        }
+      }
     },
     {
       "id": "chatgpt",

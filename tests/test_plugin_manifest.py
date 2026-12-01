@@ -30,7 +30,7 @@ class PluginManifestTests(unittest.TestCase):
     def test_portable_manifest_identity(self) -> None:
         self.assertEqual(SCHEMA_URL, self.manifest["$schema"])
         self.assertEqual("career-copilot", self.manifest["name"])
-        self.assertEqual("0.16.0", self.manifest["version"])
+        self.assertEqual("0.17.0", self.manifest["version"])
         self.assertEqual("Apache-2.0", self.manifest["license"])
         self.assertTrue(self.manifest["description"])
 

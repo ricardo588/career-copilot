@@ -168,6 +168,7 @@ DOC_LINK_PAIRS = [
     ("docs/ROADMAP-0.13.0.md", "docs/es/ROADMAP-0.13.0.md", "es/ROADMAP-0.13.0.md"),
     ("docs/ROADMAP-0.14.0.md", "docs/es/ROADMAP-0.14.0.md", "es/ROADMAP-0.14.0.md"),
     ("docs/ROADMAP-0.16.0.md", "docs/es/ROADMAP-0.16.0.md", "es/ROADMAP-0.16.0.md"),
+    ("docs/ROADMAP-0.17.0.md", "docs/es/ROADMAP-0.17.0.md", "es/ROADMAP-0.17.0.md"),
     ("cron/README.md", "cron/README.es.md", "README.es.md"),
 ]
 
@@ -237,8 +238,8 @@ def main() -> int:
             errors.append("plugin.json must target Agent Plugins v1 schema")
         if plugin.get("name") != "career-copilot":
             errors.append("plugin.json name must be career-copilot")
-        if plugin.get("version") != "0.16.0":
-            errors.append("plugin.json version must be 0.16.0")
+        if plugin.get("version") != "0.17.0":
+            errors.append("plugin.json version must be 0.17.0")
         if PORTABLE_FORBIDDEN_KEYS.intersection(plugin):
             errors.append("plugin.json declares prohibited portable capabilities")
 

@@ -87,7 +87,7 @@ def build(output: Path) -> Path:
 
         plugin_manifest = {
             "name": PLUGIN_NAME,
-            "version": "0.16.0",
+            "version": "0.17.0",
             "description": "Private, reviewable job-search skill with draft-only defaults.",
             "author": {"name": "Career Copilot contributors"},
         }

@@ -41,7 +41,7 @@ class ClaudeMarketplaceBuilderTests(unittest.TestCase):
             self.assertEqual("./plugins/career-copilot", marketplace["plugins"][0]["source"])
             self.assertNotIn("..", Path(marketplace["plugins"][0]["source"]).parts)
             self.assertEqual("career-copilot", manifest["name"])
-            self.assertEqual("0.16.0", manifest["version"])
+            self.assertEqual("0.17.0", manifest["version"])
             self.assertFalse(builder.FORBIDDEN_MANIFEST_KEYS.intersection(manifest))
             copied = output / "plugins" / "career-copilot" / "skills" / "career-copilot"
             self.assertEqual(tree_hashes(CORE), tree_hashes(copied))

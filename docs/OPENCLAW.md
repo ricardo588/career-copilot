@@ -6,16 +6,18 @@ Versión en español: [docs/es/OPENCLAW.md](es/OPENCLAW.md).
 
 `skills/career-copilot/` is the sole canonical OpenClaw-installable source. It contains `SKILL.md`, scripts, references, templates, and synthetic examples. There is no OpenClaw-specific copied script tree. `.openclaw/skills/career-copilot/SKILL.md` is retained only as a legacy pointer for checkout readers; it is not a self-contained installation package.
 
-## Isolated lifecycle probe
+## Isolated managed-skill lifecycle
 
-Run the capability probe only from this checkout:
+Run the lifecycle only from this checkout:
 
 ```bash
 python3 scripts/openclaw_lifecycle.py
 ```
 
-The script uses a disposable temporary workspace, state directory, config path, and synthetic external private workspace. It then tests the documented relative local source form `openclaw skills install ./skills/career-copilot` directly in that disposable state. A parser-level rejection is evidence that this installed CLI cannot execute a local-source lifecycle; it does not justify trying a registry, gateway, login, search, publish, or network fallback.
+The script uses a disposable temporary workspace, state directory, config path, home and synthetic external private workspace. It copies the canonical source into the configured managed skill root, `<state-dir>/skills/career-copilot`, without touching the real OpenClaw state. That is the local managed-skill discovery root documented by OpenClaw.
 
-On this machine, OpenClaw `2026.5.18` rejects the documented local source with `Invalid skill slug: ./skills/career-copilot`. The required local source lifecycle therefore cannot be executed safely with this installed CLI version. The probe verifies no skill was created, preserves its synthetic external workspace, and leaves no temporary state/config/workspace after cleanup.
+The lifecycle then requires `openclaw skills info` to report the copy as `openclaw-managed`, visible to the model, and `openclaw skills check` to report it ready and visible. It runs the installed copy's synthetic demo, requiring zero external actions and no network execution. Finally, it removes the disposable managed copy, requires the host to report it absent, and verifies the synthetic external workspace sentinel survived.
 
-OpenClaw remains `package_compatible_pending`. This is not replaced by a filesystem copy test. No ClawHub metadata, login, telemetry, gateway configuration, channel, model, credential, network, or publication was added.
+OpenClaw `2026.5.18` still rejects the newer CLI source-install spelling `openclaw skills install ./skills/career-copilot` with `Invalid skill slug`. That limitation does not block the managed-skill lifecycle: the installed host discovers its configured state `skills/` root. The source is therefore `executable_verified` for this local managed distribution path, not for ClawHub admission or the newer CLI installer.
+
+No ClawHub metadata, login, telemetry, gateway configuration, channel, model, credential, network, or publication is used or added.
