@@ -6,7 +6,7 @@
 
 Versión en español: [README.es.md](README.es.md).
 
-Privacy-first, local-first job-search operations for AI-agent hosts. Hermes Agent and Claude Code have completed isolated local lifecycle verification; Claude Code has a hash-verified, skill-only marketplace builder and no claimed official directory listing. OpenClaw's verified local path uses its managed skill root; its installed CLI does not accept the newer local-path installer syntax. ChatGPT has a guidance-only package. See [agent hosts and portability](docs/AGENT-HOSTS.md).
+Privacy-first, local-first job-search operations for AI-agent hosts. Hermes Agent, Claude Code, OpenClaw and Codex have completed isolated local lifecycle verification. Claude Code has a hash-verified, skill-only marketplace builder and no claimed official directory listing. OpenClaw's verified local path uses its managed skill root; its installed CLI does not accept the newer local-path installer syntax. Codex has an Apache-2.0 local marketplace builder and a gated lifecycle; ChatGPT remains guidance-only. See [agent hosts and portability](docs/AGENT-HOSTS.md).
 
 ## How Career Copilot helps your job search
 
@@ -54,6 +54,7 @@ Do not export a personal host profile to distribute this project. The repository
 - [Installation overview](docs/INSTALL.md) — commands, updates and removal per host
 - [Agent hosts and portability](docs/AGENT-HOSTS.md) — supported-host boundaries and setup model
 - [Claude Code distribution](docs/CLAUDE_CODE.md)
+- [Codex distribution](docs/CODEX.md)
 - [OpenClaw distribution](docs/OPENCLAW.md)
 - [Hermes Agent distribution](docs/HERMES.md)
 - [Non-technical quickstart](QUICKSTART_NONTECH.md) — one-liner, macOS .command, step-by-step guide
@@ -91,13 +92,14 @@ Do not export a personal host profile to distribute this project. The repository
 
 ## Install by host
 
-Career Copilot has one portable core and three executable host routes. Choose one guide; do not use a command from one host as an installation command for another.
+Career Copilot has one portable core and four executable host routes. Choose one guide; do not use a command from one host as an installation command for another.
 
 | Host | Installation route | Guide |
 |---|---|---|
 | **Claude Code** | Public Git-hosted marketplace artifact | [Claude Code](docs/CLAUDE_CODE.md) |
 | **OpenClaw** | Canonical core copied to the target agent workspace `skills/` directory | [OpenClaw](docs/OPENCLAW.md) |
 | **Hermes Agent** | Isolated profile from a pinned local checkout | [Hermes Agent](docs/HERMES.md) |
+| **Codex** | Local, generated skill-only marketplace; executable lifecycle verified | [Codex](docs/CODEX.md) |
 | **ChatGPT** | Guidance only; no local execution claim | [Host boundaries](docs/AGENT-HOSTS.md#local-host-boundary) |
 
 The current released core is [`v0.19.1`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.1). Start with the [installation overview](docs/INSTALL.md) for exact commands, update and removal steps.

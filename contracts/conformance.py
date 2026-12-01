@@ -33,7 +33,7 @@ REQUIRED_HOST_IDS = frozenset(
         "openclaw",
         "chatgpt",
         "cursor",
-        "codex-chatgpt-plugins",
+        "codex",
         "github-copilot",
         "google-antigravity",
         "gemini-cli",

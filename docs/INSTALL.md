@@ -71,6 +71,20 @@ hermes -p my-career-copilot skills list
 
 Then choose a private workspace and start onboarding. The full setup, update and removal boundary is in [Hermes Agent distribution](HERMES.md). A direct profile install is independent of Hermes catalog admission.
 
+## Codex — local skill-only marketplace
+
+**Status:** executable lifecycle verified from this canonical checkout with an Apache-2.0 local builder and gated disposable state. It is not a public OpenAI directory listing.
+
+```bash
+cd "$HOME/src/career-copilot"
+OUTPUT="$(mktemp -d)/career-copilot-codex-marketplace"
+python3 scripts/build_codex_marketplace.py --output "$OUTPUT"
+codex plugin marketplace add "$OUTPUT"
+codex plugin add career-copilot@career-copilot-local
+```
+
+Use [Codex distribution](CODEX.md) for the required disposable-state controls, personal login boundary, safe lifecycle, update and removal instructions.
+
 ## ChatGPT — guidance only
 
 ChatGPT can use the workflow guidance, but this repository does not claim that ChatGPT installs a local skill, executes scripts, or accesses a private workspace. Read [host support and portability](AGENT-HOSTS.md#local-host-boundary).

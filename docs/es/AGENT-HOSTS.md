@@ -13,6 +13,7 @@ Usa la guía específica del host, no un comando genérico de marketplace:
 | Hermes Agent | `executable_verified` | Clonar un release revisado e instalar un perfil aislado desde el checkout local. | [Hermes](HERMES.md) |
 | Claude Code | `executable_verified` | Agregar el marketplace público hospedado en Git e instalar su único skill. | [Claude Code](CLAUDE_CODE.md) |
 | OpenClaw | `executable_verified` | Copiar el núcleo canónico al directorio `skills/` del workspace existente del agente objetivo. | [OpenClaw](OPENCLAW.md) |
+| Codex | `executable_verified` | Generar un marketplace local sólo-con-skills; no tratarlo como una ficha de directorio público. | [Codex](CODEX.md) |
 | ChatGPT | `guide_only` | Leer sólo el flujo; no se afirma ejecución local ni acceso al workspace. | [Límite de hosts locales](#límite-de-hosts-locales) |
 
 Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos gestionados por el host. El core liberado vigente es `v0.19.1`.
@@ -21,7 +22,7 @@ Todas las rutas ejecutables soportadas preservan un workspace privado elegido po
 
 `contracts/host-capabilities.json` es la fuente de verdad versionada y offline para clasificar hosts. Usa JSON deliberadamente en vez de YAML para validarse con la librería estándar de Python, sin dependencias nuevas. Lee [el contrato de hosts](../../contracts/host-contract.es.md) antes de modificarla.
 
-La matriz de Fase 1 clasifica Hermes Agent, Claude Code, OpenClaw, ChatGPT, Cursor, Codex/ChatGPT Plugins, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code y OpenCode. Registra sólo mecanismos de distribución documentados y URLs oficiales cuando este repositorio cuenta con una fuente aplicable. Una lista vacía de fuentes es incertidumbre, no confirmación.
+La matriz de Fase 1 clasifica Hermes Agent, Claude Code, OpenClaw, Codex, ChatGPT, Cursor, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code y OpenCode. Registra sólo mecanismos de distribución documentados y URLs oficiales cuando este repositorio cuenta con una fuente aplicable. Una lista vacía de fuentes es incertidumbre, no confirmación.
 
 Las clasificaciones significan:
 
@@ -36,6 +37,7 @@ Las clasificaciones significan:
 - **Hermes Agent:** `scripts/hermes_lifecycle.py` ejecuta instalación local real `file://`, enable/discover, comprobación con el loader real de la copia instalada (`skills_loaded == 1`, sin diagnósticos), operación sintética de la copia instalada, disable y retiro en un `HERMES_HOME` desechable, y verifica que sobrevivió un workspace sintético externo. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
 - **Claude Code:** `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace sólo-skill; lo valida, instala, descubre, ejecuta demo sintética desde el core instalado, deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. Verifica un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Esto no implica admisión al Directorio de Anthropic.
 - **OpenClaw:** `scripts/openclaw_lifecycle.py` copia el source canónico al root de skills gestionados configurado y desechable; verifica que OpenClaw reporte la copia como `openclaw-managed`, lista y visible; ejecuta demo sintética desde la copia instalada; la retira y verifica que sobrevivió el workspace externo sintético. OpenClaw `2026.5.18` no interpretaba `openclaw skills install ./path`; el descubrimiento documentado por directorio workspace/state es la ruta soportada.
+- **Codex:** `scripts/build_codex_marketplace.py` genera un marketplace local Apache-2.0 sólo-con-skills comprobado por hash. `scripts/codex_lifecycle.py` superó su lifecycle completo con gates desde este checkout canónico: preparó estado desechable restrictivo antes del login personal, agregó/descubrió el plugin local, invocó el skill instalado en un workspace sintético de sólo lectura, retiró plugin/marketplace, comprobó por hash el workspace externo y borró la autenticación temporal. No implica una ficha pública en un directorio de OpenAI.
 
 ## Límite de licencia y registry
 

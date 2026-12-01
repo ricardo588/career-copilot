@@ -13,6 +13,7 @@ Use the host-specific guide, not a generic marketplace command:
 | Hermes Agent | `executable_verified` | Clone a reviewed release and install an isolated profile from the local checkout. | [Hermes](HERMES.md) |
 | Claude Code | `executable_verified` | Add the public Git-hosted marketplace and install its one skill. | [Claude Code](CLAUDE_CODE.md) |
 | OpenClaw | `executable_verified` | Copy the canonical core into the existing target agent workspace's `skills/` directory. | [OpenClaw](OPENCLAW.md) |
+| Codex | `executable_verified` | Generate a local skill-only marketplace; do not treat it as a public directory listing. | [Codex](CODEX.md) |
 | ChatGPT | `guide_only` | Read the workflow only; no local execution or workspace access is claimed. | [Local-host boundary](#local-host-boundary) |
 
 All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.1`.
@@ -21,7 +22,7 @@ All supported executable paths preserve a user-selected private workspace outsid
 
 `contracts/host-capabilities.json` is the versioned, offline source of truth for host classification. It intentionally uses JSON rather than YAML so the repository can validate it with the Python standard library and no new dependency. Read [the host contract](../contracts/host-contract.md) before changing it.
 
-The Phase 1 matrix classifies Hermes Agent, Claude Code, OpenClaw, ChatGPT, Cursor, Codex/ChatGPT Plugins, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code and OpenCode. It records only documented distribution mechanisms and official URLs where this repository has an applicable source. An empty source list is uncertainty, not confirmation.
+The Phase 1 matrix classifies Hermes Agent, Claude Code, OpenClaw, Codex, ChatGPT, Cursor, GitHub Copilot, Google Antigravity, Gemini CLI, Grok CLI, Cline, Roo Code, Muse Code and OpenCode. It records only documented distribution mechanisms and official URLs where this repository has an applicable source. An empty source list is uncertainty, not confirmation.
 
 The classifications mean:
 
@@ -35,7 +36,8 @@ The classifications mean:
 
 - **Hermes Agent:** `scripts/hermes_lifecycle.py` runs a real local `file://` install, enable/discover, real-loader check of the installed copy (`skills_loaded == 1`, no diagnostics), installed-copy synthetic operation, disable and removal in a disposable `HERMES_HOME`, then verifies that an external synthetic workspace survived. This does not imply catalog admission, provider configuration or publication.
 - **Claude Code:** `scripts/claude_lifecycle.py` builds and hash-checks the skill-only marketplace, validates, installs, discovers, runs the installed-core synthetic demo, disables, uninstalls and removes it inside a disposable `CLAUDE_CONFIG_DIR`. It verifies an external workspace sentinel and reports one skill with zero hooks/MCP/LSP. This does not imply Anthropic Directory admission.
-- **OpenClaw:** `scripts/openclaw_lifecycle.py` copies the canonical source into a disposable configured managed-skill root, verifies that OpenClaw reports the installed copy as `openclaw-managed`, ready and visible, runs the installed-copy synthetic demo, removes it and verifies that the external synthetic workspace survived. OpenClaw `2026.5.18` did not parse `openclaw skills install ./path`; the documented workspace/state-directory discovery is the supported route.
+- **OpenClaw:** `scripts/openclaw_lifecycle.py` copies the canonical source into a disposable configured managed-skill root, verifies that OpenClaw reports the installed copy as `openclaw-managed`, ready and visible, runs the installed-copy synthetic demo, removes the copy and verifies that the external synthetic workspace survived. OpenClaw `2026.5.18` did not parse `openclaw skills install ./path`; the documented workspace/state-directory discovery is the supported route.
+- **Codex:** `scripts/build_codex_marketplace.py` generates a hash-verified Apache-2.0 skill-only local marketplace. `scripts/codex_lifecycle.py` passed its complete gated lifecycle from this canonical checkout: prepared restrictive disposable state before personal login, added/discovered the local plugin, invoked the installed skill in a read-only synthetic workspace, removed plugin/marketplace, hash-verified the external workspace and deleted temporary authentication. It does not imply a public OpenAI directory listing.
 
 ## License and registry boundary
 
