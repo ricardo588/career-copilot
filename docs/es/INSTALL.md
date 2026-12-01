@@ -19,6 +19,8 @@ hermes plugins remove career-copilot
 
 Los paquetes portables se instalan deshabilitados. Habilitarlo expone un skill con namespace de plugin en una sesión nueva; no inicia un servicio ni crea un workspace. Eliminarlo borra solo el paquete instalado, nunca un workspace de candidato elegido por el usuario. Lee [los detalles del paquete Marketplace](PLUGIN_MARKETPLACE.md) antes de elegir esta ruta.
 
+Para la ruta portable, proporciona o confirma explícitamente una ruta de workspace privado en la solicitud actual antes de ejecutar bootstrap u onboarding. El paquete portable no lee un setting inyectado `career_copilot.workspace`, e instalarlo o habilitarlo nunca crea un workspace. Las instrucciones de perfil completo siguientes son una ruta separada; su `config.yaml` no es configuración del paquete portable.
+
 ## Enlaces rápidos para usuarios finales
 
 | Método | Archivo | Ideal para |

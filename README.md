@@ -109,7 +109,7 @@ hermes profile install github.com/ricardo588/career-copilot \
   --alias
 ```
 
-In both routes, keep each candidate workspace private and outside both this repository and the distributed profile. External-action mode starts as `draft_only`: Career Copilot does not automatically submit applications, send messages, contact people, publish content, or mutate a real pipeline. Google Sheets, Gmail, and Obsidian integrations are optional and require the user's own configuration and authorization.
+In both routes, keep each candidate workspace private and outside both this repository and the distributed profile. External-action mode starts as `draft_only`: Career Copilot does not automatically submit applications, send messages, contact people, publish content, or mutate a real pipeline. Google Sheets, Gmail, and Obsidian integrations are optional and require the user's own configuration and authorization. The portable Marketplace package has no injected workspace setting: the user or host must provide and confirm an explicit private path before bootstrap or onboarding; installing or enabling it never creates one. `config.yaml` applies only to the complete-profile route.
 
 The portable Marketplace package is local and reviewable in version 0.16.0, but is not yet an approved or discoverable Marketplace listing. If and only if a catalog entry is later admitted, its lifecycle commands are `hermes plugins install career-copilot`, `hermes plugins enable career-copilot`, `hermes plugins disable career-copilot`, and `hermes plugins remove career-copilot`. See [Marketplace package details](docs/PLUGIN_MARKETPLACE.md).
 
@@ -134,7 +134,7 @@ Before requesting directory indexing, verify locally:
 | **Double-click (macOS)** | [`Install_Career_Copilot.command`](Install_Career_Copilot.command) | Zero-terminal experience |
 | **Step-by-step guide** | [`QUICKSTART_NONTECH.md`](QUICKSTART_NONTECH.md) | Anyone who wants to read first |
 
-These Hermes-specific installers create an isolated Hermes profile, a private workspace (`~/Documents/CareerCopilot/` with `0700/0600` permissions), and start guided onboarding. For Claude Code, OpenClaw and ChatGPT, read [agent hosts and portability](docs/AGENT-HOSTS.md); do not run Hermes commands as though they were cross-host installation commands. External actions are blocked by default in `draft_only`; other users may explicitly opt in to `confirm_each_external`.
+These Hermes-specific installers are for the complete-profile route: they create an isolated Hermes profile, a private workspace (`~/Documents/CareerCopilot/` with `0700/0600` permissions), and start guided onboarding. They do not describe portable Marketplace installation or enablement, which never creates a workspace. For Claude Code, OpenClaw and ChatGPT, read [agent hosts and portability](docs/AGENT-HOSTS.md); do not run Hermes commands as though they were cross-host installation commands. External actions are blocked by default in `draft_only`; other users may explicitly opt in to `confirm_each_external`.
 
 ## Local development
 

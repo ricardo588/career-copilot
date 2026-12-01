@@ -5,29 +5,7 @@ version: 0.16.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
-  hermes:
-    tags: [career, jobs, applications, interviews, privacy]
-    config:
-      - key: career_copilot.workspace
-        description: Private directory for candidate profile, rules and tracker
-        default: "~/Documents/CareerCopilot"
-        prompt: Private Career Copilot workspace path
-      - key: career_copilot.storage_backend
-        description: Storage backend; local is the safe default
-        default: "local"
-        prompt: Career Copilot storage backend
-      - key: career_copilot.default_language
-        description: Response language or auto
-        default: "auto"
-        prompt: Default response language
-      - key: career_copilot.external_action_mode
-        description: External action policy; draft_only is the safe default
-        default: "draft_only"
-        prompt: External action mode
-      - key: career_copilot.external_action_mode_locked
-        description: When true, draft_only cannot be changed through onboarding
-        default: false
-        prompt: Lock draft-only mode
+  tags: "career,jobs,applications,interviews,privacy"
 ---
 
 # Career Copilot
@@ -48,15 +26,15 @@ Use this skill to run a structured job search from each user's private candidate
 
 ## Startup
 
-1. Resolve the injected `career_copilot.workspace` setting.
-2. Confirm the workspace is outside this skill/profile and any Git repository.
+1. Use the private workspace path explicitly provided in the current user request or by the host for this session. If no explicit path is available, ask the user to choose and confirm one; never invent, infer, create, or reuse a path merely because this skill was installed or enabled.
+2. Confirm the chosen workspace is outside this skill/profile and any Git repository, including the distribution checkout.
 3. Check for `profile.yaml`, `rules.yaml`, `tracker.csv` and the private `stories.jsonl` story bank.
-4. Read the injected external-action settings before onboarding. Default to `draft_only` if missing or invalid.
-5. If files are missing, read `references/onboarding.md` and bootstrap with:
+4. Read the private profile policy when present. The onboarding-created safe default is `draft_only`; do not claim a host-injected action setting exists.
+5. If the user explicitly confirms a missing workspace path, read `references/onboarding.md` and bootstrap with:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/bootstrap_workspace.py --workspace <configured-path>`
+   `python3 ${HERMES_SKILL_DIR}/scripts/bootstrap_workspace.py --workspace <explicit-path>`
 
-6. If `career_copilot.external_action_mode_locked` is true, initialize/resume onboarding with `start --lock-draft-only` and never offer a mode change.
+6. If the user requests a locked profile, initialize/resume onboarding with `start --lock-draft-only`; when the private profile already has `external_action_mode_locked: true`, never offer a mode change.
 7. Read only the minimum private files needed for the current task.
 8. Never copy private workspace content into this skill directory or distribution repository.
 
@@ -64,7 +42,7 @@ Use this skill to run a structured job search from each user's private candidate
 
 1. Start or resume the checkpoint:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <configured-path> start`
+   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <explicit-path> start`
 
 2. Ask `documents.has_cv` first. If the user has a CV, read `references/cv-first-onboarding.md`, extract supported fields locally, show direct facts and inferences separately, and apply them only after explicit confirmation. Ask manually only for missing preferences and permissions.
 3. Ask one short phase at a time. Do not ask for passwords, tokens, government IDs or payment data. The default mode is `draft_only`; `confirm_each_external` requires explicit user opt-in.
@@ -73,7 +51,7 @@ Use this skill to run a structured job search from each user's private candidate
 6. Re-run `status` after each phase. Do not repeat sensitive values unnecessarily.
 7. Finalize only when `missing` is empty:
 
-   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <configured-path> finalize`
+   `python3 ${HERMES_SKILL_DIR}/scripts/onboarding.py --workspace <explicit-path> finalize`
 
 7. Read back only completion status and paths unless the user asks to inspect values.
 8. Career-direction questions are optional. Preserve facts, interpretations and preferences separately; an unknown preference is never a filter and departure wording is reusable only after candidate approval.
@@ -124,7 +102,7 @@ For an explicit public, GET-only Greenhouse Job Board or Lever Postings read, us
 
 `python3 ${HERMES_SKILL_DIR}/scripts/vacancy_acquisition.py --adapter <greenhouse_public_board|lever_public_postings> --source-identifier <candidate-confirmed-id> --company <candidate-confirmed-label> --as-of <YYYY-MM-DD> --output <private-report.json>`
 
-Read `references/acquisition-and-actions.md` first. This command runs only when explicitly invoked; it has no credentials, application, contact or mutation path. Use `onboarding.py --workspace <configured-path> catalog-audit --as-of <YYYY-MM-DD>` to identify local evidence entries due for human re-check without opening URLs.
+Read `references/acquisition-and-actions.md` first. This command runs only when explicitly invoked; it has no credentials, application, contact or mutation path. Use `onboarding.py --workspace <explicit-path> catalog-audit --as-of <YYYY-MM-DD>` to identify local evidence entries due for human re-check without opening URLs.
 
 For a read-only overdue follow-up review, use:
 

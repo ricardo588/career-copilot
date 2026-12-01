@@ -15,7 +15,7 @@ Reinstall from a validated source if `career-copilot` is absent. Do not copy a p
 
 ## Workspace was created in the wrong place
 
-Stop before adding personal data. Create a new directory outside the repository and profile root, update `skills.config.career_copilot.workspace`, and bootstrap again.
+Stop before adding personal data. Choose and confirm a new directory outside the repository and profile root, then pass that explicit path to bootstrap and onboarding again. The portable package does not update or read `skills.config.career_copilot.workspace`.
 
 The onboarding script intentionally rejects an in-profile workspace.
 

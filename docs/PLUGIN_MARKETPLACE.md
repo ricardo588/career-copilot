@@ -25,6 +25,8 @@ hermes plugins remove career-copilot
 
 Portable packages install disabled by default. `enable` exposes the package's namespaced skill in a new Hermes session; it does not start a service or grant capabilities. `disable` hides the package without deleting it. `remove` removes only the installed package. It does not delete a candidate workspace, other skills, or a complete Hermes profile.
 
+The portable skill starts only with a private workspace path explicitly supplied in the current request or confirmed with the user. Installation and enablement never select, create, or inject that path. Bootstrap and onboarding receive it as `--workspace <explicit-path>` and reject paths in the checkout, installed profile, or any Git repository.
+
 Before catalog admission, `career-copilot` is not a Marketplace name and must not be presented as discoverable or approved. A trusted user may use Hermes's documented custom Git-source installation path, preferably pinned to a full published commit SHA; that path is not catalog review.
 
 ## Coexistence and namespaces
@@ -39,7 +41,7 @@ Career Copilot has three distinct distribution routes:
 | Marketplace plugin package | Reviewed plugin distribution when admitted | Namespaced skill; no extra privileges or duplicated runtime tree. |
 | Complete Hermes profile | Isolated profile distribution | Separate profile configuration and skill copy. |
 
-Choose one route for the intended host setup. Installing more than one route does not synchronize configuration or candidate state. In every route, select a private workspace outside the repository, plugin installation, and host profile.
+Choose one route for the intended host setup. Installing more than one route does not synchronize configuration or candidate state. In every route, select a private workspace outside the repository, plugin installation, and host profile. The repository's `config.yaml` belongs only to the complete-profile distribution; the portable package neither consumes nor injects its settings.
 
 ## Privacy, actions, and optional integrations
 

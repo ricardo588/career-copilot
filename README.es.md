@@ -108,7 +108,7 @@ hermes profile install github.com/ricardo588/career-copilot \
   --alias
 ```
 
-En ambas rutas, conserva el workspace de cada candidato como privado y fuera de este repositorio y del perfil distribuido. El modo de acciones externas inicia en `draft_only`: Career Copilot no postula, envía mensajes, contacta personas, publica contenido ni muta un pipeline real automáticamente. Las integraciones con Google Sheets, Gmail y Obsidian son opcionales y requieren configuración y autorización de la persona usuaria.
+En ambas rutas, conserva el workspace de cada candidato como privado y fuera de este repositorio y del perfil distribuido. El modo de acciones externas inicia en `draft_only`: Career Copilot no postula, envía mensajes, contacta personas, publica contenido ni muta un pipeline real automáticamente. Las integraciones con Google Sheets, Gmail y Obsidian son opcionales y requieren configuración y autorización de la persona usuaria. El paquete portable de Marketplace no tiene un setting de workspace inyectado: la persona usuaria o el host debe proporcionar y confirmar una ruta privada explícita antes de bootstrap u onboarding; instalarlo o habilitarlo nunca crea una. `config.yaml` aplica solo a la ruta de perfil completo.
 
 El paquete portable de Marketplace está implementado localmente y es revisable en la versión 0.16.0, pero todavía no es una ficha aprobada ni descubrible de Marketplace. Si y solo si una entrada de catálogo se admite posteriormente, sus comandos de ciclo de vida serán `hermes plugins install career-copilot`, `hermes plugins enable career-copilot`, `hermes plugins disable career-copilot` y `hermes plugins remove career-copilot`. Consulta [detalles del paquete Marketplace](docs/es/PLUGIN_MARKETPLACE.md).
 
@@ -133,7 +133,7 @@ Antes de solicitar indexación a un directorio, verifica localmente:
 | **Doble clic (macOS)** | [`Install_Career_Copilot.command`](Install_Career_Copilot.command) | Sin experiencia de terminal |
 | **Guía paso a paso** | [`QUICKSTART_NONTECH.md`](QUICKSTART_NONTECH.md) | Quien prefiera leer primero |
 
-Estos instaladores específicos de Hermes crean un perfil aislado de Hermes, un espacio de trabajo privado (`~/Documents/CareerCopilot/` con permisos `0700/0600`) y arrancan la incorporación guiada. Para Claude Code, OpenClaw y ChatGPT, consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md); no ejecutes comandos de Hermes como si instalaran el skill en otros hosts. Las acciones externas están bloqueadas por defecto en `draft_only`; otros usuarios pueden optar explícitamente por `confirm_each_external`.
+Estos instaladores específicos de Hermes son para la ruta de perfil completo: crean un perfil aislado de Hermes, un espacio de trabajo privado (`~/Documents/CareerCopilot/` con permisos `0700/0600`) y arrancan la incorporación guiada. No describen la instalación o habilitación portable de Marketplace, que nunca crea un workspace. Para Claude Code, OpenClaw y ChatGPT, consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md); no ejecutes comandos de Hermes como si instalaran el skill en otros hosts. Las acciones externas están bloqueadas por defecto en `draft_only`; otros usuarios pueden optar explícitamente por `confirm_each_external`.
 
 ## Desarrollo local
 

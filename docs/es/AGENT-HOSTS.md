@@ -18,7 +18,7 @@ Las clasificaciones significan:
 - `guide_only`: puede explicar el flujo, pero no afirmar ejecución local ni acceso al workspace privado.
 - `not_prioritized`: no hay afirmación de compatibilidad ni compromiso de soporte.
 
-Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su ciclo real local `file://` de install, enable/discover, operación sintética de la copia instalada, disable y remove en un `HERMES_HOME` desechable, y comprueba que sobrevivió un workspace externo sintético. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
+Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su ciclo real local `file://` de install, enable/discover, verificación con el loader real de la copia instalada (`skills_loaded == 1`, sin diagnósticos), operación sintética de la copia instalada, disable y remove en un `HERMES_HOME` desechable, y comprueba que sobrevivió un workspace externo sintético. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
 
 Claude Code es `executable_verified`: `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace local sólo-skill, después lo valida, instala, descubre, ejecuta la demo sintética desde el núcleo instalado, lo deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. El lifecycle comprueba un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
 

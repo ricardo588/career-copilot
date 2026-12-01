@@ -19,6 +19,8 @@ hermes plugins remove career-copilot
 
 Portable packages install disabled. Enabling exposes a plugin-namespaced skill in a new session; it does not start a service or create a workspace. Removing it deletes only the installed package, never a user-selected candidate workspace. Read [Marketplace package details](PLUGIN_MARKETPLACE.md) before choosing this route.
 
+For the portable route, provide or confirm a private workspace path explicitly in the current request before running bootstrap or onboarding. The portable package does not read an injected `career_copilot.workspace` setting, and installation or enablement never creates a workspace. The complete-profile instructions below are a separate route; its `config.yaml` is not portable-package configuration.
+
 ## Quick links for end users
 
 | Method | File | Best for |

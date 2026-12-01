@@ -25,6 +25,8 @@ hermes plugins remove career-copilot
 
 Los paquetes portables se instalan deshabilitados por defecto. `enable` expone el skill con namespace en una nueva sesión de Hermes; no inicia un servicio ni concede capacidades. `disable` oculta el paquete sin eliminarlo. `remove` elimina solo el paquete instalado. No elimina un workspace de candidato, otros skills ni un perfil Hermes completo.
 
+El skill portable inicia solo con una ruta de workspace privado proporcionada explícitamente en la solicitud actual o confirmada con la persona usuaria. Instalarlo y habilitarlo nunca selecciona, crea ni inyecta esa ruta. Bootstrap y onboarding la reciben como `--workspace <ruta-explícita>` y rechazan rutas dentro del checkout, perfil instalado o cualquier repositorio Git.
+
 Antes de la admisión al catálogo, `career-copilot` no es un nombre de Marketplace y no debe presentarse como descubrible ni aprobado. Una persona que confíe en el repositorio puede usar la ruta documentada de Hermes para instalar desde Git, de preferencia fijada a un SHA completo publicado; esa ruta no equivale a revisión de catálogo.
 
 ## Convivencia y namespaces
@@ -39,7 +41,7 @@ Career Copilot tiene tres rutas de distribución distintas:
 | Paquete de plugin Marketplace | Distribución revisada del plugin cuando sea admitida | Skill con namespace; sin privilegios extra ni árbol de runtime duplicado. |
 | Perfil Hermes completo | Distribución de perfil aislado | Configuración y copia del skill en un perfil separado. |
 
-Elige una ruta para el host previsto. Instalar más de una no sincroniza configuración ni estado de candidato. En todas las rutas, elige un workspace privado fuera del repositorio, de la instalación del plugin y del perfil del host.
+Elige una ruta para el host previsto. Instalar más de una no sincroniza configuración ni estado de candidato. En todas las rutas, elige un workspace privado fuera del repositorio, de la instalación del plugin y del perfil del host. El `config.yaml` del repositorio pertenece únicamente a la distribución de perfil completo; el paquete portable no consume ni inyecta sus settings.
 
 ## Privacidad, acciones e integraciones opcionales
 

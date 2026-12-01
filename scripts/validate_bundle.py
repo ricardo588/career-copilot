@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -123,6 +124,7 @@ REQUIRED = [
     "scripts/claude_lifecycle.py",
     "scripts/hermes_lifecycle.py",
     "scripts/openclaw_lifecycle.py",
+    "tests/test_hermes_loader.py",
     ".claude/skills/career-copilot/SKILL.md",
     ".openclaw/skills/career-copilot/SKILL.md",
     "agent-adapters/chatgpt/INSTRUCTIONS.md",
@@ -245,6 +247,15 @@ def main() -> int:
             errors.append(f"forbidden portable runtime file in repository: {relative}")
 
     errors.extend(validate_frontmatter(ROOT / "skills/career-copilot/SKILL.md"))
+
+    loader_test = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_hermes_loader.py"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    if loader_test.returncode:
+        errors.append(f"Hermes portable loader test failed: {loader_test.stdout}{loader_test.stderr}".strip())
 
     try:
         matrix = json.loads((ROOT / "contracts/host-capabilities.json").read_text(encoding="utf-8"))

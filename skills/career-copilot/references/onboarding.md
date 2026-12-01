@@ -6,7 +6,7 @@ Create a candidate-owned workspace without storing personal information in the d
 
 ## Initialize
 
-Resolve the configured workspace. It must be outside the installed profile/distribution and outside any Git clone containing Career Copilot.
+Use the private workspace path explicitly supplied in the current request or confirmed with the user. The portable package has no injected workspace setting: installation or enablement never chooses or creates one. It must be outside the installed profile/distribution and outside any Git clone containing Career Copilot.
 
 ```bash
 python3 ${HERMES_SKILL_DIR}/scripts/bootstrap_workspace.py --workspace <WORKSPACE>

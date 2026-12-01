@@ -15,7 +15,7 @@ Reinstala desde una fuente validada si `career-copilot` no aparece. No copies un
 
 ## El espacio de trabajo se creó en el lugar incorrecto
 
-Detente antes de agregar datos personales. Crea un nuevo directorio fuera del repositorio y de la raíz del perfil, actualiza `skills.config.career_copilot.workspace` y vuelve a ejecutar bootstrap.
+Detente antes de agregar datos personales. Elige y confirma un nuevo directorio fuera del repositorio y de la raíz del perfil, y vuelve a ejecutar bootstrap y onboarding pasando esa ruta explícita. El paquete portable no actualiza ni lee `skills.config.career_copilot.workspace`.
 
 El script de onboarding rechaza intencionalmente un espacio de trabajo dentro del perfil.
 
