@@ -15,7 +15,7 @@ Use the host-specific guide, not a generic marketplace command:
 | OpenClaw | `executable_verified` | Copy the canonical core into the existing target agent workspace's `skills/` directory. | [OpenClaw](OPENCLAW.md) |
 | ChatGPT | `guide_only` | Read the workflow only; no local execution or workspace access is claimed. | [Local-host boundary](#local-host-boundary) |
 
-All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.0`.
+All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.1`.
 
 ## Canonical matrix
 

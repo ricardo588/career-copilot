@@ -82,6 +82,7 @@ No exportes un perfil personal de un host para distribuir este proyecto. El repo
 - [Nota de release: distribución como skill comunitario 0.15.0](docs/es/ROADMAP-0.15.0.md)
 - [Release de compatibilidad de ruta de skill para Hermes 0.18.0](docs/es/ROADMAP-0.18.0.md)
 - [Release de preparación para directorio Marketplace de Claude Code 0.19.0](docs/es/ROADMAP-0.19.0.md)
+- [Release inmutable de documentación multi-host 0.19.1](docs/es/ROADMAP-0.19.1.md)
 - [Catálogo versionado de cobertura de portales](skills/career-copilot/references/portal-catalog.es.md)
 - [Contrato de adquisición explícita y acciones](skills/career-copilot/references/acquisition-and-actions.es.md)
 - [Diseño de Triage transaccional Gmail 0.8](docs/es/ROADMAP-0.8.md)
@@ -98,7 +99,7 @@ Career Copilot tiene un núcleo portable y tres rutas ejecutables por host. Elig
 | **Hermes Agent** | Perfil aislado desde un checkout local fijado | [Hermes Agent](docs/es/HERMES.md) |
 | **ChatGPT** | Sólo guía; no se afirma ejecución local | [Límites de hosts](docs/es/AGENT-HOSTS.md#límite-de-hosts-locales) |
 
-El core liberado vigente es [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0). Empieza por el [resumen de instalación](docs/es/INSTALL.md) para comandos exactos, actualización y retiro.
+El core liberado vigente es [`v0.19.1`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.1). Empieza por el [resumen de instalación](docs/es/INSTALL.md) para comandos exactos, actualización y retiro.
 
 ### Límite de licencia y marketplace
 

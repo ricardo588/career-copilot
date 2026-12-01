@@ -5,8 +5,8 @@ Original English version: [docs/CLAUDE_CODE.md](../CLAUDE_CODE.md).
 Career Copilot está disponible para Claude Code mediante un artifacto público de marketplace hospedado en Git:
 
 - Marketplace: [`ricardo588/career-copilot-claude-marketplace`](https://github.com/ricardo588/career-copilot-claude-marketplace)
-- Artifacto Agent Skills publicado vigente: [`v1.0.1`](https://github.com/ricardo588/career-copilot-claude-marketplace/releases/tag/v1.0.1)
-- Core upstream canónico: Career Copilot [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0)
+- Artifacto Agent Skills publicado vigente: [`v1.0.2`](https://github.com/ricardo588/career-copilot-claude-marketplace/releases/tag/v1.0.2)
+- Core upstream canónico: Career Copilot [`v0.19.1`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.1)
 
 El [`SOURCE.json`](https://github.com/ricardo588/career-copilot-claude-marketplace/blob/main/SOURCE.json) del artifacto registra el tag upstream inmutable y commit completo. Contiene un skill y no declara hooks, servidores MCP, servidores LSP, tools, servicios, jobs cron, credenciales, configuración de proveedor, telemetría, dependencias ni runtime.
 

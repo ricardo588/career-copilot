@@ -15,7 +15,7 @@ Usa la guía específica del host, no un comando genérico de marketplace:
 | OpenClaw | `executable_verified` | Copiar el núcleo canónico al directorio `skills/` del workspace existente del agente objetivo. | [OpenClaw](OPENCLAW.md) |
 | ChatGPT | `guide_only` | Leer sólo el flujo; no se afirma ejecución local ni acceso al workspace. | [Límite de hosts locales](#límite-de-hosts-locales) |
 
-Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos gestionados por el host. El core liberado vigente es `v0.19.0`.
+Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos gestionados por el host. El core liberado vigente es `v0.19.1`.
 
 ## Matriz canónica
 

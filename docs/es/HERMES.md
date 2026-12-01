@@ -28,10 +28,10 @@ git --version
 
 ## Instala una release fijada
 
-Clona el release inmutable deseado. El ejemplo usa el core liberado vigente, `v0.19.0`.
+Clona el release inmutable deseado. El ejemplo usa el core liberado vigente, `v0.19.1`.
 
 ```bash
-git clone --depth 1 --branch v0.19.0 \
+git clone --depth 1 --branch v0.19.1 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \

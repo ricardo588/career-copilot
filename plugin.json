@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "career-copilot",
-  "version": "0.19.0",
+  "version": "0.19.1",
   "description": "Private, reviewable job-search skill that keeps candidate workspaces user-controlled and external actions draft-only by default.",
   "author": {
     "name": "Career Copilot contributors"

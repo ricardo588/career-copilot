@@ -72,6 +72,7 @@ Do not export a personal host profile to distribute this project. The repository
 - [Community Skill Distribution 0.15.0 release brief](docs/ROADMAP-0.15.0.md)
 - [Hermes skill-path compatibility release 0.18.0](docs/ROADMAP-0.18.0.md)
 - [Claude Code marketplace directory preparation release 0.19.0](docs/ROADMAP-0.19.0.md)
+- [Immutable multi-host documentation release 0.19.1](docs/ROADMAP-0.19.1.md)
 - [Versioned portal coverage catalog](skills/career-copilot/references/portal-catalog.md)
 - [Explicit acquisition and action contract](skills/career-copilot/references/acquisition-and-actions.md)
 - [Transactional Gmail Triage 0.8 design brief](docs/ROADMAP-0.8.md)
@@ -99,7 +100,7 @@ Career Copilot has one portable core and three executable host routes. Choose on
 | **Hermes Agent** | Isolated profile from a pinned local checkout | [Hermes Agent](docs/HERMES.md) |
 | **ChatGPT** | Guidance only; no local execution claim | [Host boundaries](docs/AGENT-HOSTS.md#local-host-boundary) |
 
-The current released core is [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0). Start with the [installation overview](docs/INSTALL.md) for exact commands, update and removal steps.
+The current released core is [`v0.19.1`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.1). Start with the [installation overview](docs/INSTALL.md) for exact commands, update and removal steps.
 
 ### License and marketplace boundary
 
