@@ -1,6 +1,6 @@
-# Career Copilot 0.18.0 — Candidato de release de plugin portable para Marketplace
+# Career Copilot 0.16.0 — Candidato de release de plugin portable para Marketplace
 
-English version: [docs/ROADMAP-0.18.0.md](../ROADMAP-0.18.0.md).
+English version: [docs/ROADMAP-0.16.0.md](../ROADMAP-0.16.0.md).
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ Preparar el repositorio público como paquete portable Agent Plugins v1 para una
 
 ## Alcance local entregado
 
-- El `plugin.json` raíz declara el esquema Agent Plugins v1, identidad `career-copilot`, licencia Apache-2.0 y versión `0.18.0`.
+- El `plugin.json` raíz declara el esquema Agent Plugins v1, identidad `career-copilot`, licencia Apache-2.0 y versión `0.16.0`.
 - El paquete reutiliza directamente `skills/career-copilot/`; no se agregó un árbol de skill duplicado.
 - El paquete es solo de skill: no contiene código de plugin, herramientas, hooks, middleware, servidor MCP, servicio, cron, hook de instalación/red, telemetría, requisito de secreto/configuración ni manifiesto de dependencias.
 - La documentación de Marketplace en inglés y español describe comandos de ciclo de vida, namespaces, convivencia de rutas, privacidad, integraciones opcionales, eliminación segura para workspaces y la diferencia entre validación local y admisión al catálogo.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -30,7 +31,12 @@ class PluginManifestTests(unittest.TestCase):
     def test_portable_manifest_identity(self) -> None:
         self.assertEqual(SCHEMA_URL, self.manifest["$schema"])
         self.assertEqual("career-copilot", self.manifest["name"])
-        self.assertEqual("0.17.0", self.manifest["version"])
+        version = self.manifest["version"]
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        distribution = (ROOT / "distribution.yaml").read_text(encoding="utf-8")
+        skill = (ROOT / "skills/career-copilot/SKILL.md").read_text(encoding="utf-8")
+        self.assertIsNotNone(re.search(rf"(?m)^version:\s*{re.escape(version)}\s*$", distribution))
+        self.assertIsNotNone(re.search(rf"(?m)^version:\s*{re.escape(version)}\s*$", skill))
         self.assertEqual("Apache-2.0", self.manifest["license"])
         self.assertTrue(self.manifest["description"])
 

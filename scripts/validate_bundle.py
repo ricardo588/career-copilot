@@ -225,10 +225,13 @@ def main() -> int:
             errors.append(f"forbidden runtime/private path in repository: {name}")
 
     distribution = (ROOT / "distribution.yaml").read_text(encoding="utf-8")
+    distribution_version_match = re.search(r"(?m)^version:\s*(\S+)\s*$", distribution)
+    distribution_version = distribution_version_match.group(1) if distribution_version_match else None
     for key in ("name", "version", "description", "hermes_requires"):
         if not re.search(rf"(?m)^{key}:\s*\S", distribution):
             errors.append(f"distribution.yaml missing {key}")
 
+    release_version: str | None = None
     try:
         plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -238,8 +241,12 @@ def main() -> int:
             errors.append("plugin.json must target Agent Plugins v1 schema")
         if plugin.get("name") != "career-copilot":
             errors.append("plugin.json name must be career-copilot")
-        if plugin.get("version") != "0.17.0":
-            errors.append("plugin.json version must be 0.17.0")
+        release_version = plugin.get("version")
+        if not isinstance(release_version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", release_version):
+            errors.append("plugin.json version must be a semantic version")
+            release_version = None
+        elif distribution_version != release_version:
+            errors.append("distribution.yaml version must match plugin.json version")
         if PORTABLE_FORBIDDEN_KEYS.intersection(plugin):
             errors.append("plugin.json declares prohibited portable capabilities")
 
@@ -247,7 +254,12 @@ def main() -> int:
         if (ROOT / relative).exists():
             errors.append(f"forbidden portable runtime file in repository: {relative}")
 
-    errors.extend(validate_frontmatter(ROOT / "skills/career-copilot/SKILL.md"))
+    skill_path = ROOT / "skills/career-copilot/SKILL.md"
+    errors.extend(validate_frontmatter(skill_path))
+    skill_version_match = re.search(r"(?m)^version:\s*(\S+)\s*$", skill_path.read_text(encoding="utf-8"))
+    skill_version = skill_version_match.group(1) if skill_version_match else None
+    if release_version and skill_version != release_version:
+        errors.append("skills/career-copilot/SKILL.md version must match plugin.json version")
 
     loader_test = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_hermes_loader.py"],

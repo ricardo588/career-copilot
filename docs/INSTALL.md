@@ -4,7 +4,7 @@ Versión en español: [docs/es/INSTALL.md](es/INSTALL.md).
 
 This page documents the **Hermes-specific adapter**. Career Copilot's portable core also supports Claude Code and OpenClaw, while ChatGPT receives guidance only; select the appropriate host in [AGENT-HOSTS.md](AGENT-HOSTS.md) before following any command here. Each person gets a separate private workspace; the repository contains no candidate data.
 
-## Marketplace plugin package (0.18.0 cumulative release)
+## Marketplace plugin package (0.18.0 Hermes skill-path compatibility release)
 
 The root `plugin.json` is a portable Agent Plugins v1, skill-only package that directly reuses `skills/career-copilot/`. It is distinct from the complete-profile instructions below. It has no plugin code, tools, hooks, MCP server, service, credentials, provider configuration, telemetry, dependencies, or install-time network behavior.
 

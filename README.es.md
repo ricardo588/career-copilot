@@ -77,7 +77,7 @@ No exportes un perfil personal de un host para distribuir este proyecto. El repo
 - [Roadmap de alcance integrado de adquisición segura 0.11.0](docs/es/ROADMAP-0.11.0.md)
 - [Roadmap de skills portables y selección de proveedores 0.12.0](docs/es/ROADMAP-0.12.0.md)
 - [Nota de release: distribución como skill comunitario 0.15.0](docs/es/ROADMAP-0.15.0.md)
-- [Release acumulativo multi-host 0.18.0](docs/es/ROADMAP-0.18.0.md)
+- [Release de compatibilidad de ruta de skill para Hermes 0.18.0](docs/es/ROADMAP-0.18.0.md)
 - [Catálogo versionado de cobertura de portales](skills/career-copilot/references/portal-catalog.es.md)
 - [Contrato de adquisición explícita y acciones](skills/career-copilot/references/acquisition-and-actions.es.md)
 - [Diseño de Triage transaccional Gmail 0.8](docs/es/ROADMAP-0.8.md)

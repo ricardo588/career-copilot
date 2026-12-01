@@ -67,7 +67,7 @@ Do not export a personal host profile to distribute this project. The repository
 - [Integrated Safe Acquisition Scope 0.11.0 roadmap](docs/ROADMAP-0.11.0.md)
 - [Portable Agent Skills and Provider Selection 0.12.0 roadmap](docs/ROADMAP-0.12.0.md)
 - [Community Skill Distribution 0.15.0 release brief](docs/ROADMAP-0.15.0.md)
-- [Cumulative multi-host release 0.18.0](docs/ROADMAP-0.18.0.md)
+- [Hermes skill-path compatibility release 0.18.0](docs/ROADMAP-0.18.0.md)
 - [Versioned portal coverage catalog](skills/career-copilot/references/portal-catalog.md)
 - [Explicit acquisition and action contract](skills/career-copilot/references/acquisition-and-actions.md)
 - [Transactional Gmail Triage 0.8 design brief](docs/ROADMAP-0.8.md)

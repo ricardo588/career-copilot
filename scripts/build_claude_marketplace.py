@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import sys
@@ -29,6 +30,15 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(64 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def release_version() -> str:
+    """Read the portable package version so generated artifacts retain provenance."""
+    manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+    version = manifest.get("version")
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("plugin.json must declare a semantic version")
+    return version
 
 
 def source_files(source: Path) -> list[Path]:
@@ -87,7 +97,7 @@ def build(output: Path) -> Path:
 
         plugin_manifest = {
             "name": PLUGIN_NAME,
-            "version": "0.17.0",
+            "version": release_version(),
             "description": "Private, reviewable job-search skill with draft-only defaults.",
             "author": {"name": "Career Copilot contributors"},
         }
