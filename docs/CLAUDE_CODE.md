@@ -1,51 +1,59 @@
-# Claude Code local marketplace package
+# Claude Code distribution
 
 Versión en español: [docs/es/CLAUDE_CODE.md](es/CLAUDE_CODE.md).
 
-## Current evidence
+Career Copilot is available to Claude Code through a public, Git-hosted marketplace artifact:
 
-The stdlib-only builder creates a self-contained local marketplace outside this repository. It copies the canonical `skills/career-copilot/` tree, checks every copied file by SHA-256, refuses links and known runtime/private-state names, and emits only:
+- Marketplace: [`ricardo588/career-copilot-claude-marketplace`](https://github.com/ricardo588/career-copilot-claude-marketplace)
+- Current published Agent Skills artifact: [`v1.0.1`](https://github.com/ricardo588/career-copilot-claude-marketplace/releases/tag/v1.0.1)
+- Canonical upstream core: Career Copilot [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0)
 
-- `.claude-plugin/marketplace.json` with a relative source below the marketplace root;
-- `plugins/career-copilot/.claude-plugin/plugin.json`;
-- `plugins/career-copilot/skills/career-copilot/`, an exact checked copy of the canonical core.
+The artifact's [`SOURCE.json`](https://github.com/ricardo588/career-copilot-claude-marketplace/blob/main/SOURCE.json) records the immutable upstream tag and full commit. It contains one skill and declares no hooks, MCP servers, LSP servers, tools, services, cron jobs, credentials, provider configuration, telemetry, dependencies or runtime.
 
-The Claude plugin is skill-only. Its manifest declares no hooks, MCP, tools, cron, telemetry, capabilities, configuration schema, credentials, dependencies, or runtime.
+## Install from the Git marketplace
 
-Build and inspect a disposable package:
-
-```bash
-python3 scripts/build_claude_marketplace.py --output "$(mktemp -d)/career-copilot-claude-marketplace"
-```
-
-`python3 -m unittest discover -s tests -v` validates JSON, names, local source shape, capability absence, and complete tree-hash equivalence. The generated output is intentionally untracked and must remain outside the repository.
-
-## Installation and rollback when Claude CLI is available
-
-After reviewing the generated output, use Claude Code's documented commands from the marketplace directory:
+With a current Claude Code CLI:
 
 ```bash
-claude plugin validate
-claude plugin marketplace add .
-claude plugin install career-copilot@career-copilot-local
+claude plugin marketplace add ricardo588/career-copilot-claude-marketplace
+claude plugin install career-copilot@ricardo-career-copilot --scope user
 claude plugin list
-# Disable/remove with the documented Claude Code lifecycle commands.
+claude plugin details career-copilot@ricardo-career-copilot
 ```
 
-Removing the plugin must remove only Claude's installed copy. Keep a user workspace external to the marketplace, checkout, and Git repositories; plugin removal must not delete it.
+Start a new Claude Code session after installation. Installation does not create a candidate workspace or take an external action; provide a private workspace explicitly before bootstrap/onboarding.
 
-## Verified local lifecycle
+## Disable, uninstall and remove
 
-With Claude Code `2.1.326`, the disposable lifecycle now passes:
+```bash
+claude plugin disable career-copilot@ricardo-career-copilot --scope user
+claude plugin uninstall career-copilot@ricardo-career-copilot --scope user
+claude plugin marketplace remove ricardo-career-copilot --scope user
+```
+
+These commands remove only Claude Code's installed copy and marketplace registration. Keep candidate data outside the artifact, Claude cache/configuration and every Git repository.
+
+## Public Git marketplace is not the Anthropic Directory
+
+This repository is installable as a marketplace controlled by its maintainer. It is **not** evidence of submission, admission, searchability or installation from Anthropic's official Directory. Directory publication is a distinct provider process and requires separate account eligibility and verification.
+
+## Local builder and lifecycle evidence
+
+The stdlib-only builder can produce a self-contained disposable marketplace from the canonical core:
+
+```bash
+python3 scripts/build_claude_marketplace.py \
+  --output "$(mktemp -d)/career-copilot-claude-marketplace"
+```
+
+It copies `skills/career-copilot/`, verifies every copied file by SHA-256, rejects links and known private/runtime paths, and emits only the marketplace manifest, a skill-only plugin manifest, and a checked core copy.
+
+With Claude Code `2.1.326`, the disposable lifecycle passed:
 
 ```bash
 python3 scripts/claude_lifecycle.py
 ```
 
-It builds and validates the local marketplace, adds it into a disposable `CLAUDE_CONFIG_DIR`, installs and discovers `career-copilot@career-copilot-local`, runs the synthetic demo from the **installed** core, disables/uninstalls it, removes the marketplace, and verifies that the external synthetic private workspace survived. `claude plugin details` reports one skill and zero hooks, MCP servers, or LSP servers.
+It builds, validates, adds, installs and discovers the marketplace; runs the synthetic demo from the **installed** core; disables, uninstalls and removes it; and verifies that an external synthetic private workspace survived. `claude plugin details` reports exactly one skill and zero hooks, MCP servers or LSP servers.
 
-The lifecycle uses no Claude account, login, provider configuration, Anthropic directory submission, or public marketplace. The package is `executable_verified` only for this tested local lifecycle; this does not imply public listing or authorization for publication.
-
-## v0.19 reviewable distribution boundary
-
-`v0.19.0` makes the generated Claude marketplace version follow the canonical portable manifest and records the release-preparation boundary. A distribution artifact may be published only from a validated, immutable upstream tag and must record that exact tag and full commit in its provenance. A public artifact repository or a successful local lifecycle is **not** evidence of Anthropic directory admission, searchability, or installation from an official marketplace.
+The lifecycle uses no Claude account, provider configuration, Anthropic Directory submission or network action. It is executable evidence for the documented Git/local marketplace routes, not a claim of Directory admission.

@@ -1,23 +1,58 @@
-# Evidencia local de skill OpenClaw
+# Distribución para OpenClaw
 
-English version: [docs/OPENCLAW.md](../OPENCLAW.md).
+Original English version: [docs/OPENCLAW.md](../OPENCLAW.md).
 
-## Paquete canónico
+## Ruta de instalación soportada: skill de workspace
 
-`skills/career-copilot/` es el único source canónico instalable para OpenClaw. Contiene `SKILL.md`, scripts, referencias, plantillas y ejemplos sintéticos. No hay un árbol copiado de scripts específico para OpenClaw. `.openclaw/skills/career-copilot/SKILL.md` se conserva sólo como puntero legacy para lectores del checkout; no es un paquete de instalación autocontenido.
+El source canónico de Career Copilot para OpenClaw es [`skills/career-copilot/`](../../skills/career-copilot/). OpenClaw descubre un `SKILL.md` en cualquier ubicación bajo el directorio `skills/` del workspace de un agente. Instala un release revisado en el **workspace existente del agente OpenClaw que debe usar Career Copilot**; nunca uses un workspace de candidato como workspace del agente.
 
-## Lifecycle aislado de skill gestionado
+```bash
+# Conserva el checkout fuente fuera de datos de candidato y fíjalo a un release revisado.
+git clone --depth 1 --branch v0.19.0 \
+  https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
-Ejecuta el lifecycle sólo desde este checkout:
+# Deben nombrar al agente OpenClaw objetivo existente y su workspace configurado.
+OPENCLAW_AGENT="id-de-tu-agente-openclaw"
+OPENCLAW_WORKSPACE="/ruta/absoluta/al-workspace-del-agente-openclaw"
+mkdir -p "$OPENCLAW_WORKSPACE/skills"
+cp -R "$HOME/src/career-copilot/skills/career-copilot" \
+  "$OPENCLAW_WORKSPACE/skills/career-copilot"
+
+openclaw skills --agent "$OPENCLAW_AGENT" check
+openclaw skills --agent "$OPENCLAW_AGENT" info career-copilot
+```
+
+Inicia una sesión nueva después de que aparezca el skill. Si un Gateway activo conserva un snapshot anterior de skills, reinícialo antes de probar la copia nueva.
+
+Para actualizar, clona un tag nuevo revisado y reemplaza sólo `$OPENCLAW_WORKSPACE/skills/career-copilot`. Para retirarlo, elimina exactamente ese directorio instalado. Ninguna operación debe borrar el checkout fuente ni un workspace externo de candidato.
+
+## Alcance y límite de seguridad
+
+El skill instalado debe mantener la misma política portable que el core canónico:
+
+- Los datos de candidato quedan en un workspace privado fuera del checkout fuente y de todo repositorio Git.
+- Instalar/descubrir no crea ese workspace, no configura modelo/proveedor/canal/gateway, no abre login ni hace una petición de red.
+- El modo externo predeterminado es `draft_only`; cada acción externa requiere autorización humana exacta y vigente.
+- Retirar el skill borra sólo la copia de skill del host, no un workspace de candidato.
+
+`.openclaw/skills/career-copilot/SKILL.md` en este checkout es un puntero legacy para lectores. No es un paquete de instalación autocontenido.
+
+## Por qué esta es la ruta documentada
+
+La documentación vigente de skills de OpenClaw especifica raíces de descubrimiento para `skills/` del workspace, `.agents/skills` del proyecto, librería personal, skills gestionados/state y directorios extra. La ruta de workspace anterior mantiene el alcance explícito y no requiere un registry ni instalación global.
+
+El OpenClaw `2026.5.18` instalado no aceptaba el formato más nuevo `openclaw skills install ./skills/career-copilot` (`Invalid skill slug`). Esa limitación no afecta el descubrimiento por directorio documentado, y este proyecto no afirma ese comando como método de instalación.
+
+## Evidencia de lifecycle aislado
+
+Desde este checkout, el lifecycle determinista valida la ruta de descubrimiento de estado gestionado sin tocar el estado real de OpenClaw:
 
 ```bash
 python3 scripts/openclaw_lifecycle.py
 ```
 
-El script usa workspace, state directory, config path, home y workspace privado externo sintético desechables. Copia el source canónico al root gestionado configurado, `<state-dir>/skills/career-copilot`, sin tocar el estado real de OpenClaw. Ese es el root local de descubrimiento de skills gestionados documentado por OpenClaw.
+Crea rutas desechables de workspace, estado, configuración, home y workspace externo sintético; copia el source canónico a `OPENCLAW_STATE_DIR/skills/career-copilot`; exige que `openclaw skills info`/`check` reporte la copia como `openclaw-managed`, lista y visible; ejecuta la demo sintética desde la copia instalada; la retira; y comprueba que sobrevivió el sentinel del workspace externo. El lifecycle no usa registry, login ClawHub, credencial, proveedor, canal, modelo, configuración Gateway, telemetría, acción de red ni publicación.
 
-Después, el lifecycle exige que `openclaw skills info` reporte la copia como `openclaw-managed` y visible al modelo, y que `openclaw skills check` la reporte lista y visible. Ejecuta el demo sintético desde la copia instalada, requiriendo cero acciones externas y cero ejecución de red. Finalmente elimina la copia gestionada desechable, exige que el host la reporte ausente y verifica que sobrevivió el sentinel del workspace privado externo sintético.
+## ClawHub no está soportado deliberadamente
 
-OpenClaw `2026.5.18` aún rechaza el formato más nuevo de instalador por CLI `openclaw skills install ./skills/career-copilot` con `Invalid skill slug`. Esa limitación no bloquea el lifecycle de skill gestionado: el host instalado descubre su root de estado `skills/` configurado. Por tanto, el source queda `executable_verified` para esta ruta local gestionada, no para admisión de ClawHub ni para el instalador CLI nuevo.
-
-No se usa ni agrega metadata de ClawHub, login, telemetría, configuración de gateway, canal, modelo, credencial, red ni publicación.
+La documentación actual de formato de skill de ClawHub declara `MIT-0`. Career Copilot requiere Apache-2.0, por lo que ClawHub no puede ser una ruta de distribución Apache-2.0. Usa en su lugar la instalación de skill de workspace anterior.

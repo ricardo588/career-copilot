@@ -1,127 +1,96 @@
-# Install with Hermes Agent
+# Installation overview
 
 Versión en español: [docs/es/INSTALL.md](es/INSTALL.md).
 
-This page documents the **Hermes-specific adapter**. Career Copilot's portable core also supports Claude Code and OpenClaw, while ChatGPT receives guidance only; select the appropriate host in [AGENT-HOSTS.md](AGENT-HOSTS.md) before following any command here. Each person gets a separate private workspace; the repository contains no candidate data.
+Career Copilot has one canonical portable core, [`skills/career-copilot/`](../skills/career-copilot/), and thin host-specific distribution layouts. Choose **one** host route below; the commands are not interchangeable.
 
-## Marketplace plugin package (0.19.0 Claude marketplace-directory preparation release)
+The currently released core is [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0). All official Career Copilot artifacts are Apache-2.0. A registry that applies a different license is not an installation route for this project.
 
-The root `plugin.json` is a portable Agent Plugins v1, skill-only package that directly reuses `skills/career-copilot/`. It is distinct from the complete-profile instructions below. It has no plugin code, tools, hooks, MCP server, service, credentials, provider configuration, telemetry, dependencies, or install-time network behavior.
+## Before installation
 
-It is locally validated but not catalog-admitted, approved, or discoverable. Do not run `hermes plugins install career-copilot` as though it were a current catalog name. After a separately authorized release and catalog admission, the reviewed lifecycle will be:
+- Use a current release of the chosen host and Python 3.11+ for Career Copilot's deterministic scripts.
+- Put the candidate workspace outside this checkout, host package/cache and all Git repositories.
+- Installation never creates a candidate workspace or enables external actions. Bootstrap/onboarding needs an explicit private path.
+- The default external-action mode is `draft_only`; `confirm_each_external` requires a fresh confirmation for every exact external action.
+
+## Claude Code — public Git marketplace
+
+**Status:** executable lifecycle verified with Claude Code `2.1.326`. This is a public Git-hosted marketplace, not an Anthropic Directory listing.
 
 ```bash
-hermes plugins install career-copilot
-hermes plugins enable career-copilot
-hermes plugins disable career-copilot
-hermes plugins remove career-copilot
+claude plugin marketplace add ricardo588/career-copilot-claude-marketplace
+claude plugin install career-copilot@ricardo-career-copilot --scope user
+claude plugin list
 ```
 
-Portable packages install disabled. Enabling exposes a plugin-namespaced skill in a new session; it does not start a service or create a workspace. Removing it deletes only the installed package, never a user-selected candidate workspace. Read [Marketplace package details](PLUGIN_MARKETPLACE.md) before choosing this route.
-
-For the portable route, provide or confirm a private workspace path explicitly in the current request before running bootstrap or onboarding. The portable package does not read an injected `career_copilot.workspace` setting, and installation or enablement never creates a workspace. The complete-profile instructions below are a separate route; its `config.yaml` is not portable-package configuration.
-
-## Quick links for end users
-
-| Method | File | Best for |
-|--------|------|----------|
-| **One-liner (Linux/macOS/WSL)** | [`install.sh`](../install.sh) | Users comfortable with Terminal |
-| **Double-click (macOS)** | [`Install_Career_Copilot.command`](../Install_Career_Copilot.command) | Zero-terminal experience |
-| **Step-by-step guide** | [`QUICKSTART_NONTECH.md`](../QUICKSTART_NONTECH.md) | Anyone who wants to read first |
-
-## Prerequisites
-
-- Hermes Agent 0.20.0 or newer
-- Python 3.11 or newer
-- Git
-- Access to the public distribution repository
-- A configured model provider in Hermes
-
-Verify:
+Start a new Claude Code session after installation. To inspect or remove it:
 
 ```bash
-hermes --version
-python3 --version
-git --version
+claude plugin details career-copilot@ricardo-career-copilot
+claude plugin disable career-copilot@ricardo-career-copilot --scope user
+claude plugin uninstall career-copilot@ricardo-career-copilot --scope user
+claude plugin marketplace remove ricardo-career-copilot --scope user
 ```
 
-## 1. Obtain the repository
+Read [Claude Code distribution](CLAUDE_CODE.md) for the artifact provenance, update boundary and local-builder route.
 
-The repository is public. Clone it directly or install from GitHub without credentials:
+## OpenClaw — workspace skill
+
+**Status:** executable lifecycle verified with OpenClaw `2026.5.18` through its documented workspace/state skill discovery. Install the canonical skill in the **existing workspace of the agent that should use it**, not in a candidate workspace.
 
 ```bash
-git clone https://github.com/ricardo588/career-copilot.git
+# Pin the source to the current release; choose any non-private source directory.
+git clone --depth 1 --branch v0.19.0 \
+  https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
+
+# Set these to the existing OpenClaw agent and its configured workspace; never use candidate data.
+OPENCLAW_AGENT="your-openclaw-agent-id"
+OPENCLAW_WORKSPACE="/absolute/path/to/openclaw-agent-workspace"
+mkdir -p "$OPENCLAW_WORKSPACE/skills"
+cp -R "$HOME/src/career-copilot/skills/career-copilot" \
+  "$OPENCLAW_WORKSPACE/skills/career-copilot"
+
+openclaw skills --agent "$OPENCLAW_AGENT" check
+openclaw skills --agent "$OPENCLAW_AGENT" info career-copilot
 ```
 
-## 2. Install an isolated profile
+For an update, replace only `$OPENCLAW_WORKSPACE/skills/career-copilot` with a reviewed newer tagged copy. For removal, delete exactly that installed skill directory; do not delete the source checkout or candidate workspace. Start a new session (or restart the Gateway if its skill snapshot has not refreshed). Read [OpenClaw distribution](OPENCLAW.md) for scope, verification and CLI-version limits.
 
-From a local clone:
+## Hermes Agent — isolated profile
 
-```bash
-hermes profile install /path/to/career-copilot --name my-career-copilot --alias
-```
-
-Or from a GitHub repository the installer can access:
+**Status:** executable lifecycle verified with Hermes Agent 0.20.0+. Clone the desired release and install the complete isolated profile from that local checkout:
 
 ```bash
-hermes profile install ricardo588/career-copilot --name my-career-copilot --alias
-```
-
-The installer validates `distribution.yaml` and copies only distribution-owned files.
-
-## 3. Configure Hermes
-
-```bash
+git clone --depth 1 --branch v0.19.0 \
+  https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
+hermes profile install "$HOME/src/career-copilot" \
+  --name my-career-copilot --alias
 hermes -p my-career-copilot setup
-hermes -p my-career-copilot config migrate
 hermes -p my-career-copilot skills list
 ```
 
-Confirm that `career-copilot` is enabled.
+Then choose a private workspace and start onboarding. The full setup, update and removal boundary is in [Hermes Agent distribution](HERMES.md). A direct profile install is independent of Hermes catalog admission.
 
-## 4. Create a private workspace
+## ChatGPT — guidance only
 
-Choose a directory outside the cloned repository and outside the Hermes profile directory.
+ChatGPT can use the workflow guidance, but this repository does not claim that ChatGPT installs a local skill, executes scripts, or accesses a private workspace. Read [host support and portability](AGENT-HOSTS.md#local-host-boundary).
 
-```bash
-SKILL_DIR="$HOME/.hermes/profiles/my-career-copilot/skills/career-copilot"
-WORKSPACE="$HOME/Documents/CareerCopilot"
-python3 "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
-python3 "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start
-```
+## Unsupported registry route: ClawHub
 
-The bootstrap does not overwrite existing files. Onboarding checkpoints to a hidden JSON file and creates backups before finalizing `profile.yaml` or `rules.yaml`.
+Do not install Career Copilot from ClawHub. Its current skill-format documentation declares `MIT-0`; that conflicts with Career Copilot's Apache-2.0 requirement. The supported OpenClaw route is the workspace-skill installation above.
 
-## 5. Start the assistant
+## Verify the source before use
 
 ```bash
-hermes -p my-career-copilot chat -s career-copilot
+cd "$HOME/src/career-copilot"
+python3 scripts/validate_bundle.py
+python3 -m unittest discover -s tests -v
+python3 skills/career-copilot/scripts/privacy_scan.py .
 ```
 
-Suggested first message:
-
-> Continue my Career Copilot onboarding. First ask whether I already have a CV; if I do, extract supported information locally and ask me to confirm or correct it. Then ask one short section at a time for anything missing, checkpoint every confirmed answer, and keep the default draft-only mode.
-
-`draft_only` blocks external actions. Other users may explicitly opt in to `confirm_each_external`; each exact action and destination still needs fresh confirmation. For a profile that must never change modes, initialize onboarding with `start --lock-draft-only`.
-
-## 6. Verify isolation
-
-- Generated candidate state exists only under the chosen workspace. A source CV may remain at its user-chosen local path and must never be copied into the clone or installed profile.
-- No CV, contact, compensation data or credentials appear in the clone.
-- `git status --short` remains clean after using the assistant.
-- External integrations remain disabled until configured locally.
-
-## Updating
-
-Update the source clone, review release notes, then reinstall into a disposable profile before replacing a working profile.
+The synthetic demo is safe to run only in a temporary output directory and must report zero external actions:
 
 ```bash
-git pull --ff-only
-hermes profile install . --name career-copilot-upgrade-test
-hermes -p career-copilot-upgrade-test skills list
+OUTPUT_DIR="$(mktemp -d)/career-copilot-demo"
+python3 skills/career-copilot/scripts/run_synthetic_demo.py --output-dir "$OUTPUT_DIR"
 ```
-
-For 0.9.1, no private-data migration is required. Existing onboarding checkpoints gain empty `search.target_companies` and `search.selected_job_portals` lists when resumed; existing workspaces and local CSV trackers remain compatible. Portal suggestions are local, transparent coverage heuristics based only on declared roles and eligible geography, not live market rankings. Gmail evidence, idempotency-ledger and adapter audit directories are created only when an optional adapter command is run in a user-selected private workspace. Optional Obsidian Kanban projection never scans or migrates a vault; it requires an explicit vault, board-relative Markdown path, lane and reviewed artifact. The 0.7 onboarding checkpoint migration to schema 5 remains applicable to profiles that predate it; do not add compensation columns manually—see
-`skills/career-copilot/references/tracker-compensation-migration.md`.
-
-Never use a personal profile export as an upgrade or distribution mechanism.

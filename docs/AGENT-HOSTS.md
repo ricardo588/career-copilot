@@ -4,6 +4,19 @@ Versión en español: [docs/es/AGENT-HOSTS.md](es/AGENT-HOSTS.md).
 
 Career Copilot is local-first. Its canonical portable core is `skills/career-copilot/`: a `SKILL.md`, deterministic Python scripts, references, templates and synthetic examples. It contains no candidate data, credentials or host-profile state.
 
+## Supported installation paths
+
+Use the host-specific guide, not a generic marketplace command:
+
+| Host | Classification | Install path | Guide |
+|---|---|---|---|
+| Hermes Agent | `executable_verified` | Clone a reviewed release and install an isolated profile from the local checkout. | [Hermes](HERMES.md) |
+| Claude Code | `executable_verified` | Add the public Git-hosted marketplace and install its one skill. | [Claude Code](CLAUDE_CODE.md) |
+| OpenClaw | `executable_verified` | Copy the canonical core into the existing target agent workspace's `skills/` directory. | [OpenClaw](OPENCLAW.md) |
+| ChatGPT | `guide_only` | Read the workflow only; no local execution or workspace access is claimed. | [Local-host boundary](#local-host-boundary) |
+
+All supported executable paths preserve a user-selected private workspace outside the package/checkouts and Git repositories, begin in `draft_only`, require current exact authorization for each external action, and remove only host-managed files. The current released core is `v0.19.0`.
+
 ## Canonical matrix
 
 `contracts/host-capabilities.json` is the versioned, offline source of truth for host classification. It intentionally uses JSON rather than YAML so the repository can validate it with the Python standard library and no new dependency. Read [the host contract](../contracts/host-contract.md) before changing it.
@@ -18,11 +31,15 @@ The classifications mean:
 - `guide_only`: instructions may explain the workflow but cannot claim local execution or private-workspace access.
 - `not_prioritized`: no compatibility or support commitment.
 
-Hermes Agent is `executable_verified`: `scripts/hermes_lifecycle.py` runs its real local `file://` install, enable/discover, real-loader check of the installed copy (`skills_loaded == 1`, no diagnostics), installed-copy synthetic operation, disable and remove lifecycle in a disposable `HERMES_HOME`, then checks a synthetic external workspace survived. This does not imply catalog admission, a provider configuration, or publication.
+### Evidence summary
 
-Claude Code is `executable_verified`: `scripts/claude_lifecycle.py` builds and hash-checks the local skill-only marketplace, then validates, installs, discovers, runs the installed-core synthetic demo, disables, uninstalls and removes it inside a disposable `CLAUDE_CONFIG_DIR`. The lifecycle verifies an external workspace sentinel and reports one skill with zero hooks/MCP/LSP servers. Read [Claude Code local marketplace package](CLAUDE_CODE.md).
+- **Hermes Agent:** `scripts/hermes_lifecycle.py` runs a real local `file://` install, enable/discover, real-loader check of the installed copy (`skills_loaded == 1`, no diagnostics), installed-copy synthetic operation, disable and removal in a disposable `HERMES_HOME`, then verifies that an external synthetic workspace survived. This does not imply catalog admission, provider configuration or publication.
+- **Claude Code:** `scripts/claude_lifecycle.py` builds and hash-checks the skill-only marketplace, validates, installs, discovers, runs the installed-core synthetic demo, disables, uninstalls and removes it inside a disposable `CLAUDE_CONFIG_DIR`. It verifies an external workspace sentinel and reports one skill with zero hooks/MCP/LSP. This does not imply Anthropic Directory admission.
+- **OpenClaw:** `scripts/openclaw_lifecycle.py` copies the canonical source into a disposable configured managed-skill root, verifies that OpenClaw reports the installed copy as `openclaw-managed`, ready and visible, runs the installed-copy synthetic demo, removes it and verifies that the external synthetic workspace survived. OpenClaw `2026.5.18` did not parse `openclaw skills install ./path`; the documented workspace/state-directory discovery is the supported route.
 
-OpenClaw is `executable_verified`: `scripts/openclaw_lifecycle.py` copies the canonical source into its disposable configured managed-skill root, verifies that OpenClaw reports the installed copy as `openclaw-managed`, ready and visible, runs the installed-copy synthetic demo, removes it and verifies that the external synthetic workspace survived. The installed `2026.5.18` CLI does not yet parse the newer `openclaw skills install ./path` form, but it does discover its managed state `skills/` root. No registry, ClawHub, gateway, login, credential, provider, channel, model, network action or publication is involved. Read [OpenClaw local skill evidence](OPENCLAW.md).
+## License and registry boundary
+
+Career Copilot source and generated artifacts are Apache-2.0. Marketplace/catalog text does not establish publication, listing, account, submission or admission. A provider route that imposes a different license is not supported: ClawHub's current skill-format documentation declares `MIT-0`, so it is not an Apache-2.0 Career Copilot distribution route.
 
 ## How to update the matrix
 
@@ -31,8 +48,6 @@ OpenClaw is `executable_verified`: `scripts/openclaw_lifecycle.py` copies the ca
 3. Keep local requirements and known limits explicit.
 4. Before using `executable_verified`, implement a thin adapter and attach reviewable evidence for every [contract criterion](../contracts/host-contract.md#executable-gate-and-evidence), including a real local lifecycle result.
 5. Run `python3 scripts/validate_bundle.py` and `python3 -m unittest discover -s tests -v`. The shared synthetic suite validates the contract; it does not pretend uninstalled hosts were tested.
-
-Marketplace text in the matrix is documentation, not a publication, listing, account, submission or admission. Phase 1 adds no host runtime, MCP, hooks, network, telemetry, dependency, permission, account action or external publication.
 
 ## Local-host boundary
 

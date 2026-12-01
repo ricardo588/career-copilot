@@ -6,7 +6,7 @@
 
 Versión original en inglés: [README.md](README.md).
 
-Operaciones de búsqueda de empleo local-first y centradas en la privacidad para hosts de agentes de IA. Hermes Agent completó una verificación local aislada de lifecycle. Claude Code tiene un generador de marketplace local comprobado por hashes, pero no evidencia local de lifecycle por falta del CLI; OpenClaw queda pendiente porque su CLI instalado sólo expone un instalador por slug de ClawHub. ChatGPT cuenta con un paquete sólo de guía. Consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md).
+Operaciones de búsqueda de empleo local-first y centradas en la privacidad para hosts de agentes de IA. Hermes Agent, Claude Code y OpenClaw completaron cada uno una verificación local aislada de lifecycle. Claude Code tiene un marketplace Git público validado por hashes; OpenClaw usa el descubrimiento de skills del workspace gestionado, no ClawHub. ChatGPT cuenta con un paquete sólo de guía. Consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md).
 
 ## Cómo ayuda Career Copilot en tu búsqueda de empleo
 
@@ -51,14 +51,17 @@ No exportes un perfil personal de un host para distribuir este proyecto. El repo
 
 ## Documentación
 
-- [Installation](docs/INSTALL.md) — referencia completa de CLI
-- [Non-technical quickstart](QUICKSTART_NONTECH.md) — línea única, archivo .command para macOS, guía paso a paso
-- [Quickstart](docs/QUICKSTART.md) — quickstart para desarrolladores
-- [Synthetic demo](docs/DEMO.md)
-- [Optional adapters](docs/ADAPTERS.md)
-- [Privacy and threat model](docs/PRIVACY.md)
-- [Paquete de plugin para Hermes Marketplace](docs/es/PLUGIN_MARKETPLACE.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Resumen de instalación](docs/es/INSTALL.md) — comandos, actualizaciones y retiro por host
+- [Hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md) — límites y modelo de soporte
+- [Distribución para Claude Code](docs/es/CLAUDE_CODE.md)
+- [Distribución para OpenClaw](docs/es/OPENCLAW.md)
+- [Distribución para Hermes Agent](docs/es/HERMES.md)
+- [Guía rápida para no técnicos](QUICKSTART_NONTECH.es.md)
+- [Inicio rápido de desarrollo](docs/es/QUICKSTART.md)
+- [Demo sintética](docs/es/DEMO.md)
+- [Adaptadores opcionales](docs/es/ADAPTERS.md)
+- [Privacidad y modelo de amenazas](docs/es/PRIVACY.md)
+- [Solución de problemas](docs/es/TROUBLESHOOTING.md)
 
 ### En español
 
@@ -84,57 +87,22 @@ No exportes un perfil personal de un host para distribuir este proyecto. El repo
 - [Diseño de Triage transaccional Gmail 0.8](docs/es/ROADMAP-0.8.md)
 - [Diseño de Operational Tracker 0.7](docs/es/ROADMAP-0.7.md)
 
-## Skill comunitario, plugin Marketplace y perfil completo de Hermes
+## Instalación por host
 
-Career Copilot tiene tres rutas de distribución distintas para Hermes. No son intercambiables:
+Career Copilot tiene un núcleo portable y tres rutas ejecutables por host. Elige una guía; no uses un comando de un host como comando de instalación de otro.
 
-| Ruta | Qué instala | Uso previsto |
+| Host | Ruta de instalación | Guía |
 |---|---|---|
-| **Skill comunitario** | Solo `career-copilot` y sus archivos de soporte necesarios. | Para quien ya tiene Hermes y quiere incorporar la capacidad manualmente. |
-| **Plugin Marketplace** | El mismo árbol `skills/career-copilot/` dentro de un paquete portable Agent Plugins v1. | Ruta opcional de descubrimiento curado después de una admisión independiente al catálogo. |
-| **Distribución de perfil** | Un perfil aislado completo con `SOUL.md`, configuración, el skill y documentación. | Para quien quiere Career Copilot preparado como su propio perfil de Hermes. |
+| **Claude Code** | Artifacto de marketplace público hospedado en Git | [Claude Code](docs/es/CLAUDE_CODE.md) |
+| **OpenClaw** | Núcleo canónico copiado al directorio `skills/` del workspace del agente objetivo | [OpenClaw](docs/es/OPENCLAW.md) |
+| **Hermes Agent** | Perfil aislado desde un checkout local fijado | [Hermes Agent](docs/es/HERMES.md) |
+| **ChatGPT** | Sólo guía; no se afirma ejecución local | [Límites de hosts](docs/es/AGENT-HOSTS.md#límite-de-hosts-locales) |
 
-Instala el skill comunitario en una configuración existente de Hermes:
+El core liberado vigente es [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0). Empieza por el [resumen de instalación](docs/es/INSTALL.md) para comandos exactos, actualización y retiro.
 
-```bash
-hermes skills install \
-  skills-sh/ricardo588/career-copilot/skills/career-copilot
-```
+### Límite de licencia y marketplace
 
-Instala la distribución de perfil completo:
-
-```bash
-hermes profile install github.com/ricardo588/career-copilot \
-  --name career-copilot \
-  --alias
-```
-
-En ambas rutas, conserva el workspace de cada candidato como privado y fuera de este repositorio y del perfil distribuido. El modo de acciones externas inicia en `draft_only`: Career Copilot no postula, envía mensajes, contacta personas, publica contenido ni muta un pipeline real automáticamente. Las integraciones con Google Sheets, Gmail y Obsidian son opcionales y requieren configuración y autorización de la persona usuaria. El paquete portable de Marketplace no tiene un setting de workspace inyectado: la persona usuaria o el host debe proporcionar y confirmar una ruta privada explícita antes de bootstrap u onboarding; instalarlo o habilitarlo nunca crea una. `config.yaml` aplica solo a la ruta de perfil completo.
-
-El paquete portable de Marketplace está implementado localmente y es revisable en la versión 0.19.0, pero todavía no es una ficha aprobada ni descubrible de Marketplace. Si y solo si una entrada de catálogo se admite posteriormente, sus comandos de ciclo de vida serán `hermes plugins install career-copilot`, `hermes plugins enable career-copilot`, `hermes plugins disable career-copilot` y `hermes plugins remove career-copilot`. Consulta [detalles del paquete Marketplace](docs/es/PLUGIN_MARKETPLACE.md).
-
-`skills.sh.json` aporta metadata de categorías si un directorio indexa el skill; no establece ni promete una ficha oficial de Marketplace. El indexado y la búsqueda dependen del proveedor del directorio y no se garantizan solo porque este repositorio sea público.
-
-### Lista de verificación para una futura solicitud de indexación
-
-Antes de solicitar indexación a un directorio, verifica localmente:
-
-- URL pública del repositorio: `https://github.com/ricardo588/career-copilot`
-- Identificador exacto del skill: `skills-sh/ricardo588/career-copilot/skills/career-copilot`
-- Versión/tag previsto: `0.19.0`
-- Licencia: Apache-2.0 en `LICENSE`, `SKILL.md` y `skills.sh.json`
-- Comandos de validación: `python3 -m json.tool skills.sh.json`, `python3 scripts/validate_bundle.py`, `python3 -m unittest discover -s tests -v` y `python3 skills/career-copilot/scripts/privacy_scan.py .`
-- Disclosure de privacidad: el workspace de candidato permanece privado, fuera del repositorio y del perfil; las acciones externas inician en `draft_only` y requieren autorización de la persona usuaria.
-
-## Instaladores de Hermes (para usuarios finales)
-
-| Método | Archivo | Ideal para |
-|--------|---------|------------|
-| **Línea única (Linux/macOS/WSL)** | [`install.sh`](install.sh) | Personas cómodas con Terminal |
-| **Doble clic (macOS)** | [`Install_Career_Copilot.command`](Install_Career_Copilot.command) | Sin experiencia de terminal |
-| **Guía paso a paso** | [`QUICKSTART_NONTECH.md`](QUICKSTART_NONTECH.md) | Quien prefiera leer primero |
-
-Estos instaladores específicos de Hermes son para la ruta de perfil completo: crean un perfil aislado de Hermes, un espacio de trabajo privado (`~/Documents/CareerCopilot/` con permisos `0700/0600`) y arrancan la incorporación guiada. No describen la instalación o habilitación portable de Marketplace, que nunca crea un workspace. Para Claude Code, OpenClaw y ChatGPT, consulta [hosts de agentes y portabilidad](docs/es/AGENT-HOSTS.md); no ejecutes comandos de Hermes como si instalaran el skill en otros hosts. Las acciones externas están bloqueadas por defecto en `draft_only`; otros usuarios pueden optar explícitamente por `confirm_each_external`.
+El source de Career Copilot y sus artifactos generados usan **Apache-2.0**. Una ruta que aplique otra licencia no está soportada. En particular, la documentación vigente del formato de skill de ClawHub declara `MIT-0`, por lo que ClawHub no debe presentarse como ruta de instalación o publicación Apache-2.0. El marketplace Git público de Claude Code es distinto del Directorio oficial de Anthropic; una ficha de directorio del proveedor requiere admisión separada.
 
 ## Desarrollo local
 
@@ -153,7 +121,7 @@ OUTPUT_DIR="$(mktemp -d)/career-copilot-demo"
 python3 skills/career-copilot/scripts/run_synthetic_demo.py --output-dir "$OUTPUT_DIR"
 ```
 
-## Estado actual
+## Notas históricas de releases
 
 La versión 0.15.0 hace explícita y verificable la ruta pública del skill comunitario sin cambiar el modelo de ejecución de Career Copilot: su metadata ahora declara Apache-2.0 y la documentación diferencia el skill portable de la distribución completa de perfil Hermes. No afirma una ficha oficial de Marketplace, no agrega un plugin, no habilita acciones externas automáticas ni mueve workspaces de candidato al repositorio. La versión 0.14.0 agrega un importador local y read-only de pistas desde export de conexiones de LinkedIn que emite JSON a stdout, nunca escribe un artefacto y separa descubrimiento, revisión de identidad, verificación de empleo actual y permiso de contacto. La versión 0.13.0 agrega captura STAR guiada read-only con frontera de confirmación explícita e intake de logística de entrevista que conserva hechos confirmados, hipótesis y desconocidos antes de los flujos existentes de investigación/brief. La capacidad planeada de export de conexiones de LinkedIn a Human Path queda explícitamente diferida. La versión 0.12.1 corrige la documentación para presentar el núcleo portable como producto y Hermes como un adaptador ejecutable opcional. La versión 0.12.0 agrega un contrato portable para Hermes, Claude Code y OpenClaw, más un paquete de guía sin ejecución local para ChatGPT. También agrega selección determinista y local de proveedores para México, Latinoamérica, Estados Unidos y trabajo remoto. Greenhouse y Lever siguen siendo las únicas lecturas públicas integradas y explícitas; toda otra recomendación es sólo guía de cobertura, nunca un ranking de mercado ni una afirmación de vacantes vigentes. La versión 0.11.0 agrega adquisición pública explícita y de sólo lectura para feeds Greenhouse y Lever confirmados por la persona candidata, frescura normalizada por proveedor, auditoría local de frescura del catálogo y planes de acciones externas sólo como borrador. Valida rutas privadas de salida antes de cualquier GET, rechaza redirecciones y acepta únicamente URLs de páginas de vacante alojadas por proveedores documentados; nunca busca, autentica, sigue URLs de postulación, postula, escribe el tracker ni contacta personas. Conserva la evidencia fechada del catálogo de portales v0.10.1. Conserva el triage transaccional Gmail y la proyección opcional y local a Kanban de Obsidian de v0.9.0. Amplía el onboarding estratégico de v0.9.1 con sugerencias transparentes y editables por la persona de cobertura de portales, derivadas de familia de puesto, seniority, industria, geografía elegible, modalidad y tipo de empleo declarados. El catálogo local es una heurística de cobertura, no un ranking vigente de desempeño de mercado; su evidencia fechada y límite de mantenimiento se publican en el [catálogo versionado de cobertura de portales](skills/career-copilot/references/portal-catalog.es.md). También introduce shortlists privados y de sólo lectura desde exportaciones JSON/CSV de vacantes: acepta sólo un archivo local proporcionado explícitamente, normaliza localmente encabezados CSV y etiquetas de fuente documentados, valida fuentes seleccionadas por la persona, frescura de publicación y URLs canónicas, elimina duplicados canónicos y conserva el contexto del candidato para evaluación posterior sin declarar un encaje. No consulta portales, obtiene vacantes vigentes, escribe el tracker, postula, contacta personas ni ejecuta acciones externas. Las elecciones de empresa/portal y los reportes shortlist permanecen privados. Cualquier mutación de Obsidian sigue requiriendo `confirm_each_external`, hash vigente de un plan revisado, auditoría en workspace privado, prelectura vigente, escritura atómica y readback verificado. Los adaptadores Google requieren un CLI `gws` compatible, instalado y autenticado por separado.
 

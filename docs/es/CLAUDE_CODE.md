@@ -1,51 +1,59 @@
-# Paquete de marketplace local para Claude Code
+# Distribución para Claude Code
 
-English version: [docs/CLAUDE_CODE.md](../CLAUDE_CODE.md).
+Original English version: [docs/CLAUDE_CODE.md](../CLAUDE_CODE.md).
 
-## Evidencia actual
+Career Copilot está disponible para Claude Code mediante un artifacto público de marketplace hospedado en Git:
 
-El generador de sólo librería estándar crea un marketplace local autocontenido fuera de este repositorio. Copia el árbol canónico `skills/career-copilot/`, comprueba cada archivo copiado con SHA-256, rechaza enlaces y nombres conocidos de estado privado/runtime, y sólo genera:
+- Marketplace: [`ricardo588/career-copilot-claude-marketplace`](https://github.com/ricardo588/career-copilot-claude-marketplace)
+- Artifacto Agent Skills publicado vigente: [`v1.0.1`](https://github.com/ricardo588/career-copilot-claude-marketplace/releases/tag/v1.0.1)
+- Core upstream canónico: Career Copilot [`v0.19.0`](https://github.com/ricardo588/career-copilot/releases/tag/v0.19.0)
 
-- `.claude-plugin/marketplace.json` con source relativo bajo la raíz del marketplace;
-- `plugins/career-copilot/.claude-plugin/plugin.json`;
-- `plugins/career-copilot/skills/career-copilot/`, una copia exacta y comprobada del núcleo canónico.
+El [`SOURCE.json`](https://github.com/ricardo588/career-copilot-claude-marketplace/blob/main/SOURCE.json) del artifacto registra el tag upstream inmutable y commit completo. Contiene un skill y no declara hooks, servidores MCP, servidores LSP, tools, servicios, jobs cron, credenciales, configuración de proveedor, telemetría, dependencias ni runtime.
 
-El plugin de Claude es sólo skill. Su manifiesto no declara hooks, MCP, tools, cron, telemetría, capabilities, esquema de configuración, credenciales, dependencias ni runtime.
+## Instala desde el marketplace Git
 
-Construye e inspecciona un paquete desechable:
-
-```bash
-python3 scripts/build_claude_marketplace.py --output "$(mktemp -d)/career-copilot-claude-marketplace"
-```
-
-`python3 -m unittest discover -s tests -v` valida JSON, nombres, forma del source local, ausencia de capabilities y equivalencia completa por hashes. El output generado queda sin trackear y debe permanecer fuera del repositorio.
-
-## Instalación y rollback cuando exista Claude CLI
-
-Después de revisar el output generado, usa los comandos documentados de Claude Code desde el directorio del marketplace:
+Con un CLI actual de Claude Code:
 
 ```bash
-claude plugin validate
-claude plugin marketplace add .
-claude plugin install career-copilot@career-copilot-local
+claude plugin marketplace add ricardo588/career-copilot-claude-marketplace
+claude plugin install career-copilot@ricardo-career-copilot --scope user
 claude plugin list
-# Deshabilita/elimina con los comandos documentados de lifecycle de Claude Code.
+claude plugin details career-copilot@ricardo-career-copilot
 ```
 
-Retirar el plugin debe borrar sólo la copia instalada por Claude. Mantén el workspace del usuario externo al marketplace, checkout y repositorios Git; retirar el plugin no debe borrarlo.
+Inicia una sesión nueva de Claude Code tras instalar. Instalar no crea un workspace de candidato ni ejecuta una acción externa; proporciona explícitamente un workspace privado antes de bootstrap/onboarding.
 
-## Lifecycle local verificado
+## Deshabilita, desinstala y retira
 
-Con Claude Code `2.1.326`, ahora pasa el lifecycle desechable:
+```bash
+claude plugin disable career-copilot@ricardo-career-copilot --scope user
+claude plugin uninstall career-copilot@ricardo-career-copilot --scope user
+claude plugin marketplace remove ricardo-career-copilot --scope user
+```
+
+Estos comandos eliminan sólo la copia instalada y registro de marketplace de Claude Code. Conserva los datos de candidato fuera del artifacto, caché/configuración de Claude y de todo repositorio Git.
+
+## Marketplace Git público no es el Directorio de Anthropic
+
+Este repositorio es instalable como marketplace controlado por su mantenedor. **No** es evidencia de envío, admisión, búsqueda ni instalación desde el Directorio oficial de Anthropic. La publicación en el Directorio es un proceso de proveedor distinto y requiere elegibilidad de cuenta y verificación separadas.
+
+## Builder local y evidencia de lifecycle
+
+El builder de sólo librería estándar puede producir un marketplace desechable y autocontenido desde el núcleo canónico:
+
+```bash
+python3 scripts/build_claude_marketplace.py \
+  --output "$(mktemp -d)/career-copilot-claude-marketplace"
+```
+
+Copia `skills/career-copilot/`, verifica cada archivo copiado por SHA-256, rechaza enlaces y rutas privadas/runtime conocidas, y emite sólo el manifiesto de marketplace, un manifiesto de plugin sólo-skill y una copia comprobada del core.
+
+Con Claude Code `2.1.326`, pasó el lifecycle desechable:
 
 ```bash
 python3 scripts/claude_lifecycle.py
 ```
 
-Construye y valida el marketplace local, lo agrega a un `CLAUDE_CONFIG_DIR` desechable, instala y descubre `career-copilot@career-copilot-local`, ejecuta la demo sintética desde el núcleo **instalado**, lo deshabilita/elimina, retira el marketplace y comprueba que sobrevive el workspace privado externo sintético. `claude plugin details` reporta un skill y cero hooks, servidores MCP o servidores LSP.
+Construye, valida, agrega, instala y descubre el marketplace; ejecuta la demo sintética desde el core **instalado**; lo deshabilita, desinstala y retira; y verifica que sobrevivió un workspace privado externo sintético. `claude plugin details` reporta exactamente un skill y cero hooks, servidores MCP o servidores LSP.
 
-El lifecycle no usa cuenta Claude, login, configuración de proveedor, envío al directorio de Anthropic ni Marketplace público. El paquete es `executable_verified` sólo para este lifecycle local probado; no implica listado público ni autorización de publicación.
-
-## Límite de distribución revisable v0.19
-
-`v0.19.0` hace que la versión del marketplace Claude generado siga el manifiesto portable canónico y documenta el límite de preparación de release. Un artifacto de distribución sólo puede publicarse desde un tag upstream inmutable y validado, y debe registrar ese tag exacto y su commit completo en la procedencia. Un repositorio público de artifactos o un lifecycle local exitoso **no** prueban admisión, búsqueda ni instalación desde un directorio oficial de Anthropic.
+El lifecycle no usa cuenta Claude, configuración de proveedor, envío al Directorio de Anthropic ni acción de red. Es evidencia ejecutable para las rutas documentadas de marketplace Git/local, no una afirmación de admisión al Directorio.

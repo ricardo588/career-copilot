@@ -4,6 +4,19 @@ English version: [docs/AGENT-HOSTS.md](../AGENT-HOSTS.md).
 
 Career Copilot es local-first. Su núcleo portable canónico es `skills/career-copilot/`: un `SKILL.md`, scripts Python deterministas, referencias, plantillas y ejemplos sintéticos. No contiene datos de candidatos, credenciales ni estado de perfiles de host.
 
+## Rutas de instalación soportadas
+
+Usa la guía específica del host, no un comando genérico de marketplace:
+
+| Host | Clasificación | Ruta de instalación | Guía |
+|---|---|---|---|
+| Hermes Agent | `executable_verified` | Clonar un release revisado e instalar un perfil aislado desde el checkout local. | [Hermes](HERMES.md) |
+| Claude Code | `executable_verified` | Agregar el marketplace público hospedado en Git e instalar su único skill. | [Claude Code](CLAUDE_CODE.md) |
+| OpenClaw | `executable_verified` | Copiar el núcleo canónico al directorio `skills/` del workspace existente del agente objetivo. | [OpenClaw](OPENCLAW.md) |
+| ChatGPT | `guide_only` | Leer sólo el flujo; no se afirma ejecución local ni acceso al workspace. | [Límite de hosts locales](#límite-de-hosts-locales) |
+
+Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos gestionados por el host. El core liberado vigente es `v0.19.0`.
+
 ## Matriz canónica
 
 `contracts/host-capabilities.json` es la fuente de verdad versionada y offline para clasificar hosts. Usa JSON deliberadamente en vez de YAML para validarse con la librería estándar de Python, sin dependencias nuevas. Lee [el contrato de hosts](../../contracts/host-contract.es.md) antes de modificarla.
@@ -18,11 +31,15 @@ Las clasificaciones significan:
 - `guide_only`: puede explicar el flujo, pero no afirmar ejecución local ni acceso al workspace privado.
 - `not_prioritized`: no hay afirmación de compatibilidad ni compromiso de soporte.
 
-Hermes Agent es `executable_verified`: `scripts/hermes_lifecycle.py` ejecuta su ciclo real local `file://` de install, enable/discover, verificación con el loader real de la copia instalada (`skills_loaded == 1`, sin diagnósticos), operación sintética de la copia instalada, disable y remove en un `HERMES_HOME` desechable, y comprueba que sobrevivió un workspace externo sintético. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
+### Resumen de evidencia
 
-Claude Code es `executable_verified`: `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace local sólo-skill, después lo valida, instala, descubre, ejecuta la demo sintética desde el núcleo instalado, lo deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. El lifecycle comprueba un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Lee [paquete de marketplace local para Claude Code](CLAUDE_CODE.md).
+- **Hermes Agent:** `scripts/hermes_lifecycle.py` ejecuta instalación local real `file://`, enable/discover, comprobación con el loader real de la copia instalada (`skills_loaded == 1`, sin diagnósticos), operación sintética de la copia instalada, disable y retiro en un `HERMES_HOME` desechable, y verifica que sobrevivió un workspace sintético externo. Esto no implica admisión al catálogo, configuración de proveedor ni publicación.
+- **Claude Code:** `scripts/claude_lifecycle.py` construye y comprueba por hashes el marketplace sólo-skill; lo valida, instala, descubre, ejecuta demo sintética desde el core instalado, deshabilita, desinstala y retira dentro de un `CLAUDE_CONFIG_DIR` desechable. Verifica un sentinel de workspace externo y reporta un skill con cero hooks/MCP/LSP. Esto no implica admisión al Directorio de Anthropic.
+- **OpenClaw:** `scripts/openclaw_lifecycle.py` copia el source canónico al root de skills gestionados configurado y desechable; verifica que OpenClaw reporte la copia como `openclaw-managed`, lista y visible; ejecuta demo sintética desde la copia instalada; la retira y verifica que sobrevivió el workspace externo sintético. OpenClaw `2026.5.18` no interpretaba `openclaw skills install ./path`; el descubrimiento documentado por directorio workspace/state es la ruta soportada.
 
-OpenClaw es `executable_verified`: `scripts/openclaw_lifecycle.py` copia el source canónico al root de skills gestionados configurado y desechable; verifica que OpenClaw reporte la copia como `openclaw-managed`, lista y visible; ejecuta la demo sintética desde la copia instalada; la retira y confirma que sobrevivió el workspace externo sintético. El CLI `2026.5.18` instalado aún no interpreta el formato más nuevo `openclaw skills install ./path`, pero sí descubre su root de estado `skills/`. No intervienen registry, ClawHub, gateway, login, credenciales, proveedor, canal, modelo, red ni publicación. Lee [evidencia local de skill OpenClaw](OPENCLAW.md).
+## Límite de licencia y registry
+
+El source y los artifactos generados de Career Copilot usan Apache-2.0. El texto sobre marketplaces/catálogos no establece publicación, ficha, cuenta, envío ni admisión. Una ruta del proveedor que imponga otra licencia no está soportada: la documentación actual de formato de skill de ClawHub declara `MIT-0`, por lo que no es una ruta de distribución Apache-2.0 para Career Copilot.
 
 ## Cómo actualizar la matriz
 
@@ -31,8 +48,6 @@ OpenClaw es `executable_verified`: `scripts/openclaw_lifecycle.py` copia el sour
 3. Mantén explícitos los requisitos locales y límites conocidos.
 4. Antes de usar `executable_verified`, implementa un adaptador delgado y adjunta evidencia revisable para cada [criterio del contrato](../../contracts/host-contract.es.md#gate-ejecutable-y-evidencia), incluido un resultado real de ciclo de vida local.
 5. Ejecuta `python3 scripts/validate_bundle.py` y `python3 -m unittest discover -s tests -v`. La suite sintética compartida valida el contrato; no finge que se probaron hosts no instalados.
-
-El texto de marketplace en la matriz es documentación, no publicación, ficha, cuenta, envío ni admisión. La Fase 1 no agrega runtime de host, MCP, hooks, red, telemetría, dependencia, permiso, acción de cuenta ni publicación externa.
 
 ## Límite de hosts locales
 
