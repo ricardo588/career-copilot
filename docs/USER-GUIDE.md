@@ -40,14 +40,14 @@ This prompt is a conversation starter, not an installation command. Use your hos
 
 > Run the Career Copilot readiness checklist on my private workspace, without changing anything. Show what is ready, missing, unverified or not applicable, and give me one next step. Do not enable or contact any integration.
 
-With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
+With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
 
 ### What it can and can't do with a CV
 
 - **Draft and refine in conversation.** Ask for a clearer summary, less repetition, or better wording for a real achievement. Confirm dates, titles, scope, and results yourself. For a CV, the [story bank](../skills/career-copilot/references/story-bank-and-career-direction.md) selects only confirmed stories marked shareable.
 - **Use a CV as context.** With authorized local file reading, onboarding can propose profile facts from `.pdf`, `.docx`, `.txt`, or `.md`. It distinguishes what the file says from inferences that need confirmation. It does not modify the original.
 - **Review a CV for a specific job.** The [optional local review](#78-prepare-materials-for-this-opportunity) needs a job-requirements matrix. It returns private recommendations, not a rewritten CV.
-- **Start with a blank editable template.** Copy the [English Markdown template](../skills/career-copilot/templates/base-cv.en.md) or the [Spanish version](../skills/career-copilot/templates/base-cv.es.md) into a private folder outside Git. Use a new filename rather than replacing a CV. Fill in facts you can support and delete unused fields and sections. See the [editing notes and design reference](../skills/career-copilot/references/cv-first-onboarding.md#start-with-a-blank-base-cv).
+- **Start with a blank editable template (from `v0.21.0`).** Copy the [English Markdown template](../skills/career-copilot/templates/base-cv.en.md) or the [Spanish version](../skills/career-copilot/templates/base-cv.es.md) into a private folder outside Git. Use a new filename rather than replacing a CV. Fill in facts you can support and delete unused fields and sections. See the [editing notes and design reference](../skills/career-copilot/references/cv-first-onboarding.md#start-with-a-blank-base-cv).
 - **Not included:** onboarding doesn't create a filled CV file, export to DOCX or PDF, or apply edits automatically. You edit and export your copy.
 
 ### Choose the route that fits your CV
@@ -59,11 +59,11 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 
 The template uses one column: **contact → name → experience → leadership and activities → education → skills and interests**. If education is your strongest qualification, you can move it earlier. Follow the employer's requested file format. Before sending, copy the exported text to a plain-text editor and check that titles, dates, and sections are present and in order. This can catch reading problems; it cannot predict how a particular ATS will interpret the file.
 
-Use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. It can report extraction and possible layout problems without using a job posting or requirement matrix. It gives no ATS score and cannot certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
+With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
 
 Confirm your target roles, level, strengths, professional evidence, at least one eligible country or location, and how the private tracker may be updated. Compensation, target companies, and integrations are optional. In the same workspace, you can resume a saved checkpoint. You're ready for this guide's personalized steps when your CV is reviewed, required questions are complete, and the profile and rules are saved. Finalizing onboarding does not modify the tracker.
 
-**Current software limit:** [onboarding in `v0.19.2`](../skills/career-copilot/references/onboarding.md) allows manual entry without a CV and doesn't enforce creation of a new one. If you say you have a CV, it expects a local path; `cv-skip` covers unavailable extraction, not a missing path. A base CV is a prerequisite for the personalized path in this guide, not an automatic software gate.
+**What the software requires:** [onboarding](../skills/career-copilot/references/onboarding.md) allows you to finish with manual answers if you have no CV; it does not require you to create one. If you say you have a CV, register its local path before using `cv-skip` to continue manually when text extraction is unavailable. Reviewing a base CV before asking for personalized recommendations is a rule of this guide, not an automatic software gate.
 
 ## 6. Set your working permissions
 
