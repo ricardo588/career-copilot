@@ -15,5 +15,13 @@ jobs:
           python-version: "3.11"
       - name: Validate distributable bundle
         run: python3 scripts/validate_bundle.py
+      - name: Enable and verify local Poppler PDF extraction
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
+          CAREER_COPILOT_REQUIRE_PDFTOTEXT=1 python3 -m unittest discover -s tests -p test_cv_format.py -v
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v

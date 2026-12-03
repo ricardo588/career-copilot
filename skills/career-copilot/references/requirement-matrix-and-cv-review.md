@@ -29,7 +29,7 @@ The pipeline rejects a matrix whose canonical vacancy URL differs from the evalu
 
 ## Local CV and ATS-safe review
 
-The review is explicitly opt-in and never modifies the source CV. It locally extracts `.txt`, `.md` and `.docx`; PDFs require a local `pdftotext` binary. It reports extraction quality, layout signals, date/title items for candidate review and contact-data signals. These are checks, not a universal ATS guarantee.
+For a specific vacancy, this review is explicitly opt-in and never modifies the source CV. It locally extracts `.txt`, `.md` and `.docx`; PDFs require a local `pdftotext` binary. It reports extraction quality, layout signals, date/title items for candidate review and contact-data signals. These are checks, not a universal ATS guarantee.
 
 ```bash
 python3 scripts/cv_review.py \
@@ -39,3 +39,18 @@ python3 scripts/cv_review.py \
 ```
 
 The private report uses `0700/0600` permissions, keeps the original file untouched and presents candidate-review-only changes anchored in requirement-matrix evidence references. It does not estimate rejection rates, add template galleries, auto-rewrite content, or recommend keyword stuffing. Any real CV edit needs fresh, explicit candidate approval and must preserve truthful evidence.
+
+## Standalone local format check
+
+Use this for a base CV or final export **without** a vacancy or matrix. Ask for permission to read the exact local file. From the skill directory:
+
+```bash
+python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en
+# En español, con reporte opcional en una ruta JSON nueva:
+python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.pdf --lang es --output formato-cv.json
+```
+
+- The workspace must already exist outside Git and the installed package. Provide `.txt`, `.md`, `.docx` or `.pdf` (up to 12 MiB) inside it. The optional `--output` must be a new `.json` path inside it, with an existing parent; it is created with private permissions. The command never changes the CV or overwrites an existing report. Without `--output`, it only prints the report.
+- The report contains recognized section IDs in extraction order, counts and recommendations, not the original text, names, contact details or file paths. An unrecognized section is not necessarily absent. Check the order and critical details directly against your original. DOCX layout declarations are observations; repeated lines, separator patterns and short extraction are clues, not proof of a layout problem.
+- PDFs use an already installed local `pdftotext` or, if unavailable, `pypdf` accessible to that Python. There is no install, OCR or network call. If no reader is installed, the file cannot be parsed, or no text is extracted, the report distinguishes these cases. PDFs exceeding the 30-page or output limits are not assessed. Use a local text export or your own local OCR for scans, then review it visually.
+- This checks one local reader only; it does not certify an ATS, calculate a score or verify completeness. For evidence alignment with a job, use the preceding matrix review instead.

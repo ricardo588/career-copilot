@@ -4,6 +4,7 @@
 
 Consulta las [releases públicas de GitHub](https://github.com/ricardo588/career-copilot/releases). Las notas describen su versión; no son instrucciones vigentes. Para empezar, usa la [guía paso a paso](USER-GUIDE.md).
 
+- [`v0.22.0`](ROADMAP-0.22.0.md)
 - [`v0.21.0`](ROADMAP-0.21.0.md)
 - [`v0.20.0`](ROADMAP-0.20.0.md)
 - [`v0.19.2`](ROADMAP-0.19.2.md)

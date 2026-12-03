@@ -20,6 +20,17 @@ from xml.etree import ElementTree
 DATE_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
 PHONE_PATTERN = re.compile(r"\+?\d[\d .()\-]{7,}\d")
 EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+WORD_XML = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+WORD_SEPARATORS = {WORD_XML + "tab": "\t", WORD_XML + "br": "\n"}
+
+
+def docx_paragraph_text(root: ElementTree.Element) -> str:
+    """Keep words split across styling runs together within each paragraph."""
+    return "\n".join(
+        "".join((node.text or "") if node.tag == WORD_XML + "t" else WORD_SEPARATORS.get(node.tag, "")
+                for node in paragraph.iter())
+        for paragraph in root.iter(WORD_XML + "p")
+    )
 
 
 def sha256_file(path: Path) -> str:
@@ -34,18 +45,22 @@ def extract_local_text(path: Path) -> str:
     """Extract locally from plain text, DOCX, or PDF with a local pdftotext binary."""
     suffix = path.suffix.casefold()
     if suffix in {".txt", ".md"}:
-        return path.read_text(encoding="utf-8", errors="replace")
+        return decode_plain_text(path.read_bytes())
     if suffix == ".docx":
         with zipfile.ZipFile(path) as archive:
             xml = archive.read("word/document.xml")
         root = ElementTree.fromstring(xml)
-        return "\n".join(text.text or "" for text in root.iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"))
+        return docx_paragraph_text(root)
     if suffix == ".pdf":
         result = subprocess.run(["pdftotext", str(path), "-"], text=True, capture_output=True, check=False)
         if result.returncode:
             raise ValueError("local PDF extraction failed; install pdftotext or use a locally extracted .txt copy")
         return result.stdout
     raise ValueError("supported CV formats are .pdf, .docx, .txt and .md")
+
+
+def decode_plain_text(data: bytes) -> str:
+    return data.decode("utf-8-sig", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
 
 
 def text_quality(text: str) -> dict[str, Any]:

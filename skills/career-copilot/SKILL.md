@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.21.0
+version: 0.22.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -59,6 +59,8 @@ For a blank CV template only, share [English](templates/base-cv.en.md) or [Espa√
 8. Career-direction questions are optional. Preserve facts, interpretations and preferences separately; an unknown preference is never a filter and departure wording is reusable only after candidate approval.
 
 Full field order, resume behavior and edge cases are in `references/onboarding.md`.
+
+When asked only about CV readability or formatting, use the [standalone local format check](references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on the candidate-authorized file inside their private workspace; do not request a vacancy or matrix. Separate observations, heuristics and unverified items. Do not send the CV or claim an ATS score or guarantee.
 
 When a user has no CV or prefers not to supply one, offer the [editable base CV template](references/cv-first-onboarding.md#start-with-a-blank-base-cv) without changing the checkpoint. The candidate edits a private copy and reviews it; distributing a template is not generating, approving, exporting or sending a CV.
 

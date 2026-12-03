@@ -129,7 +129,7 @@ Si partes de cero, copia la [plantilla editable en Markdown](../../skills/career
 
 Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. Si la vacante pide un tipo de archivo, sigue esa indicación. Antes de enviar tu CV, abre la versión final y copia su texto a un editor sencillo: comprueba que nombre, cargos, fechas y secciones aparezcan completos y en el orden esperado. Si el texto sale incompleto o desordenado, simplifica el diseño o exporta de nuevo y repite la comprobación. **Esto ayuda a detectar problemas de lectura; no predice cómo interpretará el archivo un ATS específico.**
 
-El revisor actual ya detecta algunas señales de extracción y formato, pero su flujo publicado requiere una matriz de requisitos de una vacante. Todavía no ofrece una revisión de formato independiente para el CV base. Mientras tanto, usa la comprobación manual anterior.
+Usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Distingue lo que pudo extraer, las señales heurísticas y lo que no pudo verificar. No pide matriz, no sube el archivo y no otorga puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
 
 ### Elige según el estado de tu CV
 
