@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.20.0
+version: 0.21.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -25,6 +25,8 @@ Use this skill to run a structured job search from each user's private candidate
 - Use optional Google Sheets, Gmail or Obsidian adapters.
 
 ## Startup
+
+For a blank CV template only, share [English](templates/base-cv.en.md) or [Español](templates/base-cv.es.md) before workspace setup. No private path, personal facts, integration, or previous CV is required. If links to the installed skill cannot be opened in the host, show the unfilled template as copyable Markdown. Do not populate or write it unless the user requests that separately.
 
 1. Use the private workspace path explicitly provided in the current user request or by the host for this session. If no explicit path is available, ask the user to choose and confirm one; never invent, infer, create, or reuse a path merely because this skill was installed or enabled.
 2. Confirm the chosen workspace is outside this skill/profile and any Git repository, including the distribution checkout.
@@ -57,6 +59,8 @@ Use this skill to run a structured job search from each user's private candidate
 8. Career-direction questions are optional. Preserve facts, interpretations and preferences separately; an unknown preference is never a filter and departure wording is reusable only after candidate approval.
 
 Full field order, resume behavior and edge cases are in `references/onboarding.md`.
+
+When a user has no CV or prefers not to supply one, offer the [editable base CV template](references/cv-first-onboarding.md#start-with-a-blank-base-cv) without changing the checkpoint. The candidate edits a private copy and reviews it; distributing a template is not generating, approving, exporting or sending a CV.
 
 ## Read-only readiness checklist
 

@@ -28,10 +28,10 @@ git --version
 
 ## Instala una release fijada
 
-Clona la versión etiquetada que quieras usar. El ejemplo usa `v0.20.0`.
+Clona la versión etiquetada que quieras usar. El ejemplo usa `v0.21.0`.
 
 ```bash
-git clone --depth 1 --branch v0.20.0 \
+git clone --depth 1 --branch v0.21.0 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \
