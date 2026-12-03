@@ -4,6 +4,18 @@ Versión en español: [docs/es/DEMO.md](es/DEMO.md).
 
 The bundled scenario proves the local workflow without using a real candidate, employer, account or vacancy.
 
+This is a maintainer smoke test. To work on your own search, follow the [user guide](USER-GUIDE.md); you do not need to run this test.
+
+## Repository checks
+
+From the root of the checkout, before running the demo:
+
+```bash
+python3 scripts/validate_bundle.py
+python3 -m unittest discover -s tests -v
+python3 skills/career-copilot/scripts/privacy_scan.py .
+```
+
 ## Flow
 
 1. Load a synthetic candidate profile and rules.

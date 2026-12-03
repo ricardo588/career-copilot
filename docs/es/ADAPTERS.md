@@ -22,11 +22,13 @@ ADAPTER="$HOME/.hermes/profiles/<PROFILE>/skills/career-copilot/scripts/adapters
 
 ## Prerrequisito de Google Workspace
 
-Instala y autentica un CLI `gws` compatible siguiendo sus instrucciones oficiales. Mantén su archivo de credenciales fuera del repositorio. Verifica que esté listo con:
+Instala y autentica un CLI `gws` compatible siguiendo sus instrucciones oficiales. Mantén su archivo de credenciales fuera del repositorio. Comprueba que la CLI esté disponible:
 
 ```bash
 gws --help
 ```
+
+Esto comprueba que la CLI responde, no que tenga acceso a la cuenta. Para configurar una integración, verificar una primera lectura o elegir el flujo manual, ve a la [guía de usuario](USER-GUIDE.md#10-configura-integraciones-sólo-cuando-las-necesites).
 
 El adaptador hereda el entorno actual, incluida cualquier variable de entorno del archivo de credenciales que requiera la instalación local de `gws`.
 

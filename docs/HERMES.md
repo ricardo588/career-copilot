@@ -42,7 +42,7 @@ hermes -p my-career-copilot config migrate
 hermes -p my-career-copilot skills list
 ```
 
-Confirm that `career-copilot` is available before starting a chat. Do not present `hermes plugins install career-copilot` as a current catalog command: it becomes valid only after a separately reviewed catalog admission.
+Confirm that `career-copilot` is available before starting a chat. If you want the official catalog package instead of the isolated profile, see [its pinned version and requirements](PLUGIN_MARKETPLACE.md).
 
 ## Create a private workspace and start onboarding
 
@@ -56,9 +56,7 @@ python3 "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start
 hermes -p my-career-copilot chat -s career-copilot
 ```
 
-Suggested first message:
-
-> Continue my Career Copilot onboarding. First ask whether I already have a CV; if I do, extract supported information locally and ask me to confirm or correct it. Then ask one short section at a time for anything missing, checkpoint every confirmed answer, and keep the default draft-only mode.
+To start the conversation, use the [onboarding prompt in the user guide](USER-GUIDE.md#5-review-or-create-your-base-cv).
 
 `draft_only` blocks external actions. A user may explicitly choose `confirm_each_external`, but every exact action and destination still needs fresh confirmation. For a profile that must never change modes, initialize with `start --lock-draft-only`.
 

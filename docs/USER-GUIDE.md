@@ -1,0 +1,169 @@
+# Career Copilot — Step-by-step user guide
+
+[Versión en español](es/USER-GUIDE.md)
+
+A job catches your eye. You remember a project that fits, but your CV doesn't tell that story, and you can't quite recall the details you'd want for an interview. Career Copilot helps you put what you did into words you can stand behind. It doesn't decide for you or promise interviews or offers.
+
+**Your first result:** a reviewed base CV, one story from your own experience, and a next step for your search. You don't need Gmail, Obsidian, or Google Sheets. If you already have a job posting or an interview, use the [shortcut](#shortcut-i-already-have-a-job-posting-or-an-interview) once your base CV is ready.
+
+## 1. Know what Career Copilot can do for you
+
+Use it to organize your experience, compare jobs with your criteria, and prepare interview answers or other drafts you can review. It distinguishes what you've confirmed from an inference or an open question. You decide what to do with the result. It doesn't apply for jobs, publish your material, or contact anyone on your behalf.
+
+## 2. Choose your host
+
+The host is the assistant you use to run Career Copilot. Open the [installation selector](INSTALL.md) and choose **one** route. If you want a dedicated profile and don't already have a host, start with Hermes Agent. If you already use Claude Code, OpenClaw, or Codex, follow its own guide. The [host support reference](AGENT-HOSTS.md) distinguishes verified installation from feature parity. ChatGPT is guidance-only: it does not install the skill or access your local workspace.
+
+## 3. Install and check that it loaded
+
+Follow your host's guide. Check that the host recognizes `career-copilot` before sharing personal information. If it doesn't appear, check that you're in the intended session or profile and follow the [troubleshooting guide](TROUBLESHOOTING.md) or your host's own verification steps. Once it appears, return here. Don't mix commands across hosts.
+
+## 4. Set up your private workspace
+
+This is your search folder, not the repository or the folder where your host installed the skill. Choose a path outside Git and outside the host package, profile, or cache. Use the documented setup for your host and confirm the path before adding anything private. See [privacy and storage](PRIVACY.md) for how the workspace is separated from the software.
+
+- **Keep private:** your CV and evidence, goals, stories, tracker, correspondence, contacts, pay details, interview notes, and backups. The original CV may stay at the private local path you choose. Never put passwords, tokens, OAuth codes, or account credentials into a chat or repository.
+- **Share deliberately:** a version of your CV that *you* send to a named recruiter is shared with that recipient, not public. A public job posting can be a source; your application status, notes, and assessment of fit are private.
+- **Keep public materials separate:** product code, empty templates, synthetic examples, and official release notes can belong in the project. Never use your own workspace files, screenshots, or candidate records in an issue or public example.
+
+## 5. Review or create your base CV
+
+A reviewed base CV gives Career Copilot the context it needs for personal recommendations. If you don't have one or prefer not to share your existing CV, **make a new one using only the facts you're willing to provide**. A text draft is enough; it doesn't have to be a PDF. If you prefer not to share that context either, stop before personalized advice rather than asking the assistant to guess.
+
+**Before giving access to a file:** even if a document is stored and read on your device, the configured model provider may process the extracted text unless you're using a verified local model. Don't share details you don't want processed. A home address, identity numbers, private third-party details, and confidential employer information are not needed to establish your professional experience.
+
+Once you have a private workspace and have opened a Career Copilot session, paste:
+
+> Help me start or resume Career Copilot onboarding. Ask one short question at a time. First ask whether I have a CV and want to use it. Before reading a file, explain where its text may be processed. If I don't have a CV or don't want to use my old one, help me draft a new base CV from facts I choose to share. Keep confirmed facts separate from suggestions and leave unknowns open. Ask me to review the CV before evaluating jobs. Keep `draft_only` and leave integrations off.
+
+This prompt is a conversation starter, not an installation command. Use your host's setup or the [Hermes guide](HERMES.md) to start or resume its stored onboarding state.
+
+### What it can and can't do with a CV
+
+- **Draft and refine in conversation.** Ask for a clearer summary, less repetition, or better wording for a real achievement. Confirm dates, titles, scope, and results yourself. For a CV, the [story bank](../skills/career-copilot/references/story-bank-and-career-direction.md) selects only confirmed stories marked shareable.
+- **Use a CV as context.** With authorized local file reading, onboarding can propose profile facts from `.pdf`, `.docx`, `.txt`, or `.md`. It distinguishes what the file says from inferences that need confirmation. It does not modify the original.
+- **Review a CV for a specific job.** The [optional local review](#78-prepare-materials-for-this-opportunity) needs a job-requirements matrix. It returns private recommendations, not a rewritten CV.
+- **Not included:** onboarding doesn't create or export the CV file, supply an editable CV template, or automatically apply edits. Copy the draft into your editor to revise or export it yourself. The current format review is not available as a standalone base-CV check and does not certify that your CV will pass an applicant tracking system (ATS).
+
+### Choose the route that fits your CV
+
+- **Current CV:** give access only if you agree to how it will be processed. Review proposed facts before they are stored.
+- **Outdated CV:** keep what you can still confirm. List what changed in responsibilities, dates, projects, training, and results. Ask for suggested revisions for a copy. If you can't support a number, use an accurate non-numeric description or omit it.
+- **No CV, or you don't want to use the old one:** start with your target roles, relevant experience, what you did and what changed, and relevant education or skills. Projects, internships, or volunteer work count as evidence when honestly described. Write your own text or ask for a draft based on your answers.
+- **Scanned or unreadable CV:** if suitable local OCR is available and you approve it, use it. Otherwise, transcribe the useful portions or create a text version. Don't upload the original to a separate extraction service just to continue.
+
+For a starting structure, use one column and clear headings: **name and contact details you choose to share → short summary → experience and achievements → education → relevant skills**. Follow the employer's requested file format. Before sending, copy the exported text to a plain-text editor and check that titles, dates, and sections are present and in order. This can catch reading problems; it cannot predict how a particular ATS will interpret the file.
+
+Confirm your target roles, level, strengths, professional evidence, at least one eligible country or location, and how the private tracker may be updated. Compensation, target companies, and integrations are optional. In the same workspace, you can resume a saved checkpoint. You're ready for this guide's personalized steps when your CV is reviewed, required questions are complete, and the profile and rules are saved. Finalizing onboarding does not modify the tracker.
+
+**Current software limit:** [onboarding in `v0.19.2`](../skills/career-copilot/references/onboarding.md) allows manual entry without a CV and doesn't enforce creation of a new one. If you say you have a CV, it expects a local path; `cv-skip` covers unavailable extraction, not a missing path. A base CV is a prerequisite for the personalized path in this guide, not an automatic software gate.
+
+## 6. Set your working permissions
+
+In the permissions phase of onboarding, start with `ask` for the **private local tracker** and `draft_only` for **external actions**. `deny` or `allow` are other tracker choices; they do not grant permission to write to a Sheet, apply for a job, or send a message. In `draft_only`, you can request authorized reads and review drafts without enabling external changes. `confirm_each_external` is advanced, applies only to operations the product supports, and requires fresh authorization for the exact action, destination, and content. See [privacy and action modes](PRIVACY.md) and your host guide before using a persistent lock.
+
+> Review the permissions for my private workspace. Keep `draft_only`, ask before updating my local tracker (`ask`), and leave integrations off. First show me what is saved and what you would change. Wait for my confirmation; don't change the tracker or take external actions.
+
+Confirm the onboarding status; once finalized, ask the assistant to read back `profile.yaml` and `rules.yaml`. If it can't read them, verify them locally. A chat acknowledgment does not prove settings changed.
+
+## 7. Turn your experience into a real next step
+
+Prepare your first STAR story before searching actively. If an opportunity is already in front of you, don't wait to finish a whole story bank. Paste the prompts into your private Career Copilot session, replacing the angle-bracket placeholders with your own information. If a tool or source is unavailable, ask the assistant to say so and separate suggestions from what it actually checked.
+
+### Shortcut: I already have a job posting or an interview
+
+> I already have <a job posting or interview>. Use my reviewed base CV and the description I provide. Find one important requirement, one experience I can talk about, and one question to resolve an unknown. If you can't verify that the job is still open, say so. Don't contact anyone or update my tracker.
+
+### 7.1 Decide what you're looking for
+
+> Review the goals I confirmed. Ask which roles, level, locations, and working arrangements I want. Separate must-haves, preferences, and undecided items. Show me the proposed criteria before saving them; don't make an optional preference a hard filter.
+
+### 7.2 Collect the evidence you can stand behind
+
+> Using only my base CV and approved private inputs, help me identify achievements relevant to <role>. For each one, separate what I did, what result I can support, and what remains unknown. Don't invent numbers or edit my CV.
+
+### 7.3 Prepare your first STAR story
+
+STAR stands for **Situation, Task, Action, Result**. Start with something real. A story should sound like you, and it should be clear which actions and results were yours. Keep confidential details out of versions you intend to share.
+
+> Help me turn <an experience I'll describe> into a STAR story. Ask about the situation, my responsibility, my actions, and the result one at a time. Flag missing evidence and confidential details. Show me the draft, but don't mark it confirmed or save it to my story bank until I review it and ask you to.
+
+Reviewing a proposal, confirming it, and [saving it to the bank](../skills/career-copilot/references/guided-story-capture.md) are separate steps.
+
+### 7.4 Prepare reusable materials
+
+> Using my reviewed CV and confirmed shareable stories, suggest a short professional summary and the strongest achievements for my general CV. Tell me what supports each change. Keep the original intact so I can decide what to copy into a new version.
+
+### 7.5 Find and evaluate a real job
+
+Start with an official posting you found or a description someone sent you. Recommending a job board is not searching it. The [advanced reference](QUICKSTART.md) covers private imports and the explicit public-feed reads for **Greenhouse and Lever**; it is not general job-board search.
+
+> Evaluate this job <official link or description> against my confirmed profile. Separate requirements, direct evidence, transferable experience, gaps, and open questions. Say what you verified and what you couldn't check. Recommend whether it's worth pursuing and why. Don't apply or update the tracker.
+
+### 7.6 Record the next step
+
+> Check my private tracker for <job link or ID>. Show the existing record or propose a new one with the confirmed status and next step. Don't write yet. If I later approve a local update, read the record back and confirm what changed.
+
+Preparing an application is not submitting it. Follow the [tracker rules](../skills/career-copilot/references/tracker-schema.md) when recording a confirmed status.
+
+### 7.7 Research the organization, role, and people
+
+> Prepare a short brief for <organization and role> from sources you can access. Cite important facts and separate them from hypotheses. Don't assume someone is my interviewer without evidence. Don't contact anyone.
+
+### 7.8 Prepare materials for this opportunity
+
+The [optional CV review](../skills/career-copilot/references/requirement-matrix-and-cv-review.md) uses an authorized local CV and the private matrix for this job. It reads `.txt`, `.md`, and `.docx`; reviewing a PDF requires a local `pdftotext` binary. The report flags reading or layout issues and distinguishes direct evidence, transferable experience, confirmed gaps, and unknowns. It leaves the original intact, does not generate replacement wording, and does not test an employer's ATS. Ask separately for a conversational draft if you want suggested wording for a copy.
+
+> Review my CV locally for <job link or ID>. Confirm the file and the correct requirements matrix first. If the matrix is missing, tell me what inputs you need. Separate readability issues, supported experience, and gaps. Give recommendations without editing the original or sending anything.
+
+### 7.9 Decide whether to apply or contact someone
+
+> Help me decide whether to apply, ask for an introduction, or wait. If you recommend contact, prepare a draft and show what I should verify about the recipient, channel, and purpose. Don't send, apply, or mark anything as sent or submitted.
+
+### 7.10 Prepare for the interview or meeting
+
+> I have <an interview or meeting> for <role>. Use the job description, the stage I confirm, and my approved stories. Choose one story to practice, ask one question at a time, and suggest questions I can ask. Label uncertain details about the meeting or interviewer.
+
+### 7.11 Debrief and learn
+
+> Help me review <the interview or meeting>. Separate confirmed facts, impressions, explicit commitments, and open questions. Suggest one lesson and, if useful, draft a follow-up. Don't change the tracker or send anything.
+
+## 8. Review before acting outside your workspace
+
+> Review this draft for <recipient and channel>. Flag unsupported statements, private details I don't need to share, and anything uncertain about the recipient or timing. Give me a version to review. Don't send it or record it as sent.
+
+If you act yourself, confirm what happened before asking to record it. A supported adapter write is separate: review its exact plan and confirm the destination, content, and operation. An approved draft or an authenticated account is not that authorization.
+
+## 9. Maintain your setup and get help
+
+> Help me check Career Copilot in <host>. Tell me which version you can confirm, whether the skill is available, and whether it is using the private workspace I chose. Separate installation, path, and permissions problems. Point me to the next documented step; don't reinstall, update, or delete anything.
+
+Follow the instructions for your host when updating or removing it. Keep your private workspace separate from software removal. If you need a backup, use the [encrypted backup instructions](../skills/career-copilot/references/encrypted-backups.md) and verify you can restore to a new location before relying on it. Keep recovery keys and passphrases out of chat.
+
+## 10. Add optional integrations only when useful
+
+You don't need an integration to finish the main workflow. Confirm that your host can run the local adapter. The [adapter reference](ADAPTERS.md) owns command syntax and approval steps. For Gmail and Sheets, use the [Google Workspace CLI setup](https://github.com/googleworkspace/cli#authentication); authorize it yourself, confirm the account, and choose the narrowest available permissions. `gws --help` confirms the CLI is available, not that it can read your account. Never paste tokens or OAuth codes. Don't switch out of `draft_only` just to test a read.
+
+### 10.1 Gmail — optional
+
+**Why use it:** find an interview or recruiter thread without retyping the context. **First check:** after you authenticate, search one known subject in a narrow date range. This initial search can identify matches without reading message bodies; no matches are not the same as an authorization error.
+
+> Using the account I just authorized, search only for <known subject> in the last <number> days and report whether there are matches, with a limit of three. Don't open bodies, mark messages as read, or save results. Distinguish no matches from no access or no execution.
+
+No sending, replying, forwarding, or creation of Gmail drafts is provided. Marking as read is an advanced write, not part of connection. **Without Gmail:** read your own mail and share just the relevant fact in private. To stop using the adapter, stop invoking it and review the scope of any credential before revoking access shared with other tools.
+
+### 10.2 Obsidian — optional
+
+**Why use it:** keep research, interview notes, and lessons in your own notes folder. **First check:** select a private local vault and an approved Markdown source, then preview the relative destination and plan. This workflow does not require an Obsidian login. A preview changes nothing; adapter writes have their own approval and path rules and are blocked in `draft_only`.
+
+> Preview a note in my confirmed private Obsidian vault. Use the local Markdown file I choose and the relative destination <folder/Note.md>. Show the destination, intended text, and plan if you can run the adapter. Don't write or use `--apply`.
+
+**Without Obsidian:** keep artifacts in your workspace or copy a reviewed note manually. Stop passing the vault path to the adapter when you no longer need it; that does not delete notes.
+
+### 10.3 Google Sheets — optional
+
+**Why use it:** compare specific rows when you already maintain a private spreadsheet. **First check:** choose one spreadsheet and a small range and compare the result with what you see on screen. Successful read access does not switch the tracker to Sheets or authorize a write. `sheets-reconcile` plans in read-only mode; `sheets-reconcile-apply` is a separate command with its own preview and approval rules.
+
+> Use `sheets-read` on only the spreadsheet ID I supply privately and <tab and a small range, e.g. Jobs!A1:C3>. Tell me whether the headings match what I expect. Don't write, sync my tracker, or repeat the spreadsheet ID in your summary.
+
+**Without Sheets:** stay with the private `tracker.csv` or update a separate sheet yourself after review. To stop using Sheets, stop invoking the adapter and decide where you will keep recording opportunities. Don't delete the sheet or revoke a shared credential without reviewing what else uses it.

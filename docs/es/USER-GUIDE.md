@@ -1,0 +1,499 @@
+# Career Copilot — Guía paso a paso
+
+[English version](../USER-GUIDE.md)
+
+## Empieza con tu propia historia profesional
+
+Te mandan una vacante que sí te interesa. Al leerla, recuerdas un proyecto que encaja, pero tu CV no lo cuenta y no tienes a la mano los detalles para explicarlo en entrevista. Career Copilot te ayuda a ordenar lo que ya hiciste, revisar qué puedes sostener y convertirlo en materiales que sí puedas usar. No decide por ti ni promete entrevistas u ofertas.
+
+**Tu primer resultado: un CV base que puedas defender y una historia STAR de tu experiencia real.** STAR significa Situación, Tarea, Acción y Resultado. No necesitas tener Gmail, Obsidian o Google Sheets conectados. Tampoco necesitas empezar con una demostración: vas a trabajar con tu historia, en privado y a tu ritmo.
+
+- **Si vas a empezar tu búsqueda:** elige e instala un host, prepara tu carpeta privada y haz el onboarding para revisar o crear tu CV base. Después redacta y revisa tu primera STAR antes de buscar activamente.
+- **Si ya tienes una vacante o entrevista:** no necesitas un banco completo de historias para empezar. Establece primero tu CV base y usa una experiencia confirmada para revisar esa oportunidad o preparar la conversación. Puedes [saltar al atajo para una vacante o entrevista](#atajo-ya-tengo-una-vacante-o-entrevista).
+- **Si nunca has instalado un asistente:** elige una sola ruta en el paso 2. Si no tienes un host y te interesa una ruta dedicada, empieza por la guía de Hermes; sus requisitos y comandos están en la guía oficial, no necesitas aprender cuatro instalaciones.
+
+---
+
+## 1. Entender qué hace Career Copilot — y qué no hace
+
+**Lo que puedes esperar.** Career Copilot puede ayudarte a organizar una búsqueda laboral como un proceso: convertir información que ya tienes en una base reutilizable, contrastar una vacante contra tus criterios, preparar materiales y conservar el contexto de tus decisiones. En lugar de empezar con una hoja en blanco cada vez, puedes construir una historia profesional que se vuelve más útil con cada ciclo.
+
+**Cómo te ayuda en la práctica.**
+
+- Convierte logros, responsabilidades y resultados que tú confirmas en evidencia reutilizable para CV, entrevistas, mensajes y evaluaciones.
+- Señala qué parece un hecho, qué es una inferencia y qué falta confirmar; no rellena los huecos para hacer una historia “más bonita”.
+- Te permite comparar oportunidades con tus propios criterios, no sólo con palabras clave o entusiasmo momentáneo.
+- Produce análisis, propuestas, tracker privado y borradores que puedes revisar antes de hacer nada fuera de tu entorno.
+- Te ayuda a recuperar el hilo: qué se evaluó, por qué se priorizó una vacante, qué historia puede servir para una entrevista y qué duda quedó abierta.
+
+**Lo que conserva en tus manos.**
+
+- Career Copilot no garantiza ofertas, entrevistas, respuestas ni un resultado concreto del mercado laboral.
+- No sustituye tu juicio, tu verificación de fuentes ni la conversación humana con un recruiter, hiring manager o contacto.
+- Su modo seguro predeterminado es `draft_only`: no envía mensajes, no aplica a vacantes, no publica, no contacta a personas y no modifica servicios externos automáticamente.
+- Una investigación, un borrador o una integración nunca equivalen a autorización para actuar. Si una ruta llegara a permitir una acción externa, requiere autorización humana explícita, vigente y específica para ese destino, contenido y operación.
+
+**Resultado esperado.** Al terminar esta parte, sabes que no estás entregando el control de tu carrera: estás construyendo un sistema privado que te permite decidir con mejor información y menos prisa.
+
+---
+
+## 2. Elige tu host
+
+El host es el asistente desde el que usarás Career Copilot. Abre el [selector de instalación](INSTALL.md) y elige **una sola ruta**. Si no tienes un host y quieres un perfil dedicado, empieza por Hermes Agent; si ya usas Claude Code, OpenClaw o Codex, sigue su guía. [Compara las rutas y sus límites](AGENT-HOSTS.md) si necesitas saber qué se comprobó en cada host. ChatGPT es sólo una guía conversacional: no instala el skill ni accede a tu carpeta local.
+
+## 3. Instala y comprueba que se cargó
+
+Sigue los comandos de la guía de tu host, no los de otro. Comprueba que el host reconoce `career-copilot` antes de dar acceso a información personal. Si no lo detecta, abre una sesión en el perfil correcto y sigue la [solución de problemas](TROUBLESHOOTING.md) o la verificación de tu propia guía de host. Cuando esté listo, continúa aquí.
+
+## 4. Prepara tu carpeta privada
+
+Consulta la [política de privacidad](PRIVACY.md) para más detalles sobre almacenamiento, tratamiento y respuesta a incidentes.
+
+**Propósito.** Darle a tu búsqueda un hogar privado y estable, separado del software que la acompaña.
+
+Piensa en tres espacios distintos. Separarlos es una de las decisiones más valiosas de todo el proceso:
+
+### A. Lo privado: tu workspace profesional
+
+Aquí puede vivir la información que necesitas para que el proceso te conozca con precisión:
+
+- perfil profesional, reglas y preferencias de búsqueda;
+- tracker de oportunidades y estados confirmados;
+- historias STAR, evidencia de logros y contexto de experiencia;
+- briefs de entrevistas, investigación, relaciones, debriefs y checkpoints;
+- respaldos privados y rutas locales a tus documentos.
+
+El workspace debe estar fuera del checkout de Career Copilot, fuera de la carpeta/perfil del host y fuera de cualquier repositorio Git. No se debe convertir en una carpeta pública “por comodidad”.
+
+### B. Lo distribuible o público: el producto, no tu carrera
+
+Esto puede existir en el repositorio, documentación pública o releases porque no contiene tu identidad ni tu proceso:
+
+- código, scripts deterministas y tests;
+- plantillas vacías y ejemplos sintéticos;
+- documentación de instalación, privacidad, límites y hosts;
+- contratos de compatibilidad y notas de release;
+- referencias públicas a fuentes o vacantes, siempre que no incluyan tus datos privados ni revelen decisiones personales.
+
+Una vacante publicada puede ser una fuente pública; tu evaluación de encaje, tu estrategia, tus notas, tus contactos, tu compensación y el estado real de tu proceso siguen siendo privados. Un CV que tú decidas enviar a un reclutador es un documento compartido con un destinatario específico, no material público ni algo que deba entrar al repositorio.
+
+### C. Lo que nunca debe entrar al repositorio ni a una guía pública
+
+- CV completo o texto extraído de él;
+- correos, cuerpos de mensajes, contactos, conversaciones y datos de recruiters;
+- tracker real, IDs de cuentas, URLs privadas o datos de aplicación;
+- compensación, ubicaciones sensibles, documentos de identidad o información financiera;
+- contraseñas, tokens, API keys, códigos OAuth y cualquier credencial;
+- datos de otras personas que no sea necesario conservar para tu proceso privado.
+
+### Primeros pasos prácticos
+
+1. Elige una ubicación privada y fácil de respaldar, por ejemplo `~/Documents/CareerCopilot`, sólo si esa ubicación no está dentro de Git, el paquete ni el perfil del host.
+2. Crea o inicializa esa carpeta mediante la ruta del host elegido.
+3. Confirma que entiendes qué archivos quedarán ahí y cómo los respaldarás.
+4. No copies documentos privados al repositorio, aunque estés preparando un issue, una captura de pantalla, una demostración o una contribución técnica.
+
+**Resultado esperado.** Tienes un espacio que te pertenece, que puede crecer con tu búsqueda y que no depende de dejar información sensible dentro del software distribuible.
+
+---
+
+## 5. Revisa o crea tu CV base
+
+El **CV base es el contexto de partida para recibir recomendaciones personalizadas**. No tienes que subir tu CV anterior ni tener un PDF perfecto. Sí necesitas llegar a un documento que tú hayas revisado y que describa tu experiencia real. Puedes empezar el onboarding sin CV; si no tienes uno o no quieres dar acceso al anterior, tu primera tarea es **crear uno nuevo con la información que sí decidas proporcionar**. Sin esa base, puedes preparar la instalación y ordenar tus notas, pero no pases a una evaluación personalizada como si el asistente conociera tu trayectoria.
+
+**Antes de dar acceso a un archivo:** que el CV esté guardado en tu equipo no significa que su texto se procese sólo ahí. La extracción puede ser local, pero el proveedor de modelo de tu host puede procesar ese texto si no usas un modelo local verificado. Si no aceptas ese tratamiento para un dato, no lo compartas con el asistente; puedes redactar tu CV base por tu cuenta y preparar una versión con sólo lo necesario. No necesitas aportar domicilio completo, identificaciones, datos de terceros ni detalles confidenciales de tu empresa para dar contexto profesional.
+
+### Copia este mensaje para empezar o retomar
+
+Después de crear tu carpeta privada y abrir una sesión que pueda usar Career Copilot:
+
+> Quiero iniciar o retomar mi onboarding de Career Copilot. Hazme una pregunta breve a la vez. Primero confirma si tengo un CV y si quiero usarlo. Antes de leer un archivo, explícame dónde podría procesarse su texto. Si no tengo CV o prefiero no usar el anterior, ayúdame a preparar un CV base con los hechos que yo decida aportar, sin pedir el archivo anterior. Distingue los hechos confirmados de lo que propongas; si algo falta, pregúntamelo o déjalo pendiente. Pídeme revisar el CV base antes de evaluar vacantes. Conserva `draft_only` y no actives integraciones.
+
+El mensaje es una instrucción conversacional para guiarte; no instala el skill ni cambia las reglas del programa. Para iniciar, consultar el estado o retomar un punto de control, usa la [guía de Hermes](HERMES.md) o los pasos comprobados de tu host.
+
+### Qué puede hacer Career Copilot con tu CV
+
+- **Ayudarte a redactarlo y mejorarlo.** Puedes pedirle que convierta tus respuestas en un primer borrador, aclare el resumen, quite repeticiones o proponga otra manera de explicar un logro. Tú confirmas las fechas, los cargos, las cifras y los resultados. Si un dato falta, te pregunta o lo deja pendiente. Si usas el [banco de historias](../../skills/career-copilot/references/story-bank-and-career-direction.md), para el CV se seleccionan sólo historias confirmadas y marcadas como compartibles.
+- **Usar un CV existente como contexto.** Si autorizas la lectura, el [onboarding](../../skills/career-copilot/references/cv-first-onboarding.md) propone datos para tu perfil y te deja distinguir qué aparece en el CV de lo que el asistente está infiriendo. Tú apruebas o corriges esas propuestas. Tu CV original no se modifica.
+- **Revisarlo para una vacante concreta.** Cuando tengas una oportunidad, puedes pedir una [revisión local y opcional](#78-preparar-materiales-específicos-de-la-oportunidad). Esa revisión usa los requisitos de la vacante y tu evidencia para recomendar qué conviene destacar y qué no puedes afirmar todavía. El resultado es un reporte privado, no un archivo de CV corregido.
+
+**Lo que no hace hoy:** el onboarding no crea ni exporta un documento de CV. En `v0.19.2` no hay una plantilla de CV editable distribuida por el producto ni un editor integrado que aplique cambios automáticamente. Puedes copiar el borrador a tu editor y decidir cómo guardarlo o exportarlo. Career Copilot no envía tu CV ni se postula por ti.
+
+### Cómo darle un formato fácil de leer antes de buscar
+
+Si partes de cero, usa este **esquema de referencia**, no una plantilla descargable: **nombre y datos de contacto que sí quieras compartir → resumen profesional breve → experiencia y logros → formación → habilidades relevantes**. Agrega proyectos, prácticas o voluntariado si aportan evidencia útil. Empieza con una sola columna y encabezados claros para que sea más fácil revisar en qué orden se lee.
+
+Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. Si la vacante pide un tipo de archivo, sigue esa indicación. Antes de enviar tu CV, abre la versión final y copia su texto a un editor sencillo: comprueba que nombre, cargos, fechas y secciones aparezcan completos y en el orden esperado. Si el texto sale incompleto o desordenado, simplifica el diseño o exporta de nuevo y repite la comprobación. **Esto ayuda a detectar problemas de lectura; no predice cómo interpretará el archivo un ATS específico.**
+
+El revisor actual ya detecta algunas señales de extracción y formato, pero su flujo publicado requiere una matriz de requisitos de una vacante. Todavía no ofrece una revisión de formato independiente para el CV base. Mientras tanto, usa la comprobación manual anterior.
+
+### Elige según el estado de tu CV
+
+- **Tengo un CV que quiero usar.** Si tu host dispone de lectura local aprobada, puedes partir de un archivo `.pdf`, `.docx`, `.txt` o `.md`. Career Copilot propone información, señala qué salió del documento y qué es una inferencia. Tú confirmas, corriges o descartas antes de guardar las propuestas. El original no se copia al repositorio ni al perfil instalado.
+- **Mi CV está desactualizado.** Úsalo sólo para la experiencia histórica que todavía puedas confirmar. Anota qué cambió: responsabilidades, proyectos, resultados, formación, fechas y objetivo actual. Pide un borrador que mantenga lo vigente y señale huecos por revisar. Si no puedes sostener una métrica, redáctala sin cifra o déjala fuera. No sobrescribas tu original para corregirlo.
+- **No tengo CV, o tengo uno que prefiero no proporcionar.** Crea un documento nuevo. Comienza con la información que sí quieres usar: tipo de puesto que buscas, experiencias relevantes con rol y fechas o periodos confirmados, qué hiciste, qué resultado puedes explicar, y formación o certificaciones pertinentes. Si apenas empiezas, pueden servir proyectos, prácticas o voluntariado; descríbelos por lo que fueron. Puedes escribirlo tú primero o pedir preguntas y un borrador de texto con tus respuestas. **No necesitas un PDF:** basta un borrador de texto que puedas guardar y revisar. Si no quieres proporcionar tampoco el contexto del nuevo CV, detén la personalización; no sustituyas esos datos con suposiciones.
+- **Mi archivo no se puede leer.** Si existe OCR local apropiado y lo autorizas, puedes usarlo. Si no, transcribe las secciones relevantes o vuelve a construir la versión de texto. No subas el original a un servicio externo de extracción sólo para desbloquear el paso.
+
+### Qué más te preguntará y cómo sabes que terminaste
+
+- Confirma **roles objetivo, nivel, fortalezas, evidencia profesional y al menos un país o ubicación donde puedas buscar**. Define cómo quieres que se actualice tu registro de vacantes: por ejemplo, que te pregunten antes de cambiarlo. Una dirección en el CV no confirma tu elegibilidad ni tu disposición a mudarte.
+- Puedes omitir compensación, empresas objetivo e integraciones si no quieres definirlas ahora. Mantén `draft_only`. Si cierras la sesión, retoma desde el punto de control del mismo espacio privado.
+- Antes de avanzar a la búsqueda activa, revisa que el CV base sea utilizable, que el onboarding no tenga preguntas obligatorias pendientes y que el perfil y las reglas se hayan guardado. Finalizar el onboarding no modifica el tracker.
+
+> **Límite de la versión publicada.** En [`v0.19.2`, el onboarding](../../skills/career-copilot/references/onboarding.md) permite continuar manualmente si no hay CV y no exige crear uno para finalizar. Si declaras que sí existe, el flujo espera una ruta local; `cv-skip` no elimina ese requisito. **Crear o usar un CV base antes de personalizar es una decisión de esta guía, no un bloqueo automático del software.** Si no quieres usar el archivo anterior, prepara primero un CV base nuevo con los datos que sí decidas compartir. El borrador en el chat no es una exportación.
+
+---
+
+## 6. Configurar el modo de trabajo seguro
+
+Antes de empezar a evaluar vacantes, toma **dos decisiones separadas**: qué puede cambiar Career Copilot en tu registro privado y qué puede hacer fuera de ese espacio.
+
+1. **Abre la sesión del host donde instalaste Career Copilot** y confirma la misma carpeta privada que usaste en el onboarding. No necesitas editar archivos de configuración a mano para el inicio recomendado: contesta la fase de permisos del onboarding.
+2. **Registro privado de vacantes:** para empezar, elige `ask` («pregúntame antes de guardar»). El onboarding también acepta `deny` («no autorices actualizaciones») y `allow` («permite actualizaciones locales según tu política»). Esta elección no da permiso para actualizar Google Sheets ni para postularte.
+3. **Acciones externas:** conserva `draft_only`. Puedes trabajar con borradores y lecturas que autorices; aprobar el texto de un borrador no permite enviarlo. `confirm_each_external` es una opción avanzada para operaciones que el producto sí admite: no habilita funciones que no existen y no sustituye la confirmación específica. Si quieres bloquear el modo de forma persistente, consulta `start --lock-draft-only` en la [guía de Hermes](HERMES.md) antes de usarlo: no es un interruptor que puedas revertir desde el onboarding.
+
+**Copia en el chat de Career Copilot:**
+
+> Ayúdame a revisar los permisos de mi espacio privado. Quiero conservar `draft_only`, que me preguntes antes de actualizar mi tracker local (`ask`) y dejar desactivadas las integraciones. Muéstrame primero qué está configurado y qué falta. Si hay que cambiar algo, dime exactamente qué respuesta se guardará en el onboarding y espera mi confirmación. No cambies el tracker ni hagas acciones externas.
+
+**Cómo saber que quedó.** Pide que lea el estado del onboarding y, una vez finalizado, vuelva a leer la política guardada en `profile.yaml` y `rules.yaml`. Debe distinguir **lo propuesto** de **lo que ya está guardado**; si no puede leer los archivos en tu host, que te indique cómo comprobarlo en la guía de ese host. Si sólo viste una confirmación en el chat, todavía no lo des por configurado.
+
+---
+
+## 7. De tus historias a una oportunidad real
+
+El orden recomendado es CV y evidencia → historias STAR → vacantes → entrevista y seguimiento. Así no empiezas desde cero cuando te llaman. Trabaja con tu propia experiencia y tu propia oportunidad; cada paso debe dejar algo que puedas revisar o reutilizar.
+
+**Cómo usar los mensajes de esta sección:** cópialos en tu sesión privada de Career Copilot y sustituye lo que vaya entre `< >` por tus propios datos. Un mensaje no instala herramientas ni concede acceso por sí solo. Si una capacidad no está disponible en tu host, pide que te indique qué falta y que separe lo que pudo hacer de lo que sólo propone. No pegues contraseñas, tokens ni información profesional en una conversación pública.
+
+### Atajo: ya tengo una vacante o entrevista
+
+Con tu CV base revisado, aporta la publicación oficial o la descripción que te enviaron. Pide que separe requisitos confirmados, evidencia de tu experiencia y dudas. Elige una historia STAR que responda al requisito más importante y prepara una pregunta para aclarar lo que falte. Si no se puede verificar que la vacante sigue abierta, márcala como no verificada. No hace falta terminar todas tus historias para aprovechar esta oportunidad, ni contactar a nadie para preparar tu decisión.
+
+> Ya tengo <una vacante o una entrevista>. Usa mi CV base revisado y la descripción que te comparto. Identifica el requisito más importante, una experiencia que pueda explicar y una pregunta para aclarar lo que falte. Si no puedes comprobar que la publicación sigue abierta, dilo. No contactes a nadie ni cambies mi registro.
+
+### 7.1 Definir dirección y criterios de decisión
+
+- Revisar objetivos, tipos de rol, industria, ubicación, modalidad, nivel, criterios deseables y no negociables.
+- Diferenciar preferencias de reglas de descarte para no presentar una sugerencia como una decisión ya tomada.
+- Establecer qué evidencia necesitará una vacante para considerarse actual, elegible y suficientemente entendida.
+
+**En el chat:**
+
+> Revisa los objetivos que ya confirmé en mi perfil. Pregúntame qué roles, nivel, ubicaciones y modalidad busco. Separa requisitos indispensables, preferencias y datos que aún no he decidido. Muéstrame los criterios antes de guardarlos; no conviertas una preferencia en descarte automático.
+
+**Por qué va primero.** Evita invertir tiempo en oportunidades incompatibles y da un marco consistente para evaluar fit.
+
+### 7.2 Consolidar la evidencia profesional
+
+- Revisar CV, perfil, logros, responsabilidades, resultados y competencias con fuentes o recuerdos que puedan confirmarse.
+- Distinguir lo que está comprobado de lo que debe verificarse o reformularse.
+- Identificar los huecos que requieren recuperar contexto antes de usar una afirmación en un CV, mensaje o entrevista.
+
+**En el chat:**
+
+> Usa sólo mi CV base y los antecedentes que aprobé en mi espacio privado. Ayúdame a elegir logros que pueda respaldar para <tipo de puesto>. Para cada uno, separa qué hice yo, qué resultado puedo sostener y qué dato falta. No inventes métricas ni edites mi CV.
+
+**Por qué va antes de buscar intensamente.** Una base débil produce evaluaciones y materiales inconsistentes, incluso si la vacante es buena.
+
+### 7.3 Preparar las historias STAR antes de buscar vacantes activamente
+
+- Identificar experiencias con suficiente evidencia para responder preguntas frecuentes de liderazgo, conflicto, ejecución, resultados, aprendizaje y colaboración.
+- Convertir cada experiencia en una historia breve con situación, tarea, acciones verificables y resultado, sin inventar métricas ni atribuirse trabajo ajeno.
+- Marca qué historias están listas, cuáles requieren información adicional y qué competencias demuestra cada una. Separa lo que puedes contar en entrevista de nombres, cifras internas u otros detalles que deban seguir siendo confidenciales.
+- Empieza con una historia tuya: ¿qué estaba pasando?, ¿qué te tocaba resolver?, ¿qué hiciste tú?, ¿qué cambió y cómo lo sabes? Guárdala como borrador hasta confirmar la respuesta. La meta es una historia que puedas explicar con tus palabras, no una colección perfecta.
+
+**En el chat:**
+
+> Ayúdame a convertir <una experiencia real que te voy a contar> en mi primera historia STAR. Pregunta una cosa a la vez: situación, responsabilidad, acciones y resultado. Señala qué evidencia me falta y qué detalles deben quedarse privados. Muéstrame el borrador. No lo marques como confirmado ni lo guardes en el banco hasta que lo revise y te lo pida.
+
+**Qué obtienes:** un borrador que puedes corregir y practicar. La herramienta de captura devuelve una propuesta; confirmar el texto y guardar un registro en el banco son pasos separados.
+
+**Por qué va antes de buscar intensamente.** Una entrevista puede concretarse con poca anticipación. Tener historias verificadas desde el inicio evita construir respuestas bajo presión, ayuda a detectar vacantes donde la experiencia realmente encaja y acelera la preparación posterior.
+
+### 7.4 Preparar los activos profesionales base
+
+- Revisar CV, resumen profesional, evidencias seleccionadas y otros activos que la persona use, conservando la versión aprobada como referencia.
+- Preparar variantes o borradores adaptables sólo cuando haya evidencia suficiente para sostenerlos.
+- Mantener una separación clara entre material base reusable y materiales específicos de una vacante.
+
+**En el chat:**
+
+> Con mi CV base y mis historias confirmadas, propón un resumen profesional breve y señala qué logros vale la pena conservar en mi versión general. Indica qué información respalda cada cambio. Mantén el original intacto; muéstrame el texto para que yo decida qué pasar a una copia.
+
+**Por qué va aquí.** Con evidencia y STAR listas, los activos pueden ser coherentes entre sí y requerir menos reescritura para cada oportunidad.
+
+### 7.5 Descubrir, validar y evaluar vacantes
+
+- Empieza con vacantes que encuentres tú o que alguien te comparta. Que se sugiera un portal no significa que Career Copilot lo consulte. La [ruta documentada de consulta de feeds públicos](QUICKSTART.md) es sólo para Greenhouse y Lever, con invocación explícita; no es búsqueda general en cualquier portal.
+- Revisar requisitos, elegibilidad, fecha, modalidad, contexto de la empresa y señales de ajuste contra los criterios definidos.
+- Evaluar fit con evidencia del perfil, señalando coincidencias, huecos, riesgos e información desconocida.
+- Descartar, aplazar o priorizar con justificación revisable; no transformar una recomendación en una aplicación automática.
+
+**En el chat:**
+
+> Evalúa esta vacante <enlace oficial o descripción> contra mi perfil y criterios confirmados. Separa requisitos, coincidencias con evidencia, experiencia transferible, brechas y preguntas. Indica qué pudiste verificar en la fuente y qué sigue sin confirmar. Recomiéndame si vale la pena avanzar y por qué. No postules ni actualices el tracker.
+
+**Por qué va después de la preparación base.** La evaluación puede aprovechar criterios, historias y activos ya validados para priorizar con mayor rapidez y precisión.
+
+### 7.6 Registrar prioridades y próximos pasos
+
+- Incorporar al tracker privado sólo las oportunidades que la persona decida conservar.
+- Registrar estado confirmado, origen, evidencia mínima, fecha relevante, riesgos, siguiente paso propuesto y qué información falta.
+- Evitar alterar estados sólo por inferencia o por falta de respuesta; separar hechos de suposiciones.
+
+**En el chat:**
+
+> Para esta vacante <enlace o ID>, revisa si ya existe en mi tracker privado. Muéstrame la fila existente o propón una nueva con el estado confirmado y el siguiente paso. No escribas todavía. Si luego apruebo una actualización local, vuelve a leer la fila y confirma qué cambió.
+
+Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, preparar una aplicación no equivale a haberla enviado.
+
+**Por qué va aquí.** Un registro estructurado evita duplicados, conserva el razonamiento de prioridad y hace visibles los seguimientos reales.
+
+### 7.7 Investigar empresa, rol y personas relevantes
+
+- Construir un brief de empresa y rol a partir de fuentes actuales y verificables.
+- Si corresponde, usar Human Path o investigación de entrevistadores para distinguir hechos, hipótesis, relación con el proceso y vigencia.
+- Preparar preguntas para entrevista o reunión informativa sin asumir que encontrar a alguien autoriza contactarlo.
+
+**En el chat:**
+
+> Para <empresa y rol>, prepárame un resumen breve usando las fuentes que puedas consultar. Para cada dato importante, indica su fuente y separa lo comprobado de las hipótesis. Si te doy nombres de posibles entrevistadores, no los des por confirmados sin evidencia. No contactes a nadie.
+
+**Por qué va después de priorizar.** La investigación profunda se reserva para oportunidades con suficiente ajuste e interés, evitando gastar tiempo en descartes.
+
+### 7.8 Preparar materiales específicos de la oportunidad
+
+- Si quieres revisar tu CV para esta oportunidad, pide el [reporte local de revisión de CV](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md). Requiere un CV local que autorices y una matriz privada de los requisitos de la vacante. Lee `.txt`, `.md` y `.docx`; para `.pdf` necesita `pdftotext` instalado localmente.
+- Lee por separado las **recomendaciones de contenido** —evidencia directa, experiencia transferible, brechas y requisitos sin evidencia— y las **señales de lectura** —si se pudo extraer el texto, posibles tablas o columnas y líneas repetidas que conviene revisar—. El reporte no modifica el original, no propone texto de reemplazo por sí solo, no prueba el ATS de la empresa y no da una puntuación ni garantiza pasar filtros.
+- Si una recomendación te sirve, puedes pedir un borrador de redacción en la conversación y decidir si lo incorporas a una copia. Aplica el mismo criterio a mensajes, preguntas y argumentos de encaje con la vacante.
+- Verificar que cada afirmación importante tenga sustento y que los huecos no se oculten con lenguaje ambiguo.
+- Dejar explícito qué partes requieren revisión humana antes de ser usadas fuera del workspace.
+
+**En el chat:**
+
+> Quiero una revisión local de mi CV para <enlace o ID de la vacante>. Antes de leerlo, confirma qué archivo usarás y qué matriz de requisitos corresponde a esta vacante; si no existe, dime qué necesitas para prepararla. Separa legibilidad, experiencia respaldada y brechas. Devuélveme recomendaciones y deja el archivo original intacto. No envíes nada.
+
+**Por qué va aquí.** Los materiales se vuelven específicos sólo después de comprender la vacante, la empresa y el perfil; así se evita personalizar para una oportunidad mal evaluada.
+
+### 7.9 Decidir si habrá contacto, referido o aplicación
+
+- Revisar destinatario, propósito, momento, contenido, fuente de la relación y consecuencias antes de cualquier acción externa.
+- Solicitar una autorización explícita para la acción concreta; una investigación, un borrador o una integración no son autorización para actuar.
+- Si la persona decide proceder, ella ejecuta o usa exclusivamente una ruta autorizada y verificable.
+
+**En el chat:**
+
+> Ayúdame a decidir si me conviene postularme, pedir una introducción o esperar. Si recomiendas contacto, prepara un borrador y dime qué debo confirmar sobre el destinatario, canal y propósito. No envíes, no postules y no marques nada como enviado o aplicado.
+
+**Por qué va aquí.** La acción externa debe ser la consecuencia de una decisión informada, no el siguiente paso automático de generar un borrador.
+
+### 7.10 Preparar entrevistas y reuniones
+
+- Conectar el brief de la oportunidad con las historias STAR previamente confirmadas.
+- Preparar respuestas, preguntas, evidencia relevante, hipótesis por validar y una estrategia de conversación sin memorizar afirmaciones inventadas.
+- Preparar reuniones informativas como investigación y aprendizaje, no como un mecanismo implícito de referido o contacto automático.
+
+**En el chat:**
+
+> Tengo <entrevista o reunión> para <puesto>. Con la descripción, la etapa que te confirme y mis historias aprobadas, elige qué experiencias conviene practicar, hazme una pregunta a la vez y sugiere preguntas para la otra persona. Si algún dato de la reunión o del entrevistador es incierto, márcalo como tal.
+
+**Por qué va después de una oportunidad concreta.** Las historias ya existen; ahora se seleccionan y adaptan al contexto real, lo que reduce el tiempo de preparación cuando se confirma una entrevista.
+
+### 7.11 Registrar resultados, debriefs y aprendizajes
+
+- Después de una interacción, registrar hechos confirmados, impresiones separadas, compromisos explícitos y próximos pasos reales.
+- Hacer debriefs en modo read-only: una interpretación o sentimiento no debe modificar por sí mismo el tracker ni un sistema externo.
+- Mejorar historias, criterios y materiales con lo aprendido, manteniendo trazabilidad de qué cambió y por qué.
+
+**En el chat:**
+
+> Ayúdame a revisar lo que pasó en <entrevista o reunión>. Separa hechos, impresiones, compromisos expresos y preguntas abiertas. Propón un aprendizaje y, si corresponde, un borrador de seguimiento. No cambies el tracker ni envíes nada.
+
+**Por qué cierra el ciclo.** Los aprendizajes vuelven a fortalecer la base profesional y hacen que el siguiente ciclo de búsqueda sea más preciso.
+
+---
+
+## 8. Revisar, aprobar y ejecutar sólo cuando corresponda
+
+**Propósito.** Mantener el control humano en el punto donde un borrador puede convertirse en una acción con consecuencias.
+
+- Revisar factualidad, evidencia, tono, destinatario, fecha, canal y consecuencias antes de reutilizar un output fuera del workspace.
+- Confirmar si la acción es realmente necesaria o si basta con conservar un borrador, una nota o un próximo paso propuesto.
+- Dar autorización explícita, vigente y específica sólo para una operación externa concreta cuando exista una ruta que la soporte.
+- Verificar el resultado después de cualquier mutación permitida y registrar sólo lo apropiado en el workspace privado.
+- Recordar que Gmail no envía mensajes mediante Career Copilot; una persona sigue siendo responsable de cualquier envío por el canal que elija.
+
+**Antes de usar un borrador fuera del espacio privado**, pide una última revisión:
+
+> Revisa este borrador para <destinatario y canal>. Señala afirmaciones sin respaldo, datos privados que sobran y cualquier duda sobre el destinatario o el momento. Dame una versión para que yo la revise. No lo envíes ni registres que se envió.
+
+Si tú haces la acción, confírmala después por separado antes de pedir que se registre. Para una operación admitida por un adaptador, primero revisa su plan y confirma específicamente destino, contenido y acción; ni el borrador aprobado ni la conexión inicial sirven como esa autorización.
+
+**Resultado esperado.** Ninguna investigación, integración o borrador se interpreta accidentalmente como permiso de contactar, aplicar, enviar o publicar.
+
+---
+
+## 9. Mantener, actualizar y pedir ayuda
+
+**Propósito.** Conservar la instalación y el conocimiento privado en condiciones seguras conforme cambia la búsqueda o el host.
+
+- Actualizar o retirar Career Copilot mediante las rutas documentadas para el host, revisando cambios y compatibilidad antes de reemplazar una instalación funcional.
+- Mantener respaldos privados y un plan de recuperación del workspace, sin copiarlo a repositorios públicos.
+- Corregir problemas empezando por diagnósticos del host, ruta del workspace y documentación de troubleshooting, sin compartir secretos o datos personales en logs públicos.
+- Revisar periódicamente criterios, historias, tracker, permisos de integraciones y material profesional para que la información siga vigente.
+- Consultar la documentación específica del host y la matriz de compatibilidad antes de asumir que una función o integración está disponible.
+
+**En el chat:**
+
+> Ayúdame a revisar mi instalación de Career Copilot en <host>. Dime qué versión puedes confirmar, si el host encuentra el skill y si está usando el espacio privado que elegí. Separa problemas de instalación, ruta y permisos. Dame el siguiente paso según la guía de mi host; no reinstales, actualices ni borres nada.
+
+Para actualizar, vuelve a la guía de tu host y distingue **la instalación** de **tu carpeta privada**. Si quieres respaldar esta última, la [guía de respaldo cifrado](../../skills/career-copilot/references/encrypted-backups.md) explica cómo crear, verificar y restaurar con `age` en una ubicación nueva. Realiza la prueba de recuperación antes de depender del respaldo y nunca pegues claves privadas o contraseñas en el chat.
+
+**Resultado esperado.** La instalación se mantiene útil, reversible y privada a lo largo de la búsqueda.
+
+---
+
+## 10. Configura integraciones sólo cuando las necesites
+
+Puedes terminar el recorrido principal sin habilitar ninguna. Elige una únicamente si ya reconoces el problema que te resolvería y está disponible en tu host.
+
+**Para Gmail o Google Sheets:** sigue la [instalación y autenticación de `gws`](https://github.com/googleworkspace/cli#authentication). La guía de la CLI distingue la preparación interactiva con `gcloud` de la configuración manual de OAuth. Abre tú la autorización en el navegador, elige la cuenta correcta y revisa los permisos solicitados: para las primeras pruebas usa sólo el servicio que necesitas y, donde se ofrezca, permisos de lectura. No entregues credenciales, códigos ni tokens al chat, ni hace falta cambiar `draft_only` para comprobar una lectura. Si tu cuenta no permite ese acceso o tu host no puede ejecutar el adaptador local, sigue la alternativa manual.
+
+### 10.1 Conectar Gmail — opcional
+
+**Propósito.** Recuperar contexto útil de correos relacionados con tu búsqueda sin convertir tu bandeja en una fuente de acciones automáticas.
+
+#### Cuándo vale la pena conectarlo
+
+Gmail puede ser útil si quieres encontrar conversaciones de recruiters, fechas de entrevistas, procesos abiertos, mensajes pendientes o evidencia puntual para revisar. Puede ahorrarte la búsqueda manual entre decenas de hilos y ayudarte a preparar un brief más completo.
+
+No necesitas conectarlo para usar Career Copilot. Si prefieres revisar el correo tú mismo, puedes aportar sólo el contexto mínimo necesario a tu workspace privado.
+
+#### Requisitos antes de conectarlo
+
+1. Usa una ruta ejecutable que pueda ejecutar los scripts del core localmente. Los comandos de adaptadores publicados actualmente usan la ruta del perfil instalado de Hermes; en otro host ejecutable deben invocarse desde su checkout local conservando el mismo contrato de privacidad/autorización.
+2. Ten un workspace privado inicializado y conserva `draft_only` al principio.
+3. Instala y autentica localmente una CLI `gws` compatible siguiendo su documentación oficial. Las credenciales, IDs y archivos de autorización permanecen locales; nunca se copian al repositorio, a un prompt, a una issue ni a una guía pública.
+4. Decide qué cuenta y qué alcance necesitas antes de ejecutar una búsqueda. Empieza con una consulta pequeña y explícita.
+
+#### Ruta de configuración y primera prueba
+
+1. Revisa la [referencia de adaptadores](ADAPTERS.md) y la documentación oficial de la CLI `gws` que utilizarás.
+2. Configura la autenticación en tu máquina y revisa los permisos que te solicita. `gws --help` sólo indica que la CLI está instalada; no confirma que tengas acceso a tu Gmail.
+3. Define la ruta local del adaptador de tu instalación. En Hermes, la guía usa el skill instalado dentro de tu perfil; no pegues paths privados en documentación pública.
+4. Haz primero una búsqueda de sólo lectura por un asunto que reconozcas o una fecha acotada. Si la búsqueda se ejecuta en la cuenta correcta y devuelve coincidencias para el asunto esperado, ya comprobaste el acceso de búsqueda. Si no hay coincidencias, no concluyas que falló la conexión: ajusta la búsqueda y, si recibes un error de permisos, revisa la autenticación o sigue por la ruta manual.
+
+**Después de autenticarte, copia en el chat:**
+
+> Quiero comprobar una lectura en Gmail con la cuenta que acabo de autorizar. Busca sólo el asunto <asunto que reconozco> en los últimos <días> y dime si encontraste coincidencias, con un máximo de tres resultados. No abras cuerpos de mensajes, no marques nada como leído y no guardes resultados. Distingue entre «sin coincidencias», «sin autorización» y «no se ejecutó».
+
+Si prefieres usar Terminal, la [sección de Gmail](ADAPTERS.md#gmail) documenta `gmail-search`; el comando admite `--max-results 3` para acotar la prueba. Verifica tú que la cuenta sea la esperada antes de autorizar la consulta.
+
+**Operación avanzada, no necesaria para conectar Gmail:** marcar como leído es una escritura. En `draft_only` está bloqueada. La ruta compatible requiere `confirm_each_external`, el hash vigente del plan revisado, confirmación exacta y una lectura posterior.
+
+#### Qué puede hacer y qué no puede hacer hoy
+
+- Puede buscar y leer correo cuando tú lo solicitas; también puede hacer triage de un mensaje explícito y mantener evidencia mínima privada y revisable.
+- Puede preparar texto de borrador local a partir de tu instrucción.
+- **No puede enviar, responder, reenviar ni crear borradores en Gmail.** Conectar Gmail no crea autorización de contacto.
+- Un correo no cambia automáticamente tu tracker: cualquier hecho requiere revisión explícita, evidencia suficiente y una decisión humana.
+
+#### Si decides no conectarlo
+
+- El flujo principal permanece disponible con tu CV, perfil, historias, tracker y materiales privados.
+- Puedes buscar tu correo manualmente, resumir lo relevante con tus palabras y usar ese contexto para pedir una propuesta.
+- El único costo es operativo: recuperar fechas, hilos y contexto llevará más trabajo manual.
+
+**Para dejar de usarlo.** Deja de invocar el adaptador y, si ya no necesitas el acceso de esa credencial, revisa cómo revocarlo en Google antes de hacerlo: podría afectar otros usos de la misma autenticación. Elige qué evidencia privada ya guardada quieres conservar.
+
+**Resultado esperado.** Gmail, si lo eliges, se convierte en una fuente de evidencia bajo tu control; no en un mecanismo de envío ni automatización de tu proceso.
+
+---
+
+### 10.2 Conectar Obsidian — opcional
+
+**Propósito.** Mantener investigación, decisiones, briefs y aprendizajes en notas privadas y navegables cuando Obsidian ya forma parte de tu forma de trabajar.
+
+#### Cuándo vale la pena conectarlo
+
+Obsidian puede ayudarte si quieres que una investigación de empresa, un brief de entrevista o un debrief no desaparezcan al cerrar una conversación. Bien usado, convierte aprendizajes dispersos en un historial privado que puedes revisar cuando llegue la siguiente oportunidad.
+
+#### Requisitos antes de conectarlo
+
+1. Tener un vault que tú controles y puedas respaldar.
+2. Mantenerlo fuera de la distribución, del checkout y de cualquier repositorio Git; no debe ser un symlink.
+3. Tener un workspace privado y una política de acciones compatible. Las escrituras son mutaciones: en `draft_only` se puede revisar un plan, pero el apply queda bloqueado.
+4. Elegir una estructura sencilla de carpetas y notas antes de escribir: por ejemplo, un área para briefs, otra para entrevistas y otra para aprendizajes.
+
+#### Ruta de configuración y primera nota
+
+1. Revisa la sección [Obsidian de la referencia de adaptadores](ADAPTERS.md#obsidian).
+2. Define la ruta del vault privado de forma local, no en el repositorio ni dentro del paquete.
+3. Pide primero una **previsualización** de una nota: contenido, ruta relativa y propósito. Revisa que no contenga datos que no quieres conservar como memoria durable.
+4. La vista previa debe mostrar la ruta relativa y devolver el identificador de aprobación del plan; no cambia el vault. Si decides solicitar una escritura, verifica antes el texto fuente y confirma ruta, contenido y hash del plan. Con la política compatible, el adaptador escribe y comprueba el contenido por lectura posterior; en `draft_only` conserva la vista previa o agrega la nota tú como paso separado.
+5. Mantén la regla de oro: el vault es una capa de notas privadas; no sustituye tu tracker ni convierte una hipótesis en un hecho.
+
+**En el chat, con tu carpeta de Obsidian y la nota fuente ya elegidas:**
+
+> Quiero previsualizar una nota de Obsidian, sin escribir. Usa la ruta del vault privado que te confirme, la nota Markdown local que yo elija y la ruta relativa <por ejemplo, CareerCopilot/Entrevistas/Mi nota.md>. Muéstrame el destino y el contenido que usarías. Si el adaptador puede correr, devuelve el resultado del plan; no uses `--apply`.
+
+No se inicia sesión en Obsidian para este flujo: el adaptador usa rutas y un archivo Markdown local. Si el host no puede ejecutar `obsidian-write`, revisa el texto y crea la nota manualmente en el vault que elegiste. Una vista previa válida no equivale a haber escrito la nota.
+
+#### Qué puede hacer y qué no puede hacer hoy
+
+- Puede preparar un plan de escritura Markdown acotado al vault configurado y, con aprobación/condiciones correctas, escribir una nota específica.
+- Rechaza rutas absolutas o intentos de salir del vault; también rechaza vaults que sean symlinks, estén en la distribución o vivan en Git.
+- Puede proyectar un artefacto revisado en un tablero Kanban local bajo reglas estrictas; no escanea el vault, no importa contenido de un tablero y no sincroniza una base de datos remota.
+- No debe tratar el board como fuente autoritativa del tracker ni sincronizar información sin revisión.
+
+#### Si decides no conectarlo
+
+- Career Copilot sigue funcionando con su workspace privado y archivos propios.
+- Puedes conservar notas manualmente en otra herramienta o limitarte a los artefactos privados del proceso.
+- El costo es de organización: tendrás menos enlaces y continuidad entre briefs, decisiones y aprendizajes de oportunidades distintas.
+
+**Para dejar de usarlo.** Deja de pasar la ruta del vault al adaptador. Eso no borra tus notas; decide su conservación en Obsidian.
+
+**Resultado esperado.** Obsidian se vuelve una memoria privada opcional y controlada; no un repositorio público ni un permiso para escribir sin revisar.
+
+---
+
+### 10.3 Conectar Google Sheets — opcional
+
+**Propósito.** Usar una hoja de cálculo u otro registro compatible cuando necesitas una vista tabular de oportunidades, etapas y próximos pasos.
+
+#### Cuándo vale la pena conectarlo
+
+Esta opción puede servir si ya trabajas con una hoja como fuente de verdad, necesitas revisar muchos procesos en una vista familiar o quieres comparar de forma disciplinada un registro externo con el tracker privado.
+
+#### Requisitos antes de conectarlo
+
+1. Decide qué sistema será la fuente de verdad: el tracker local, una hoja concreta o un proceso de reconciliación entre ambos.
+2. Define quién puede modificar esa fuente de verdad y qué campos no deben tocarse automáticamente.
+3. Configura `gws` localmente siguiendo la documentación oficial y conserva credenciales/IDs sólo en tu entorno privado.
+4. Empieza siempre por lectura, dry-run o un plan de reconciliación; no por una escritura masiva.
+
+#### Ruta de configuración y primera prueba
+
+1. Revisa [Google Sheets en la referencia de adaptadores](ADAPTERS.md#google-sheets).
+2. Declara explícitamente hoja, rango, encabezados y campos que se pueden comparar. Una ruta segura no adivina dónde están los datos.
+3. Empieza por `sheets-read` para comprobar que estás leyendo el rango correcto. `sheets-reconcile` puede proponer crear, actualizar, no cambiar o parar para revisión: es de sólo lectura y no acepta `--apply`. `sheets-reconcile-apply` es un comando aparte que también empieza con una vista previa.
+4. Revisa celdas, valores anteriores/nuevos e integridad antes de plantearte un apply.
+5. Una escritura sólo procede con política `confirm_each_external`, el hash exacto del plan aprobado, autorización vigente y verificación de lectura posterior.
+
+**Después de autenticarte y elegir una hoja privada, copia en el chat:**
+
+> Quiero comprobar acceso de sólo lectura a una hoja de cálculo. Usa únicamente el ID que indique en mi entorno privado y el rango <nombre de pestaña y pocas celdas, por ejemplo Vacantes!A1:C3>. Lee ese rango con `sheets-read` y dime si los encabezados coinciden con lo esperado. No escribas, no sincronices con mi tracker y no muestres el ID en el resumen.
+
+**Cómo saber que funcionó:** compara la pestaña y los encabezados devueltos con los que ves en la hoja. Si no coinciden, revisa cuenta, archivo y rango antes de continuar. Poder leer un rango no convierte la hoja en tu tracker principal ni autoriza escrituras.
+
+#### Si decides no conectarlo
+
+- El tracker local privado sigue siendo suficiente para organizar oportunidades y acciones propuestas.
+- Puedes actualizar una hoja manualmente después de revisar un resultado o utilizar otro registro propio.
+- El costo es operativo: no habrá consulta/reconciliación asistida y necesitarás una rutina manual para evitar divergencias.
+
+**Para dejar de usarlo.** Deja de usar los comandos contra esa hoja y elige dónde seguirás registrando tus oportunidades. No borres la hoja ni revoques una credencial compartida sin revisar qué otros usos dependen de ella.
+
+**Resultado esperado.** Si la conectas, la hoja se usa como un registro explícito y verificable; si no, no bloquea una búsqueda ordenada.

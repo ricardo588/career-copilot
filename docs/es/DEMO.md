@@ -4,6 +4,18 @@ Versión original en inglés: [docs/DEMO.md](../DEMO.md).
 
 El escenario incluido demuestra el flujo local sin usar un candidato, empleador, cuenta o vacante reales.
 
+Esta página es para verificar el software en mantenimiento. Para trabajar con tu propia búsqueda, sigue la [guía de usuario](USER-GUIDE.md); no tienes que ejecutar esta prueba.
+
+## Validaciones del repositorio
+
+Desde la raíz del checkout, antes de la demo:
+
+```bash
+python3 scripts/validate_bundle.py
+python3 -m unittest discover -s tests -v
+python3 skills/career-copilot/scripts/privacy_scan.py .
+```
+
 ## Flujo
 
 1. Carga un perfil de candidato sintético y reglas.
