@@ -8,7 +8,11 @@
 
 **A job-search assistant that helps you turn real experience into a plan, without taking over your search.**
 
-Start with a CV you can stand behind and one story from your own experience. Use them to assess a job, decide what to highlight, and prepare for an interview without starting from scratch each time.
+You find a job you’d love. You know you’ve done work that fits, but your strongest example isn’t on your CV, the details are buried in old notes, and you’re staring at a blank page again.
+
+**Career Copilot helps you show what you can bring to the role.** Start with your CV and one real accomplishment. See which job requirements you can back up, draft a message that sounds like you, and shape that accomplishment into a story you can tell in an interview. When the next opportunity comes along, you can build on those examples instead of starting over. No made-up skills or metrics: if the evidence isn’t there, you’ll know what to check.
+
+**Try it on a role you actually want.** Bring one job posting and use it to answer three questions: What makes me a fit? What do I still need to find out? What’s my next move?
 
 <a name="capabilities"></a>
 <a name="documentation"></a>
