@@ -111,6 +111,10 @@ Después de crear tu carpeta privada y abrir una sesión que pueda usar Career C
 
 El mensaje es una instrucción conversacional para guiarte; no instala el skill ni cambia las reglas del programa. Para iniciar, consultar el estado o retomar un punto de control, usa la [guía de Hermes](HERMES.md) o los pasos comprobados de tu host.
 
+> Ejecuta el checklist de preparación de Career Copilot en mi espacio privado, sin cambiar nada. Dime qué está listo, qué falta, qué no verificaste o qué no aplica, y dame un solo siguiente paso. No actives ni consultes integraciones.
+
+Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [checklist de solo lectura](../../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). Desde la carpeta del skill: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang es`. No requiere Obsidian ni cuentas conectadas. Registrar el CV y revisarlo son pasos distintos: confirma la revisión sólo si comprobaste el archivo actual.
+
 ### Qué puede hacer Career Copilot con tu CV
 
 - **Ayudarte a redactarlo y mejorarlo.** Puedes pedirle que convierta tus respuestas en un primer borrador, aclare el resumen, quite repeticiones o proponga otra manera de explicar un logro. Tú confirmas las fechas, los cargos, las cifras y los resultados. Si un dato falta, te pregunta o lo deja pendiente. Si usas el [banco de historias](../../skills/career-copilot/references/story-bank-and-career-direction.md), para el CV se seleccionan sólo historias confirmadas y marcadas como compartibles.

@@ -8,7 +8,7 @@ El source canónico de Career Copilot para OpenClaw es [`skills/career-copilot/`
 
 ```bash
 # Conserva el checkout fuente fuera de datos de candidato y fíjalo a un release revisado.
-git clone --depth 1 --branch v0.19.2 \
+git clone --depth 1 --branch v0.20.0 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 # Deben nombrar al agente OpenClaw objetivo existente y su workspace configurado.
