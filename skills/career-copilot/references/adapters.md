@@ -10,7 +10,7 @@ Prerequisites: a compatible authenticated `gws` CLI and a locally supplied sprea
 
 - `sheets-read` reads an explicit range.
 - `sheets-update` previews by default.
-- `sheets-update --apply --profile <profile.yaml>` writes only that range and reads it back when the profile is `confirm_each_external`.
+- `sheets-update --apply --profile <profile.yaml> --workspace <private-workspace>` writes only that range and reads it back when the profile is `confirm_each_external`.
 - A readback mismatch is failure, even if the command exited successfully.
 
 Never place spreadsheet IDs or credential paths in the skill/repository.
@@ -33,7 +33,7 @@ A local text draft is not authorization to send.
 ## Obsidian
 
 - Resolve the concrete vault path locally.
-- `obsidian-write` previews target path and character count.
+- `obsidian-write` returns the relative destination, hashes binding the vault and content, and an approval hash; it does not write.
 - `obsidian-write --apply` writes atomically and reads back exact content; its approval hash is bound to the canonical vault path by a private hash as well as the relative note path and content.
 - Only relative `.md` paths beneath the vault are allowed; applied writes reject vaults that are symlinks or reside in the distribution or a Git repository.
 - `obsidian-kanban-project` previews one reviewed artifact as one Markdown task card in one explicit Obsidian Kanban lane. The plan binds the canonical vault hash, relative board path, current-content hash, lane, opaque artifact hash, marker and rendered Markdown.

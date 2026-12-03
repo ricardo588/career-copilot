@@ -1,21 +1,15 @@
-# Local catalog-submission preparation
+<a name="local-catalog-submission-preparation"></a>
 
-This directory is intentionally outside `plugin-catalog/` and contains no catalog entry. It is a local checklist, not an external write payload.
+# Updating the Hermes catalog entry
 
-Do not create, copy, or submit a catalog YAML from this repository state. The Phase 2 package is a release candidate and is neither admitted, listed, searchable, nor approved.
+The [catalog package guide](../docs/PLUGIN_MARKETPLACE.md) describes what is currently published. This directory does not contain a catalog entry or a payload for submission.
 
-## Generate a future entry only after explicit authorization
+<a name="generate-a-future-entry-only-after-explicit-authorization"></a>
 
-1. Publish an authorized public release first. This task does not publish one.
-2. Resolve the release commit and verify it is a full immutable 40-character Git SHA:
+## Prepare a new pin only after approval
 
-   ```bash
-   git rev-parse <authorized-release-tag>^{commit}
-   ```
-
-3. Re-run package validation against that exact checkout with `hermes plugins doctor <path> --ci`; this skill-only package has no dependency manifest, so it must not require dependency installation.
-4. Prepare one `plugin-catalog/career-copilot.yaml` file in the authorized Hermes catalog checkout. Its `sha` must be the exact value from step 2 and its quoted `version` must match the published release.
-5. Disclose that this is a skill-only portable Agent Plugins v1 package, with no tools, hooks, middleware, MCP server, environment variables, secrets, telemetry, services, or package-side installation/network activity; describe the private workspace and `draft_only` boundary.
-6. Show Ricardo the exact external diff and disclosure before any PR or publication action.
-
-No SHA is included here: a branch, tag, short SHA, placeholder, or invented value is not acceptable for catalog submission.
+1. Identify an authorized public release. Resolve its full commit using `git rev-parse <released-tag>^{commit}`. The tag and a forty-character SHA serve different purposes; the upstream entry must use the full SHA.
+2. Validate that exact checkout with `hermes plugins doctor <path> --ci`. The package is skill-only and does not require dependency installation.
+3. In an authorized Hermes catalog checkout, prepare a one-entry diff for `plugin-catalog/career-copilot.yaml`. Match the quoted version and SHA to the approved release and pin `docs_url` to the same commit. Preserve the disclosure and check it against the release and the [host contract](../contracts/host-contract.md).
+4. Review the exact diff, pinned-source validation, and disclosure with the maintainer before submitting. A repository release or local validation alone does not update the catalog.
+5. After a separately authorized upstream change, verify the actual entry, version, and pin by readback. Verify the install or search surface separately before claiming it was tested.

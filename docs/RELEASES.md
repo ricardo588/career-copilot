@@ -1,0 +1,23 @@
+# Release history
+
+[Versión en español](es/RELEASES.md)
+
+See the [published GitHub releases](https://github.com/ricardo588/career-copilot/releases). These notes describe their own versions, not current instructions. To get started, use the [step-by-step guide](USER-GUIDE.md).
+
+- [`v0.19.2`](ROADMAP-0.19.2.md)
+- [`v0.19.1`](ROADMAP-0.19.1.md)
+- [`v0.19.0`](ROADMAP-0.19.0.md)
+- [`v0.18.0`](ROADMAP-0.18.0.md)
+- [`v0.17.0`](ROADMAP-0.17.0.md)
+- [`v0.16.0`](ROADMAP-0.16.0.md)
+- [`v0.15.0`](ROADMAP-0.15.0.md)
+- [`v0.14.0`](ROADMAP-0.14.0.md)
+- [`v0.13.0`](ROADMAP-0.13.0.md)
+- [`v0.12.0`](ROADMAP-0.12.0.md)
+- [`v0.11.0`](ROADMAP-0.11.0.md)
+- [`v0.10.1`](ROADMAP-0.10.1.md)
+- [`v0.10.0`](ROADMAP-0.10.0.md)
+- [`v0.9.1`](ROADMAP-0.9.1.md)
+- [`v0.9`](ROADMAP-0.9.md)
+- [`v0.8`](ROADMAP-0.8.md)
+- [`v0.7`](ROADMAP-0.7.md)

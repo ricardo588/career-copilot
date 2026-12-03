@@ -1,49 +1,22 @@
-# Hermes Agent quickstart
+<a name="hermes-agent-quickstart"></a>
 
-Versión en español: [docs/es/QUICKSTART.md](es/QUICKSTART.md). For Claude Code, OpenClaw or ChatGPT, first read [agent hosts and portability](AGENT-HOSTS.md); the commands below are Hermes-only.
+# Advanced reference: importing and acquiring vacancies
+
+[Versión en español](es/QUICKSTART.md)
+
+For your first real search, follow the [step-by-step user guide](USER-GUIDE.md). This page retains the CSV contract and the explicit public-feed workflow.
 
 ## Install
 
-```bash
-hermes profile install ricardo588/career-copilot --name my-career-copilot --alias
-hermes -p my-career-copilot setup
-```
+See the [Hermes guide](HERMES.md) or [choose another host](INSTALL.md).
 
 ## Initialize private state
 
-```bash
-SKILL_DIR="$HOME/.hermes/profiles/my-career-copilot/skills/career-copilot"
-WORKSPACE="$HOME/Documents/CareerCopilot"
-python3 "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
-python3 "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start
-```
-
-Finalization also creates or preserves the private `stories.jsonl` bank. To inspect reusable, confirmed evidence without writing:
-
-```bash
-python3 "$SKILL_DIR/scripts/story_bank.py" \
-  --profile "$WORKSPACE/profile.yaml" \
-  --stories "$WORKSPACE/stories.jsonl" \
-  --mode interview
-```
+Follow the [private workspace steps](USER-GUIDE.md#4-set-up-your-private-workspace).
 
 ## Run conversational onboarding
 
-```bash
-hermes -p my-career-copilot chat -s career-copilot
-```
-
-Ask Career Copilot to continue onboarding. It should:
-
-1. Read onboarding status.
-2. Ask whether the user already has a CV.
-3. If so, read it locally and ask the user to confirm or correct the extracted proposal.
-4. Ask one phase at a time only for missing information and permissions.
-5. Ask for optional target companies and, after role family, seniority, industry, eligible geography, work mode and employment type are known, show transparent job-portal coverage suggestions for the user to select, amend or skip.
-6. When a person explicitly supplies a private vacancy export, create a read-only shortlist; do not query a portal, write the tracker, apply or contact anyone.
-7. Store each confirmed answer in the private checkpoint.
-8. Report missing required fields without repeating sensitive values.
-9. Finalize only when required fields are complete.
+See [onboarding and the base CV](USER-GUIDE.md#5-review-or-create-your-base-cv).
 
 ## Import a private vacancy export (read only)
 
@@ -102,22 +75,8 @@ python3 "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" \
 
 ## Run the safe synthetic demo
 
-```bash
-DEMO_DIR="$(mktemp -d)/career-copilot-demo"
-python3 "$SKILL_DIR/scripts/run_synthetic_demo.py" --output-dir "$DEMO_DIR"
-```
-
-Expected result:
-
-- recommendation `High`;
-- one deduplicated tracker row;
-- one interview brief;
-- zero external actions.
+See [technical verification](DEMO.md).
 
 ## First real workflow
 
-After onboarding is complete, ask:
-
-> Evaluate this vacancy against my private profile. Separate confirmed facts, fit interpretation, gaps, and next action. Do not apply or contact anyone.
-
-See [PRIVACY.md](PRIVACY.md) before enabling integrations.
+Continue with the [job-search workflow](USER-GUIDE.md#7-turn-your-experience-into-a-real-next-step).
