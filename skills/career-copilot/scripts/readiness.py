@@ -350,8 +350,12 @@ def report(args: argparse.Namespace, ws: Workspace | None) -> dict[str, Any]:
     elif args.goal == 'setup' and phase == 'not_started':
         next_step = ('onboarding', 'Start the Career Copilot onboarding.', 'Inicia la configuración de Career Copilot.')
     elif cv != READY:
-        next_step = ('cv', 'Review or create a base CV from evidence before tailoring advice. If no facts are shared, offer a blank outline.',
-                     'Revisa o arma un CV base con evidencia antes de personalizar. Si no se comparten hechos, ofrece una plantilla en blanco.')
+        if available == 'available':
+            next_step = ('cv', 'Review your current base CV before tailoring advice.',
+                         'Revisa tu CV base actual antes de personalizar.')
+        else:
+            next_step = ('cv', 'Find a CV you can review or start with the blank template using only facts you can support.',
+                         'Ubica un CV que puedas revisar o empieza con la plantilla en blanco usando sólo hechos que puedas respaldar.')
     elif args.goal == 'interview':
         next_step = ('interview', 'Start with the interview and the reviewed evidence; prepare a STAR story if needed.', 'Empieza por la entrevista y la evidencia revisada; prepara una historia STAR si hace falta.')
     elif args.goal == 'vacancy':
@@ -366,9 +370,12 @@ def report(args: argparse.Namespace, ws: Workspace | None) -> dict[str, Any]:
         next_step = ('tracker', 'Review the tracker setup without granting external access here.', 'Revisa la configuración del tracker sin conceder acceso externo aquí.')
     else:
         next_step = ('search', 'Choose the next opportunity to explore.', 'Elige la siguiente oportunidad que quieras explorar.')
+    step = {'item': next_step[0], 'text': next_step[es + 1]}
+    if next_step[0] == 'cv' and available != 'available':
+        step['template'] = f'templates/base-cv.{args.lang}.md'
     return {'schema_version': 1, 'language': args.lang, 'goal': args.goal, 'read_only': True,
             'network_requests': 0, 'external_actions': 0, 'items': list(items.values()),
-            'next_step': {'item': next_step[0], 'text': next_step[es + 1]}}
+            'next_step': step}
 
 
 def version(raw: str) -> str:

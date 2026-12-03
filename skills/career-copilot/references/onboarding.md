@@ -57,6 +57,8 @@ python3 scripts/onboarding.py --workspace <WORKSPACE> status
 
 Report progress and the next phase without echoing private answers unless requested.
 
+If the candidate has no CV to import, offer the [editable blank template](cv-first-onboarding.md#start-with-a-blank-base-cv). It can be used independently, before configuring a workspace or sharing any private information.
+
 ## Read-only readiness checklist
 
 From the installed skill directory, run:
@@ -67,7 +69,7 @@ python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en
 
 Use `--lang es` for Spanish. `python3 -B scripts/readiness.py --lang en` can also run before a workspace is selected. Unlike `status`, the checklist does not initialize missing directories or migrate old checkpoints. It prints JSON to stdout; no report is saved. Each item says **Ready**, **Missing**, **Unverified**, or **Not applicable** and gives a short reason. The report recommends one next step; `--goal vacancy` and `--goal interview` keep the direct route available without requiring a complete setup or a story bank.
 
-- **CV and stories:** the command checks a registered CV's local file metadata without opening the CV. Imported fields or a file's presence do not establish that the CV was reviewed. Use `--confirm-reviewed-cv` only after the candidate confirms the current file for this run; it writes nothing. A CV outside the workspace is left unverified. The story bank is read locally to produce counts only; drafts, unconfirmed entries and restricted stories are not counted as reusable.
+- **CV and stories:** the command checks a registered CV's local file metadata without opening the CV. Imported fields or a file's presence do not establish that the CV was reviewed. Use `--confirm-reviewed-cv` only after the candidate confirms the current file for this run; it writes nothing. A CV outside the workspace is left unverified. If the next step is the CV and the file is not known to be available, `next_step.template` points to the blank Markdown file for the selected language, relative to the skill directory. The command does not copy it or register a file. The story bank is read locally to produce counts only; drafts, unconfirmed entries and restricted stories are not counted as reusable.
 - **Workspace and integrations:** local destinations are `notes/` and `applications/` under the explicit workspace. Only the local CSV header is checked, not its rows. For selected integrations, the checklist reports local configuration, not working access. For a configured Obsidian destination it identifies the configuration key, not the private path value. It does not open vaults, read environment-supplied credentials or call external services. A hand-written YAML profile may require the same optional PyYAML reader as the main pipeline; if unavailable or the file is unsafe or invalid, those checks stay unverified. Onboarding's JSON-compatible YAML needs no extra dependency.
 - **Host evidence:** the command does not inspect profiles, registries or runtime state in other hosts. Use `--host` and `--skill-installed`, `--skill-enabled`, `--skill-available` (or matching `--plugin-*` flags) only for explicitly observed evidence. Values are `yes` or `no`; omission means unknown. `--skill-version` and `--plugin-version` accept an observed numeric version. If a route genuinely needs no plugin, mark it with `--plugin-not-applicable` instead of reporting a missing dependency.
 

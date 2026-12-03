@@ -10,7 +10,7 @@ The CV is evidence, not authorization to invent preferences. Compensation, exclu
 
 1. Start or resume onboarding and inspect `next_question`.
 2. Ask `documents.has_cv` first.
-3. If false, continue with manual questions.
+3. If there is no CV to import, or the candidate declines to share it, offer the [blank base CV](#start-with-a-blank-base-cv) and continue with manual questions only if they want to proceed. The blank template itself requires no onboarding state.
 4. If true, explain the actual local-host/model boundary: extracted content may be processed by the configured model provider unless the user uses a verified local model. Ask the user to attach the CV or provide a local `.pdf`, `.docx`, `.txt` or `.md` path only if they accept that boundary, then store the path in `documents.primary_cv`.
 5. Read the file through the local host's approved file-reading capability; it must extract supported PDF/DOCX text without uploading the CV to an additional document parser, OCR vendor or model service.
 6. If the file is scanned and local text extraction is empty, use local OCR only when available and appropriate. Otherwise run `cv-skip` and continue manually.
@@ -18,6 +18,16 @@ The CV is evidence, not authorization to invent preferences. Compensation, exclu
 8. Stage the proposals with `cv-propose`. Show the resulting proposal summary to the user.
 9. Ask the user to confirm, correct or reject the proposals. Do not call `cv-confirm` before that response.
 10. Apply the confirmed set with `cv-confirm`, then ask only for required or optional information the CV could not establish.
+
+## Start with a blank base CV
+
+Choose [English Markdown](../templates/base-cv.en.md) or [Markdown en español](../templates/base-cv.es.md). These are Career Copilot adaptations of the entry blocks and bullet format in the [Harvard College Bullet Point Resume Template](https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/), not Harvard's Word file. Career Copilot puts contact information above the name and uses this section order: Experience, Leadership & Activities, Education, Skills & Interests. Copy the file into a private folder outside the skill and Git and give it a new filename. Replace the bracketed fields and delete unused fields and sections. If the candidate doesn't want to share any facts, stop personalization and provide only the blank file or copyable text.
+
+- List experience from most recent to oldest. Start each bullet with an action verb, describe your own contribution and add an outcome or metric only if you can verify it. Don't imply sole ownership of team results.
+- Use Leadership & Activities for relevant projects, internships or volunteering when appropriate. If education is your strongest qualification, you can move it earlier. Keep only relevant skills, languages, interests or credentials that you can support.
+- Keep only the contact details you choose to share. Don't include a full street address, government ID or confidential information. Check the final text for leftover placeholders before sharing.
+
+The shipped template is empty. Copying and editing it requires no workspace setup, account or connector and does not register or review a CV. The person chooses any export format and performs the export; Career Copilot does not automatically create a populated CV, change an existing document or send it. Sharing a filled draft with a host may expose it to the configured model provider. Reading the text in order is a useful format check, not a guarantee about any ATS.
 
 ## Supported fields
 
