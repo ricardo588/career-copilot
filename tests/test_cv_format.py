@@ -18,6 +18,22 @@ SCRIPT = ROOT / 'skills/career-copilot/scripts/cv_format.py'
 NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 
 
+def synthetic_pdf(content: bytes) -> bytes:
+    objects = [b'<< /Type /Catalog /Pages 2 0 R >>', b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+               b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 240 150] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',
+               b'<< /Length %d >>\nstream\n' % len(content) + content + b'\nendstream',
+               b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+    data = bytearray(b'%PDF-1.4\n')
+    offsets = []
+    for i, obj in enumerate(objects, 1):
+        offsets.append(len(data))
+        data += b'%d 0 obj\n' % i + obj + b'\nendobj\n'
+    end = len(data)
+    data += b'xref\n0 6\n0000000000 65535 f \n' + b''.join(b'%010d 00000 n \n' % p for p in offsets)
+    data += b'trailer << /Root 1 0 R /Size 6 >>\nstartxref\n%d\n%%%%EOF\n' % end
+    return bytes(data)
+
+
 class FormatTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -98,20 +114,30 @@ class FormatTests(unittest.TestCase):
         self.assertEqual(sorted(statuses), [0, 2, 2, 2])
         self.assertEqual(json.loads((self.workspace / 'one.json').read_text())['extraction']['status'], 'text_extracted')
 
-    @unittest.skipUnless(shutil.which('pdftotext') or importlib.util.find_spec('pypdf'), 'optional local PDF reader not installed')
-    def test_real_pdf_without_text(self):
-        pdf = self.workspace / 'scan.pdf'
-        content = b'q 10 0 0 10 0 0 cm BI /W 1 /H 1 /BPC 8 /CS /G ID \x00 EI Q'
-        objects = [b'<< /Type /Catalog /Pages 2 0 R >>', b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-                   b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Resources << >> /Contents 4 0 R >>',
-                   b'<< /Length %d >>\nstream\n' % len(content) + content + b'\nendstream']
-        data = b'%PDF-1.4\n'
-        offsets = [0]
-        for i, obj in enumerate(objects, 1):
-            offsets.append(len(data))
-            data += b'%d 0 obj\n' % i + obj + b'\nendobj\n'
-        end = len(data)
-        data += b'xref\n0 5\n0000000000 65535 f \n' + b''.join(b'%010d 00000 n \n' % p for p in offsets[1:])
-        data += b'trailer << /Root 1 0 R /Size 5 >>\nstartxref\n%d\n%%%%EOF\n' % end
-        pdf.write_bytes(data)
-        self.assertEqual(self.invoke(pdf.name)['extraction']['status'], 'no_text')
+    def check_pdf_pair(self, method, *, env=None):
+        text = self.workspace / 'text.pdf'
+        scan = self.workspace / 'scan.pdf'
+        text.write_bytes(synthetic_pdf(b'BT /F1 12 Tf 15 120 Td (Experience) Tj 0 -22 Td (PRIVATE_PDF_MARKER) Tj 0 -22 Td (Education) Tj ET'))
+        scan.write_bytes(synthetic_pdf(b'q 10 0 0 10 0 0 cm BI /W 1 /H 1 /BPC 8 /CS /G ID \x00 EI Q'))
+        before = {f: f.read_bytes() for f in (text, scan)}
+        report = self.invoke(text.name, env=env)
+        self.assertEqual(report['extraction']['method'], method)
+        self.assertEqual(report['extraction']['status'], 'text_extracted')
+        self.assertEqual(report['sections_in_extracted_order'], ['experience', 'education'])
+        self.assertNotIn('PRIVATE_PDF_MARKER', json.dumps(report))
+        report = self.invoke(scan.name, env=env)
+        self.assertEqual(report['extraction']['method'], method)
+        self.assertEqual(report['extraction']['status'], 'no_text')
+        self.assertEqual({f: f.read_bytes() for f in (text, scan)}, before)
+        self.assertEqual(set(self.workspace.iterdir()), set(before))
+
+    def test_pdftotext_reads_selectable_pdf_and_reports_image_only_pdf(self):
+        if not shutil.which('pdftotext'):
+            if os.getenv('CAREER_COPILOT_REQUIRE_PDFTOTEXT') == '1':
+                self.fail('CI requires the real pdftotext executable')
+            self.skipTest('optional Poppler executable is not installed')
+        self.check_pdf_pair('pdftotext')
+
+    @unittest.skipUnless(importlib.util.find_spec('pypdf'), 'optional pypdf is not installed')
+    def test_pypdf_fallback_reads_selectable_pdf_and_reports_image_only_pdf(self):
+        self.check_pdf_pair('pypdf', env={**os.environ, 'PATH': ''})

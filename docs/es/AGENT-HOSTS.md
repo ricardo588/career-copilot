@@ -16,7 +16,7 @@ Usa la guía específica del host, no un comando genérico de marketplace:
 | Codex | `executable_verified` | Generar un marketplace local sólo-con-skills; no tratarlo como una ficha de directorio público. | [Codex](CODEX.md) |
 | ChatGPT | `guide_only` | Leer sólo el flujo; no se afirma ejecución local ni acceso al workspace. | [Límite de hosts locales](#límite-de-hosts-locales) |
 
-Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos del host. La versión actual del núcleo es `v0.21.0`; las distribuciones con una versión fijada por separado pueden ir por detrás.
+Todas las rutas ejecutables soportadas preservan un workspace privado elegido por la persona fuera de los paquetes/checkouts y de repositorios Git, empiezan en `draft_only`, exigen autorización exacta y vigente para cada acción externa y retiran sólo archivos del host. La versión actual del núcleo es `v0.22.0`; las distribuciones con una versión fijada por separado pueden ir por detrás.
 
 ## Matriz canónica
 
