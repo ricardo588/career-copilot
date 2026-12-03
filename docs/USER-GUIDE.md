@@ -48,7 +48,7 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 - **Use a CV as context.** With authorized local file reading, onboarding can propose profile facts from `.pdf`, `.docx`, `.txt`, or `.md`. It distinguishes what the file says from inferences that need confirmation. It does not modify the original.
 - **Review a CV for a specific job.** The [optional local review](#78-prepare-materials-for-this-opportunity) needs a job-requirements matrix. It returns private recommendations, not a rewritten CV.
 - **Start with a blank editable template.** Copy the [English Markdown template](../skills/career-copilot/templates/base-cv.en.md) or the [Spanish version](../skills/career-copilot/templates/base-cv.es.md) into a private folder outside Git. Use a new filename rather than replacing a CV. Fill in facts you can support and delete unused fields and sections. See the [editing notes and design reference](../skills/career-copilot/references/cv-first-onboarding.md#start-with-a-blank-base-cv).
-- **Not included:** onboarding doesn't create a filled CV file, export to DOCX or PDF, or apply edits automatically. You edit and export your copy. The current format review is not available as a standalone base-CV check and does not certify that your CV will pass an applicant tracking system (ATS).
+- **Not included:** onboarding doesn't create a filled CV file, export to DOCX or PDF, or apply edits automatically. You edit and export your copy.
 
 ### Choose the route that fits your CV
 
@@ -58,6 +58,8 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 - **Scanned or unreadable CV:** if suitable local OCR is available and you approve it, use it. Otherwise, transcribe the useful portions or create a text version. Don't upload the original to a separate extraction service just to continue.
 
 The template uses one column: **contact → name → experience → leadership and activities → education → skills and interests**. If education is your strongest qualification, you can move it earlier. Follow the employer's requested file format. Before sending, copy the exported text to a plain-text editor and check that titles, dates, and sections are present and in order. This can catch reading problems; it cannot predict how a particular ATS will interpret the file.
+
+Use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. It can report extraction and possible layout problems without using a job posting or requirement matrix. It gives no ATS score and cannot certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
 
 Confirm your target roles, level, strengths, professional evidence, at least one eligible country or location, and how the private tracker may be updated. Compensation, target companies, and integrations are optional. In the same workspace, you can resume a saved checkpoint. You're ready for this guide's personalized steps when your CV is reviewed, required questions are complete, and the profile and rules are saved. Finalizing onboarding does not modify the tracker.
 

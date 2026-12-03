@@ -60,6 +60,8 @@ For a blank CV template only, share [English](templates/base-cv.en.md) or [Espa√
 
 Full field order, resume behavior and edge cases are in `references/onboarding.md`.
 
+When asked only about CV readability or formatting, use the [standalone local format check](references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on the candidate-authorized file inside their private workspace; do not request a vacancy or matrix. Separate observations, heuristics and unverified items. Do not send the CV or claim an ATS score or guarantee.
+
 When a user has no CV or prefers not to supply one, offer the [editable base CV template](references/cv-first-onboarding.md#start-with-a-blank-base-cv) without changing the checkpoint. The candidate edits a private copy and reviews it; distributing a template is not generating, approving, exporting or sending a CV.
 
 ## Read-only readiness checklist
