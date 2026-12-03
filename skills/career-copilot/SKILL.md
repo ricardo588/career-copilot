@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.19.2
+version: 0.20.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -57,6 +57,14 @@ Use this skill to run a structured job search from each user's private candidate
 8. Career-direction questions are optional. Preserve facts, interpretations and preferences separately; an unknown preference is never a filter and departure wording is reusable only after candidate approval.
 
 Full field order, resume behavior and edge cases are in `references/onboarding.md`.
+
+## Read-only readiness checklist
+
+When the user asks what is ready, what is missing, or where to resume onboarding, use the local checklist instead of guessing:
+
+`python3 -B scripts/onboarding.py --workspace <explicit-path> readiness --lang <en-or-es>`
+
+Without a selected path, use `python3 -B scripts/readiness.py --lang <en-or-es>`; do not look for workspaces on the user's behalf. Report the states and the next step, not private inputs. Use `--goal vacancy` or `--goal interview` if the person already has one. Add `--confirm-reviewed-cv` only after the person explicitly confirms they reviewed the current registered base CV; CV import is not full-document approval. Pass host lifecycle facts only when supported by separate evidence. Leave unknowns unverified; do not run connectors, install/enable plugins, or change state to turn an item green. Details: [readiness and privacy](references/onboarding.md#read-only-readiness-checklist).
 
 ## Core workflow
 

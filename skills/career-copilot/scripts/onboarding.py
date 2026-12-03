@@ -14,6 +14,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+# The CLI includes a read-only diagnostic; imports must not write bytecode.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+
 from story_bank import load_story_bank, save_story_bank, story_bank_path
 from vacancy_acquisition import audit_catalog
 QUESTIONS = [
@@ -767,6 +771,9 @@ def build_parser() -> argparse.ArgumentParser:
     cv_skip = commands.add_parser("cv-skip", help="Fall back to manual onboarding when local CV extraction is unavailable")
     cv_skip.add_argument("--reason", required=True)
     commands.add_parser("status", help="Show progress and next question")
+    from readiness import add_arguments
+
+    add_arguments(commands.add_parser("readiness", help="Read-only readiness checklist; does not create or migrate workspace state"))
     commands.add_parser("questions", help="List the conversational question catalog")
     catalog_audit = commands.add_parser("catalog-audit", help="Audit dated catalog evidence locally without opening URLs")
     catalog_audit.add_argument("--as-of", required=True, help="Explicit YYYY-MM-DD review date")
@@ -778,6 +785,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command == "readiness":
+        from readiness import run
+
+        return run(args)
     try:
         workspace = ensure_private_workspace(Path(args.workspace))
         workspace_was_new = not workspace.exists()
