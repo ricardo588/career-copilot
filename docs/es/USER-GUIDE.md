@@ -121,13 +121,21 @@ Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [
 - **Usar un CV existente como contexto.** Si autorizas la lectura, el [onboarding](../../skills/career-copilot/references/cv-first-onboarding.md) propone datos para tu perfil y te deja distinguir qué aparece en el CV de lo que el asistente está infiriendo. Tú apruebas o corriges esas propuestas. Tu CV original no se modifica.
 - **Revisarlo para una vacante concreta.** Cuando tengas una oportunidad, puedes pedir una [revisión local y opcional](#78-preparar-materiales-específicos-de-la-oportunidad). Esa revisión usa los requisitos de la vacante y tu evidencia para recomendar qué conviene destacar y qué no puedes afirmar todavía. El resultado es un reporte privado, no un archivo de CV corregido.
 
-**Lo que no automatiza:** el onboarding no crea un CV rellenado, no exporta a DOCX o PDF ni aplica cambios por ti. Tú editas tu copia y decides cómo guardarla o exportarla. Career Copilot no envía tu CV ni se postula por ti.
+**Lo que no hace el onboarding:** no crea un CV rellenado, no exporta documentos ni aplica cambios por ti. Tú editas y apruebas tu copia. Career Copilot no envía tu CV ni se postula por ti.
 
 ### Cómo darle un formato fácil de leer antes de buscar
 
 Si partes de cero, copia la [plantilla editable en Markdown](../../skills/career-copilot/templates/base-cv.es.md) o la [versión en inglés](../../skills/career-copilot/templates/base-cv.en.md), disponibles desde `v0.21.0`, a una carpeta privada fuera de Git. Usa un nombre nuevo para no reemplazar tu CV anterior. No necesitas una cuenta ni subir nada. La plantilla adapta el [formato con viñetas de Harvard College](https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/) con este orden: **contacto → nombre → experiencia → liderazgo y actividades → educación → habilidades e intereses**. Si tu formación es tu calificación más relevante, puedes moverla más arriba. Completa sólo hechos que puedas respaldar, elimina campos y secciones que no uses y revisa que no queden marcadores antes de compartir.
 
 Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. Si la vacante pide un tipo de archivo, sigue esa indicación. Antes de enviar tu CV, abre la versión final y copia su texto a un editor sencillo: comprueba que nombre, cargos, fechas y secciones aparezcan completos y en el orden esperado. Si el texto sale incompleto o desordenado, simplifica el diseño o exporta de nuevo y repite la comprobación. **Esto ayuda a detectar problemas de lectura; no predice cómo interpretará el archivo un ATS específico.**
+
+**Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding y no está incluido en `v0.22.0`. Desde la carpeta del skill de una copia que incluya el exportador, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
+
+```sh
+python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang es
+```
+
+Esto sólo muestra una vista previa. Usa tus propios nombres de archivo, revisa el origen y el destino, y ejecuta el mismo comando con `--write` si quieres crear esa copia exacta. Cuando te lo pida la terminal, escribe `EXPORTAR`. No sobrescribe el original ni otro archivo, no envía el DOCX y no toca el tracker. No convierte PDF ni verifica los hechos de tu CV. Consulta la [referencia de exportación local](../../skills/career-copilot/references/base-cv-docx-export.md) para revisar los formatos admitidos y comprobar el resultado.
 
 Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Desde la carpeta del skill: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang es`. Usa el nombre de tu propio archivo. El reporte distingue lo que pudo extraer, posibles problemas de formato y lo que no pudo verificar. No sube el archivo, no pide vacante ni matriz y no da puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
 

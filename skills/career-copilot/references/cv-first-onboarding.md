@@ -27,7 +27,7 @@ Choose [English Markdown](../templates/base-cv.en.md) or [Markdown en español](
 - Use Leadership & Activities for relevant projects, internships or volunteering when appropriate. If education is your strongest qualification, you can move it earlier. Keep only relevant skills, languages, interests or credentials that you can support.
 - Keep only the contact details you choose to share. Don't include a full street address, government ID or confidential information. Check the final text for leftover placeholders before sharing.
 
-The shipped template is empty. Copying and editing it requires no workspace setup, account or connector and does not register or review a CV. The person chooses any export format and performs the export; Career Copilot does not automatically create a populated CV, change an existing document or send it. Sharing a filled draft with a host may expose it to the configured model provider. Reading the text in order is a useful format check, not a guarantee about any ATS.
+The shipped template is empty. Copying and editing it requires no workspace setup, account or connector and does not register or review a CV. After reviewing the filled copy, the person can run the separate [local Markdown-to-DOCX export](base-cv-docx-export.md) where available; onboarding does not create a populated CV, change an existing document or send it. Sharing a filled draft with a host may expose it to the configured model provider. Reading the text in order is a useful format check, not a guarantee about any ATS.
 
 ## Supported fields
 

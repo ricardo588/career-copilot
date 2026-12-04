@@ -66,6 +66,8 @@ When asked only about CV readability or formatting, use the [standalone local fo
 
 When a user has no CV or prefers not to supply one, offer the [editable base CV template](references/cv-first-onboarding.md#start-with-a-blank-base-cv) without changing the checkpoint. The candidate edits a private copy and reviews it; distributing a template is not generating, approving, exporting or sending a CV.
 
+For optional [local DOCX export](references/base-cv-docx-export.md), the candidate runs the standalone command and confirms the exact reviewed Markdown source and new destination in their own terminal. Do not operate the write prompt on their behalf, approve factual claims, or send the resulting file.
+
 ## Read-only readiness checklist
 
 When the user asks what is ready, what is missing, or where to resume onboarding, use the local checklist instead of guessing:
