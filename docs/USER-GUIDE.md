@@ -117,6 +117,14 @@ Reviewing a proposal, confirming it, and [saving it to the bank](../skills/caree
 
 > Using my reviewed CV and confirmed shareable stories, suggest a short professional summary and the strongest achievements for my general CV. Tell me what supports each change. Keep the original intact so I can decide what to copy into a new version.
 
+**Optional: review one LinkedIn profile section in your own terminal.** In a copy that includes the [guided profile review](../skills/career-copilot/references/linkedin-profile-review.md) (not `v0.22.0`), run this from the skill directory:
+
+```sh
+python3 -B scripts/linkedin_profile_review.py --section headline --lang en
+```
+
+Use `--section about` for About or `--section experience` for the bullets of one past role. Enter only text you choose to review, then select wording you confirmed and cleared for sharing. Compare it with the current section and keep, accept, or discard the draft separately. Accepting displays a copyable block, but does not save it or publish it. No login, scraping, model, CV or story-bank read is needed. Keep confidential details out of the terminal.
+
 ### 7.5 Find and evaluate a real job
 
 Start with an official posting you found or a description someone sent you. Recommending a job board is not searching it. The [advanced reference](QUICKSTART.md) covers private imports and the explicit public-feed reads for **Greenhouse and Lever**; it is not general job-board search.

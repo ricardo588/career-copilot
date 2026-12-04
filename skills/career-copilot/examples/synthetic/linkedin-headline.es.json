@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "target_role": "Dirección global de transformación",
+  "current_headline": "Director global de transformación | Gestión de programas ERP | PROYECTO RESERVADO",
+  "evidence": [
+    {"id": "E1", "phrase": "Gestión de programas ERP", "source": "reviewed_cv", "status": "confirmed_public"},
+    {"id": "E2", "phrase": "Coordinación de migraciones", "source": "approved_story", "status": "confirmed_public"},
+    {"id": "E3", "phrase": "PROYECTO RESERVADO", "source": "approved_story", "status": "private"},
+    {"id": "E4", "phrase": "Director global de transformación", "source": "user_confirmed", "status": "unverified"}
+  ],
+  "selected": ["E1", "E2"]
+}
