@@ -176,6 +176,14 @@ Con tu CV base revisado, aporta la publicación oficial o la descripción que te
 
 > Ya tengo <una vacante o una entrevista>. Usa mi CV base revisado y la descripción que te comparto. Identifica el requisito más importante, una experiencia que pueda explicar y una pregunta para aclarar lo que falte. Si no puedes comprobar que la publicación sigue abierta, dilo. No contactes a nadie ni cambies mi registro.
 
+### Si todavía no tienes un puesto objetivo
+
+> Todavía no sé qué puestos buscar. Muéstrame cómo usar el comando de exploración local con mi CV base revisado. No leas mi CV en este chat ni guardes nada por mí.
+
+Ejecuta tú el [flujo local](../../skills/career-copilot/references/role-exploration.md) en una terminal privada de un Mac con el modelo en dispositivo disponible. La herramienta contrasta dos fragmentos que tú elijas con tu CV revisado y propone hipótesis de rol, no un veredicto de encaje. Elige A, B, ambos o ninguno; guardar la vista previa exacta requiere confirmación separada. Retoma el plan en la misma carpeta privada sin volver a abrir el CV. El plan es local y no cifrado; no conserva la conversación ni cambia el tracker.
+
+**Sin el modelo en dispositivo:** En una nota privada, anota dos opciones: **Posible puesto → hecho que puedes ubicar en tu CV revisado → cómo podría transferirse → qué no sabes → una acción para comprobarlo.** Quédate con una o dos acciones que elijas, sin copiar el CV ni conservar toda la comparación. Por ejemplo, compara dos descripciones de ese puesto y anota si exigen administrar presupuesto propio o sólo coordinar. Si sólo puedes respaldar una ruta, deja la segunda en blanco. Esta alternativa manual no crea un plan guardado de Career Copilot ni requiere una cuenta.
+
 ### 7.1 Definir dirección y criterios de decisión
 
 - Revisar objetivos, tipos de rol, industria, ubicación, modalidad, nivel, criterios deseables y no negociables.

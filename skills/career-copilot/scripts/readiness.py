@@ -250,6 +250,15 @@ def tracker_state(ws: Workspace | None, rules_status: str, rules: dict) -> tuple
     return file_state(lambda: _tracker_schema_kind(next(csv.reader(io.StringIO(ws.read(filename, header=True))), []))), 'local_csv'
 
 
+def active_configuration(checkpoint_status, checkpoint, profile_status, profile):
+    if checkpoint.get('status') == 'in_progress':
+        answers = checkpoint.get('answers')
+        return (READY if isinstance(answers, dict) else UNKNOWN), mapping(answers)
+    if profile_status == MISSING and checkpoint_status == UNKNOWN:
+        return UNKNOWN, profile
+    return profile_status, profile
+
+
 def report(args: argparse.Namespace, ws: Workspace | None) -> dict[str, Any]:
     es = int(args.lang == 'es')
     items: dict[str, dict[str, Any]] = {}
@@ -271,13 +280,7 @@ def report(args: argparse.Namespace, ws: Workspace | None) -> dict[str, Any]:
     add('onboarding', onboarding_status,
         'Saved onboarding checkpoint: ' + {'complete': 'complete.', 'in_progress': 'in progress.', 'not_started': 'not started.', 'unverified': 'not verified.'}[phase],
         'Configuración guardada: ' + {'complete': 'completa.', 'in_progress': 'en curso.', 'not_started': 'sin iniciar.', 'unverified': 'no verificada.'}[phase], phase=phase)
-    source = profile_status
-    cfg = profile
-    if phase == 'in_progress':
-        raw_answers = checkpoint.get('answers')
-        cfg, source = mapping(raw_answers), READY if isinstance(raw_answers, dict) else UNKNOWN
-    elif profile_status == MISSING and checkpoint_status == UNKNOWN:
-        source = UNKNOWN
+    source, cfg = active_configuration(checkpoint_status, checkpoint, profile_status, profile)
     cv, available, review = cv_state(ws, source, mapping(cfg.get('documents')), args.confirm_reviewed_cv)
     cv_reason = {
         'not_registered': ('No base CV is registered.', 'No hay un CV base registrado.'),
@@ -360,6 +363,9 @@ def report(args: argparse.Namespace, ws: Workspace | None) -> dict[str, Any]:
         next_step = ('interview', 'Start with the interview and the reviewed evidence; prepare a STAR story if needed.', 'Empieza por la entrevista y la evidencia revisada; prepara una historia STAR si hace falta.')
     elif args.goal == 'vacancy':
         next_step = ('vacancy', 'Review the specific vacancy against the confirmed evidence.', 'Revisa la vacante concreta contra la evidencia confirmada.')
+    elif args.goal == 'explore':
+        next_step = ('explore', 'Compare role hypotheses against the confirmed evidence; do not set a target role yet.',
+                     'Compara hipótesis de rol contra la evidencia confirmada; no fijes todavía un puesto objetivo.')
     elif phase != 'complete' or profile_state != READY or search_state != READY:
         next_step = ('onboarding', 'Review or finish the private profile and search criteria.', 'Revisa o completa el perfil privado y los criterios de búsqueda.')
     elif stories != READY:
@@ -386,7 +392,7 @@ def version(raw: str) -> str:
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument('--lang', choices=('en', 'es'), default='en')
-    parser.add_argument('--goal', choices=('setup', 'vacancy', 'interview'), default='setup')
+    parser.add_argument('--goal', choices=('setup', 'explore', 'vacancy', 'interview'), default='setup')
     parser.add_argument('--confirm-reviewed-cv', action='store_true', help='Candidate explicitly confirmed review of the registered CV for this run only')
     parser.add_argument('--host', choices=('hermes', 'claude-code', 'openclaw', 'codex', 'other'), help='Host identified by the caller')
     parser.add_argument('--plugin-not-applicable', action='store_true', help='Explicitly using a skill-only route')

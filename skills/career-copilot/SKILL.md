@@ -28,6 +28,8 @@ Use this skill to run a structured job search from each user's private candidate
 
 For a blank CV template only, share [English](templates/base-cv.en.md) or [Español](templates/base-cv.es.md) before workspace setup. No private path, personal facts, integration, or previous CV is required. If links to the installed skill cannot be opened in the host, show the unfilled template as copyable Markdown. Do not populate or write it unless the user requests that separately.
 
+For a request to explore roles before choosing a target, or to resume only a saved initial plan, hand off to the human-operated commands in [role exploration and local plan](references/role-exploration.md) before the general startup steps below. Do not bootstrap, read evidence in chat, run the interactive prompts for the user, or call `initial_plan.py save --confirm` for this workflow.
+
 1. Use the private workspace path explicitly provided in the current user request or by the host for this session. If no explicit path is available, ask the user to choose and confirm one; never invent, infer, create, or reuse a path merely because this skill was installed or enabled.
 2. Confirm the chosen workspace is outside this skill/profile and any Git repository, including the distribution checkout.
 3. Check for `profile.yaml`, `rules.yaml`, `tracker.csv` and the private `stories.jsonl` story bank.
@@ -74,7 +76,7 @@ Without a selected path, use `python3 -B scripts/readiness.py --lang <en-or-es>`
 
 ## Core workflow
 
-1. Establish the task: onboard, evaluate, search, track, reconcile, draft, prepare or summarize.
+1. Establish the task: onboard, explore roles, resume a local plan, evaluate, search, track, reconcile, draft, prepare or summarize. A concrete vacancy or interview takes its existing direct route instead of exploration.
 2. Load candidate facts and constraints from the private workspace.
 3. Verify live vacancy/process evidence before changing state.
 4. Apply `references/evaluation.md` and local rules.

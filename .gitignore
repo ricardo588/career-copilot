@@ -35,6 +35,8 @@ candidate-data/
 private/
 output/
 .career_copilot_onboarding.json
+.career-copilot-initial-plan.json
+.career-copilot-initial-plan.json-*.tmp
 *.pre-onboarding.bak
 tracker.csv
 interview-brief.md
