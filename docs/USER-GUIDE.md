@@ -81,6 +81,14 @@ Prepare your first STAR story before searching actively. If an opportunity is al
 
 > I already have <a job posting or interview>. Use my reviewed base CV and the description I provide. Find one important requirement, one experience I can talk about, and one question to resolve an unknown. If you can't verify that the job is still open, say so. Don't contact anyone or update my tracker.
 
+### If you don't have a target role yet
+
+> I don't know which roles to look for yet. Show me how to use the local exploration command with my reviewed base CV. Don't read my CV in this chat or save anything for me.
+
+Run the [local workflow](../skills/career-copilot/references/role-exploration.md) yourself in a private terminal on a Mac with the on-device model available. The tool verifies two excerpts you select against your reviewed CV and proposes role hypotheses, not a fit verdict. Choose A, B, both, or neither; saving the exact preview requires a separate confirmation. Resume in the same private workspace without reopening your CV. The plan is local and unencrypted; it doesn't store the conversation or change the tracker.
+
+**Without the on-device model:** In a private note, make two entries: **Possible role → fact I can point to in my reviewed CV → how it might transfer → what I don't know → one action to check it.** Keep the one or two actions you choose, not a copy of the CV or the full comparison. For example, compare two job descriptions for that role and note whether they require budget ownership or coordination only. If you can support only one route, leave the second blank. This manual route does not create a Career Copilot saved plan or require an account.
+
 ### 7.1 Decide what you're looking for
 
 > Review the goals I confirmed. Ask which roles, level, locations, and working arrangements I want. Separate must-haves, preferences, and undecided items. Show me the proposed criteria before saving them; don't make an optional preference a hard filter.
