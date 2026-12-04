@@ -243,6 +243,14 @@ Ejecuta tú el [flujo local](../../skills/career-copilot/references/role-explora
 
 **Por qué va aquí.** Con evidencia y STAR listas, los activos pueden ser coherentes entre sí y requerir menos reescritura para cada oportunidad.
 
+**Opcional: revisa una sección de tu perfil de LinkedIn en tu propia terminal.** En una copia que incluya la [revisión guiada](../../skills/career-copilot/references/linkedin-profile-review.md) (no está en `v0.22.0`), ejecuta esto desde la carpeta del skill:
+
+```sh
+python3 -B scripts/linkedin_profile_review.py --section headline --lang es
+```
+
+Usa `--section about` para «Acerca de» o `--section experience` para las viñetas de un solo puesto histórico. Ingresa sólo el texto que quieras revisar y elige redacción que hayas confirmado y que puedas compartir. Compárala con la sección actual y decide por separado si la conservas, aceptas el borrador o lo descartas. Aceptar muestra un bloque para copiar; no lo guarda ni lo publica. No inicia sesión, no extrae datos, no usa un modelo y no abre tu CV ni tu banco de historias. Evita datos confidenciales en la terminal.
+
 ### 7.5 Descubrir, validar y evaluar vacantes
 
 - Empieza con vacantes que encuentres tú o que alguien te comparta. Que se sugiera un portal no significa que Career Copilot lo consulte. La [ruta documentada de consulta de feeds públicos](QUICKSTART.md) es sólo para Greenhouse y Lever, con invocación explícita; no es búsqueda general en cualquier portal.

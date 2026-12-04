@@ -156,6 +156,8 @@ Read `references/guided-interview-intake.md` first. It records confirmed logisti
 
 For optional experimental behavioral rehearsal, point the user to `references/interview-rehearsal-prototype.md` and let them run the terminal command themselves. Do not collect their answers in chat or imply native conversational support. This path does not read the CV, story bank, or tracker and is not a live-assessment aid.
 
+For [local review of one LinkedIn profile section](references/linkedin-profile-review.md), point to the manual terminal command. Do not collect private profile text in chat, choose a historical role for the candidate, operate their acceptance prompt, log in, scrape, or make any profile changes. Accepting the local preview only displays copyable text. This is separate from relationship research and the connections import below.
+
 For a private LinkedIn connections export clue, use:
 
 `python3 scripts/linkedin_human_path_import.py --workspace <private-workspace> --export <private-connections-csv> --vacancy <private-vacancy-json>`

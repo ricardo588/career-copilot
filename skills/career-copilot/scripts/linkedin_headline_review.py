@@ -50,6 +50,13 @@ def plain(value, limit, *, empty=False):
     return value
 
 
+def split_headline(current):
+    segments = [part.strip() for part in current.split('|')] if current else []
+    if not all(segments) or len(segments) > 12:
+        raise ValueError
+    return segments
+
+
 def load(raw):
     if len(raw) > MAX_INPUT:
         raise ValueError
@@ -58,10 +65,7 @@ def load(raw):
             or type(source['schema_version']) is not int or source['schema_version'] != 1):
         raise ValueError
     plain(source['target_role'], 100)
-    current = plain(source['current_headline'], 400, empty=True)
-    segments = [part.strip() for part in current.split('|')] if current else []
-    if not all(segments) or len(segments) > 12:
-        raise ValueError
+    segments = split_headline(plain(source['current_headline'], 400, empty=True))
     if not isinstance(source['evidence'], list) or len(source['evidence']) > 12:
         raise ValueError
     evidence, lookup, seen = {}, {}, set()
