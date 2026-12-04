@@ -33,6 +33,8 @@ REQUIRED = [
     "skills/career-copilot/references/encrypted-backups.md",
     "skills/career-copilot/references/requirement-matrix-and-cv-review.md",
     "skills/career-copilot/scripts/cv_format.py",
+    "skills/career-copilot/scripts/cv_export.py",
+    "skills/career-copilot/references/base-cv-docx-export.md",
     "skills/career-copilot/references/tracker-schema.md",
     "skills/career-copilot/references/google-sheets-tracker-backend.md",
     "skills/career-copilot/references/assessment-prep.md",

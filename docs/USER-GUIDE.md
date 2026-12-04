@@ -48,7 +48,7 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 - **Use a CV as context.** With authorized local file reading, onboarding can propose profile facts from `.pdf`, `.docx`, `.txt`, or `.md`. It distinguishes what the file says from inferences that need confirmation. It does not modify the original.
 - **Review a CV for a specific job.** The [optional local review](#78-prepare-materials-for-this-opportunity) needs a job-requirements matrix. It returns private recommendations, not a rewritten CV.
 - **Start with a blank editable template (from `v0.21.0`).** Copy the [English Markdown template](../skills/career-copilot/templates/base-cv.en.md) or the [Spanish version](../skills/career-copilot/templates/base-cv.es.md) into a private folder outside Git. Use a new filename rather than replacing a CV. Fill in facts you can support and delete unused fields and sections. See the [editing notes and design reference](../skills/career-copilot/references/cv-first-onboarding.md#start-with-a-blank-base-cv).
-- **Not included:** onboarding doesn't create a filled CV file, export to DOCX or PDF, or apply edits automatically. You edit and export your copy.
+- **Not part of onboarding:** it does not create a filled CV file, export a document, or apply edits automatically. You edit and approve your copy.
 
 ### Choose the route that fits your CV
 
@@ -58,6 +58,14 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 - **Scanned or unreadable CV:** if suitable local OCR is available and you approve it, use it. Otherwise, transcribe the useful portions or create a text version. Don't upload the original to a separate extraction service just to continue.
 
 The template uses one column: **contact → name → experience → leadership and activities → education → skills and interests**. If education is your strongest qualification, you can move it earlier. Follow the employer's requested file format. Before sending, copy the exported text to a plain-text editor and check that titles, dates, and sections are present and in order. This can catch reading problems; it cannot predict how a particular ATS will interpret the file.
+
+**Optional: export a reviewed Markdown base CV to a new, editable DOCX.** This is separate from onboarding and is not included in `v0.22.0`. From the skill directory of a copy that includes the exporter, with `WORKSPACE` set to your existing private directory outside Git:
+
+```sh
+python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
+```
+
+This only previews the operation. Use your own file names, review the source and destination, then run the same command with `--write` and type `EXPORT` if you want to create that exact copy. It will not overwrite the source or an existing file, send the DOCX, or touch the tracker. It does not convert PDFs or check the truth of your CV. See the [local export reference](../skills/career-copilot/references/base-cv-docx-export.md) for supported formatting and how to check the result.
 
 With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
 
