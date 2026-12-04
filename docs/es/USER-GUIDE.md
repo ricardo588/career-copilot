@@ -320,6 +320,14 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 
 **Por qué va después de una oportunidad concreta.** Las historias ya existen; ahora se seleccionan y adaptan al contexto real, lo que reduce el tiempo de preparación cuando se confirma una entrevista.
 
+**Opcional: ensaya una pregunta conductual en tu propia terminal (experimental).** No requiere un agente, modelo, vacante ni espacio de trabajo. Desde la raíz de una copia del repositorio que incluya la herramienta (no está en `v0.22.0`):
+
+```sh
+python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang es
+```
+
+Marca fragmentos por número o cópialos de tu respuesta; presiona Enter para dejar un criterio sin marcar. Recibirás una repregunta y, tras el segundo intento, una comparación de las citas. Sirve para revisar tu propia respuesta, no para calificarte ni verificar lo que afirmas. Consulta la [referencia del simulacro local](../../skills/career-copilot/references/interview-rehearsal-prototype.md) para conocer sus límites. Úsalo antes de la entrevista, no durante, y evita datos confidenciales en la terminal.
+
 ### 7.11 Registrar resultados, debriefs y aprendizajes
 
 - Después de una interacción, registrar hechos confirmados, impresiones separadas, compromisos explícitos y próximos pasos reales.

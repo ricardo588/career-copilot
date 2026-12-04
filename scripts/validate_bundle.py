@@ -61,6 +61,8 @@ REQUIRED = [
     "skills/career-copilot/scripts/readiness.py",
     "skills/career-copilot/scripts/initial_plan.py",
     "skills/career-copilot/scripts/role_flow.py",
+    "skills/career-copilot/scripts/interview_rehearsal.py",
+    "skills/career-copilot/references/interview-rehearsal-prototype.md",
     "skills/career-copilot/scripts/vacancy_discovery.py",
     "skills/career-copilot/scripts/vacancy_acquisition.py",
     "skills/career-copilot/scripts/pipeline.py",

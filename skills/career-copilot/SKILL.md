@@ -154,6 +154,8 @@ For guided private interview intake, use:
 
 Read `references/guided-interview-intake.md` first. It records confirmed logistics, hypotheses and unknowns without starting research or any external action; pass confirmed attendees only to the existing read-only interviewer-research and brief workflow.
 
+For optional experimental behavioral rehearsal, point the user to `references/interview-rehearsal-prototype.md` and let them run the terminal command themselves. Do not collect their answers in chat or imply native conversational support. This path does not read the CV, story bank, or tracker and is not a live-assessment aid.
+
 For a private LinkedIn connections export clue, use:
 
 `python3 scripts/linkedin_human_path_import.py --workspace <private-workspace> --export <private-connections-csv> --vacancy <private-vacancy-json>`

@@ -147,6 +147,14 @@ The [optional CV review](../skills/career-copilot/references/requirement-matrix-
 
 > I have <an interview or meeting> for <role>. Use the job description, the stage I confirm, and my approved stories. Choose one story to practice, ask one question at a time, and suggest questions I can ask. Label uncertain details about the meeting or interviewer.
 
+**Optional: rehearse one behavioral question in your own terminal (experimental).** This runs without an agent, model, job posting, or workspace. From the repository root of a checkout that contains the rehearsal tool (it is not in `v0.22.0`):
+
+```sh
+python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang en
+```
+
+Mark excerpts by number or copy them from your answer; press Enter to leave a criterion unmarked. You'll get one follow-up and a side-by-side comparison after your second try. This is self-review, not a rating or a verification of your claims. See the [local rehearsal reference](../skills/career-copilot/references/interview-rehearsal-prototype.md) for limits. Use it before the interview, not during it, and omit confidential details from your terminal.
+
 ### 7.11 Debrief and learn
 
 > Help me review <the interview or meeting>. Separate confirmed facts, impressions, explicit commitments, and open questions. Suggest one lesson and, if useful, draft a follow-up. Don't change the tracker or send anything.
