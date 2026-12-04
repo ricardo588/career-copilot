@@ -1,6 +1,6 @@
 # Export a reviewed base CV to DOCX
 
-This is a separate, manual local command. It creates an editable copy of the reviewed UTF-8 Markdown CV you name. It is not in `v0.22.0`. Use a checkout or installed copy of the skill that includes `scripts/cv_export.py`; the workflow uses Python 3 and a local POSIX filesystem that supports hard links. No onboarding, vacancy, model, Word installation, or network connection is required to export. Do not pass a CV as chat text.
+This is a separate, manual local command. It creates an editable copy of the reviewed UTF-8 Markdown CV you name. It is available in `v0.23.0` or newer through `scripts/cv_export.py`; the workflow uses Python 3 and a local POSIX filesystem that supports hard links. No onboarding, vacancy, model, Word installation, or network connection is required to export. Do not pass a CV as chat text.
 
 ## Input and output
 

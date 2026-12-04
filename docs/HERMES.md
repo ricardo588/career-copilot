@@ -28,10 +28,10 @@ git --version
 
 ## Install a pinned release
 
-Clone the desired tagged release. The example uses `v0.22.0`.
+Clone the desired tagged release. The example uses `v0.23.0`.
 
 ```bash
-git clone --depth 1 --branch v0.22.0 \
+git clone --depth 1 --branch v0.23.0 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \
