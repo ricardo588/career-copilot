@@ -1,6 +1,6 @@
 # Review a LinkedIn profile section locally
 
-Use Career Copilot to compare your current wording with text you have checked and approved for sharing. This manual terminal option is separate from the LinkedIn contact import and from onboarding. It is not included in `v0.22.0`. It does not sign in, inspect a URL, use a model, open your CV or story bank, post to LinkedIn, modify the clipboard, save a draft, or read a workspace. Terminal scrollback may retain what you type and see: use a private terminal and keep confidential details out.
+Use Career Copilot to compare your current wording with text you have checked and approved for sharing. This manual terminal option is separate from the LinkedIn contact import and from onboarding. It is available in `v0.23.0` or newer. It does not sign in, inspect a URL, use a model, open your CV or story bank, post to LinkedIn, modify the clipboard, save a draft, or read a workspace. Terminal scrollback may retain what you type and see: use a private terminal and keep confidential details out.
 
 ## Pick one section
 

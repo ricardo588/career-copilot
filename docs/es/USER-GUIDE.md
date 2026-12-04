@@ -129,7 +129,7 @@ Si partes de cero, copia la [plantilla editable en Markdown](../../skills/career
 
 Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. Si la vacante pide un tipo de archivo, sigue esa indicación. Antes de enviar tu CV, abre la versión final y copia su texto a un editor sencillo: comprueba que nombre, cargos, fechas y secciones aparezcan completos y en el orden esperado. Si el texto sale incompleto o desordenado, simplifica el diseño o exporta de nuevo y repite la comprobación. **Esto ayuda a detectar problemas de lectura; no predice cómo interpretará el archivo un ATS específico.**
 
-**Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding y no está incluido en `v0.22.0`. Desde la carpeta del skill de una copia que incluya el exportador, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
+**Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding y está disponible desde `v0.23.0`. Desde la carpeta del skill, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
 
 ```sh
 python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang es
@@ -243,7 +243,7 @@ Ejecuta tú el [flujo local](../../skills/career-copilot/references/role-explora
 
 **Por qué va aquí.** Con evidencia y STAR listas, los activos pueden ser coherentes entre sí y requerir menos reescritura para cada oportunidad.
 
-**Opcional: revisa una sección de tu perfil de LinkedIn en tu propia terminal.** En una copia que incluya la [revisión guiada](../../skills/career-copilot/references/linkedin-profile-review.md) (no está en `v0.22.0`), ejecuta esto desde la carpeta del skill:
+**Opcional: revisa una sección de tu perfil de LinkedIn en tu propia terminal.** Con `v0.23.0` o posterior, ejecuta la [revisión guiada](../../skills/career-copilot/references/linkedin-profile-review.md) desde la carpeta del skill:
 
 ```sh
 python3 -B scripts/linkedin_profile_review.py --section headline --lang es
@@ -328,7 +328,7 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 
 **Por qué va después de una oportunidad concreta.** Las historias ya existen; ahora se seleccionan y adaptan al contexto real, lo que reduce el tiempo de preparación cuando se confirma una entrevista.
 
-**Opcional: ensaya una pregunta conductual en tu propia terminal (experimental).** No requiere un agente, modelo, vacante ni espacio de trabajo. Desde la raíz de una copia del repositorio que incluya la herramienta (no está en `v0.22.0`):
+**Opcional: ensaya una pregunta conductual en tu propia terminal (experimental).** No requiere un agente, modelo, vacante ni espacio de trabajo. Con `v0.23.0` o posterior, ejecuta esto desde la raíz del repositorio:
 
 ```sh
 python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang es

@@ -2,7 +2,7 @@
 
 One behavioral question, one follow-up and one retry. This is an experimental self-review loop; it has automated coverage with fictional examples, not a human usability evaluation. It is not a native agent integration. It complements interview intake, assessment prep and post-interview debrief; it does not replace them. Run it yourself in a private terminal; it is for practice before an interview, not for use during a real assessment.
 
-From the repository root of a checkout that includes the tool (not available in `v0.22.0`):
+From the repository root, with `v0.23.0` or newer:
 
 ```sh
 python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang es

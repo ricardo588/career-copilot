@@ -59,7 +59,7 @@ With a local executable copy of the skill from `v0.20.0` or newer, use the [read
 
 The template uses one column: **contact → name → experience → leadership and activities → education → skills and interests**. If education is your strongest qualification, you can move it earlier. Follow the employer's requested file format. Before sending, copy the exported text to a plain-text editor and check that titles, dates, and sections are present and in order. This can catch reading problems; it cannot predict how a particular ATS will interpret the file.
 
-**Optional: export a reviewed Markdown base CV to a new, editable DOCX.** This is separate from onboarding and is not included in `v0.22.0`. From the skill directory of a copy that includes the exporter, with `WORKSPACE` set to your existing private directory outside Git:
+**Optional: export a reviewed Markdown base CV to a new, editable DOCX.** This is separate from onboarding and is available in `v0.23.0` or newer. From the skill directory, with `WORKSPACE` set to your existing private directory outside Git:
 
 ```sh
 python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
@@ -117,7 +117,7 @@ Reviewing a proposal, confirming it, and [saving it to the bank](../skills/caree
 
 > Using my reviewed CV and confirmed shareable stories, suggest a short professional summary and the strongest achievements for my general CV. Tell me what supports each change. Keep the original intact so I can decide what to copy into a new version.
 
-**Optional: review one LinkedIn profile section in your own terminal.** In a copy that includes the [guided profile review](../skills/career-copilot/references/linkedin-profile-review.md) (not `v0.22.0`), run this from the skill directory:
+**Optional: review one LinkedIn profile section in your own terminal.** With `v0.23.0` or newer, run the [guided profile review](../skills/career-copilot/references/linkedin-profile-review.md) from the skill directory:
 
 ```sh
 python3 -B scripts/linkedin_profile_review.py --section headline --lang en
@@ -155,7 +155,7 @@ The [optional CV review](../skills/career-copilot/references/requirement-matrix-
 
 > I have <an interview or meeting> for <role>. Use the job description, the stage I confirm, and my approved stories. Choose one story to practice, ask one question at a time, and suggest questions I can ask. Label uncertain details about the meeting or interviewer.
 
-**Optional: rehearse one behavioral question in your own terminal (experimental).** This runs without an agent, model, job posting, or workspace. From the repository root of a checkout that contains the rehearsal tool (it is not in `v0.22.0`):
+**Optional: rehearse one behavioral question in your own terminal (experimental).** This runs without an agent, model, job posting, or workspace. Run this from the repository root with `v0.23.0` or newer:
 
 ```sh
 python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang en
