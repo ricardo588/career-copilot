@@ -1,0 +1,29 @@
+# Confirmed events / Eventos confirmados
+
+**Experimental, read-only terminal preview.** From `skills/career-copilot/`, try the bundled fictional example. / **Vista preliminar experimental de solo lectura.** Desde `skills/career-copilot/`, prueba el ejemplo ficticio incluido:
+
+```bash
+python3 scripts/confirmed_events.py --lang en < examples/synthetic/confirmed-events.json
+python3 scripts/confirmed_events.py --lang es < examples/synthetic/confirmed-events.json
+```
+
+## Contract / Contrato
+
+- **EN:** Hand-prepare a UTF‑8 JSON file with `schema_version: 1` and `events`, following the example. Use a private folder outside Git. Supply a unique lower-case ASCII `id` per record and one stable `opportunity_id` per opportunity; only letters `a`–`z`, digits, `_` and `-`, starting with a letter or digit (1–64 characters). **ES:** Prepara a mano un JSON UTF‑8 con `schema_version: 1` y `events` siguiendo el ejemplo. Usa una carpeta privada fuera de Git. Pon un `id` único por registro y un `opportunity_id` estable por oportunidad; usa letras `a`–`z`, dígitos, `_` y `-`, comenzando con letra o dígito (1–64 caracteres).
+- **EN:** Record only `application_submitted`, `interview_held`, or `offer_received` after confirmation. A draft is not a submission; a scheduled interview is not an interview held. `occurred_on` is the actual date; `confirmed_on` is when you confirmed it. Each `evidence` has `kind` (`source_reference` or `manual_confirmation`) and a short private `reference` you recognize. No links or files are opened. **ES:** Registra sólo postulaciones enviadas (`application_submitted`), entrevistas realizadas (`interview_held`) u ofertas recibidas (`offer_received`) tras confirmarlas. Un borrador no es un envío; una entrevista agendada no es una entrevista realizada. `occurred_on` es la fecha real y `confirmed_on` la de confirmación. Cada `evidence` tiene un `kind` (`source_reference` o `manual_confirmation`) y una `reference` privada y breve que puedas reconocer. El comando no abre archivos ni enlaces de referencia.
+- **EN:** To correct a record, keep it in the input and append a new `id`, `corrects` (the current record ID), `corrected_on`, `reason`, and a complete `replacement` (`milestone`, `occurred_on`, `evidence`). The opportunity cannot change. Later corrections point to the most recent correction, not back to the original. Dates are `YYYY-MM-DD`; a confirmation cannot precede the event and a correction cannot precede its target's confirmation or correction date. A correction must change a value. **ES:** Para corregir un registro, consérvalo y agrega un `id` nuevo, `corrects` (ID del registro vigente), `corrected_on`, `reason` y un `replacement` completo (`milestone`, `occurred_on`, `evidence`). La oportunidad no puede cambiar. Si corriges otra vez, apunta a la corrección más reciente. Las fechas usan `YYYY-MM-DD`; la confirmación no puede preceder al hecho ni la corrección a la confirmación o corrección que sustituye. Una corrección debe cambiar un valor.
+- **EN:** Exact duplicates of the same `id` are ignored. Conflicting IDs, invalid fields, missing evidence, and corrections that point forward or target an already superseded record reject the whole file without printing its values. Limit: 250 supplied records and 128 KiB; references and reasons are single-line, up to 256 characters. **ES:** Los duplicados idénticos del mismo `id` se ignoran. Los IDs en conflicto, campos inválidos, evidencia faltante y correcciones que apuntan hacia adelante o a un registro ya sustituido rechazan todo el archivo sin imprimir sus valores. Límite: 250 registros de entrada y 128 KiB; referencias y motivos van en una línea, con hasta 256 caracteres.
+
+## Read the output / Lee el resultado
+
+For your own private input, replace the path with your file. / Para tu propia entrada privada, reemplaza la ruta por la de tu archivo:
+
+```bash
+python3 scripts/confirmed_events.py --lang es < "/path/to/private-events.json"
+```
+
+- `observed`: current confirmed events, sorted by actual date and ID; distinct interviews remain distinct. / Eventos confirmados vigentes, ordenados por fecha real e ID; las entrevistas distintas se conservan.
+- `not_recorded`: supported milestones with no current confirmation in this input, **not** proof they didn't happen. A confirmed offer can appear even if no application or interview is recorded. / Hitos compatibles sin confirmación vigente en esta entrada; **no** prueba que no ocurrieron. Puede haber una oferta confirmada sin postulación o entrevista registrada.
+- `audit`: original facts and subsequent corrections, in first-seen input order. The evidence stays attached to the record that supplied it. / Hechos originales y correcciones posteriores en el orden de su primera aparición. La evidencia queda en el registro que la aportó.
+
+**EN:** You must reconcile duplicate facts under different IDs yourself. This first cut does not retract records, move an event to another opportunity, or provide historical as-of views. The machine keys stay the same in both languages. The view may be reviewed alongside the weekly campaign, but is not integrated with it. No history is inferred from a tracker snapshot. This does not save data, verify references, authenticate, make network calls, or calculate conversion rates. Treat stdout as private: it includes the input references and reasons. / **ES:** Debes conciliar por tu cuenta hechos duplicados bajo IDs distintos. Este primer corte no retira registros, mueve eventos a otra oportunidad ni reconstruye vistas a fechas de corte anteriores. Las claves no se traducen. Puedes consultar la vista al lado de la revisión semanal, pero no está integrada. No se deduce un historial de una captura del tracker. No guarda datos, verifica referencias, inicia sesión, usa la red ni calcula conversiones. Trata stdout como privado: incluye las referencias y motivos de entrada.

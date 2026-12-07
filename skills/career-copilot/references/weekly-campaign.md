@@ -45,3 +45,5 @@ El reporte separa:
 - `research_gaps`: frescura de evidencia de empresa y Human Path en relojes separados.
 
 Los escenarios sintéticos de bajo y mayor volumen tienen la misma semántica; el volumen no crea metas ni fuerza cada oportunidad a recorrer todas las etapas.
+
+Si ya llevas un historial explícito de hitos confirmados, puedes consultar por separado la [vista experimental de eventos confirmados](confirmed-events.md). `weekly_campaign.py` no lee ese historial, no deduce eventos del tracker y no calcula conversiones.

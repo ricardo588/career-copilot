@@ -32,6 +32,8 @@ For a request to explore roles before choosing a target, or to resume only a sav
 
 For [a practice plan based on a reviewed sample](references/practice-evidence.md), point to the optional manual terminal prototype. The person groups requirements and confirms their own status. Do not collect the sample in chat, turn missing evidence into a confirmed gap, infer market demand, or present a proposed exercise as experience.
 
+For a request to inspect a [history of confirmed events](references/confirmed-events.md), point to the experimental, human-operated terminal preview. Do not collect the private history in chat, derive events from a tracker snapshot, infer missing milestones, or calculate conversion rates. No weekly review integration or tracker write is implied.
+
 1. Use the private workspace path explicitly provided in the current user request or by the host for this session. If no explicit path is available, ask the user to choose and confirm one; never invent, infer, create, or reuse a path merely because this skill was installed or enabled.
 2. Confirm the chosen workspace is outside this skill/profile and any Git repository, including the distribution checkout.
 3. Check for `profile.yaml`, `rules.yaml`, `tracker.csv` and the private `stories.jsonl` story bank.
