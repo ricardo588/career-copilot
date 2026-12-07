@@ -131,6 +131,8 @@ Start with an official posting you found or a description someone sent you. Reco
 
 > Evaluate this job <official link or description> against my confirmed profile. Separate requirements, direct evidence, transferable experience, gaps, and open questions. Say what you verified and what you couldn't check. Recommend whether it's worth pursuing and why. Don't apply or update the tracker.
 
+**Optional: learn from a small sample you reviewed.** If your copy includes [Practice Evidence](../skills/career-copilot/references/practice-evidence.md), use the experimental terminal command with your own private JSON file. It shows how often each requirement you grouped appears in that sample, not what the market demands. Choose one practice only for a gap you confirm yourself. The command previews the plan without saving it or updating your tracker.
+
 ### 7.6 Record the next step
 
 > Check my private tracker for <job link or ID>. Show the existing record or propose a new one with the confirmed status and next step. Don't write yet. If I later approve a local update, read the record back and confirm what changed.

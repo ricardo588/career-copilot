@@ -1,0 +1,14 @@
+{
+  "sample": [
+    {"id": "V1", "source": "Vacante ficticia 1", "requirements": {"sql": "Consultas SQL", "dashboards": "Construir tableros"}},
+    {"id": "V2", "source": "Vacante ficticia 2", "requirements": {"sql": "Analizar datos con SQL"}},
+    {"id": "V3", "source": "Vacante ficticia 3", "requirements": {"dashboards": "Diseño de tableros"}}
+  ],
+  "assessment": {"sql": "confirmed_gap", "dashboards": "missing_evidence"},
+  "practice": {
+    "requirement": "sql",
+    "exercise": "Analizar un conjunto de datos público",
+    "review_on": "2027-01-15",
+    "expected_evidence": "Un script reproducible con instrucciones y resultados esperados"
+  }
+}

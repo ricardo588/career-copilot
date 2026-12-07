@@ -262,6 +262,8 @@ Usa `--section about` para «Acerca de» o `--section experience` para las viñe
 
 > Evalúa esta vacante <enlace oficial o descripción> contra mi perfil y criterios confirmados. Separa requisitos, coincidencias con evidencia, experiencia transferible, brechas y preguntas. Indica qué pudiste verificar en la fuente y qué sigue sin confirmar. Recomiéndame si vale la pena avanzar y por qué. No postules ni actualices el tracker.
 
+**Opcional: aprende de una muestra pequeña que ya revisaste.** Si tu copia incluye [Una brecha, una práctica, una evidencia](../../skills/career-copilot/references/practice-evidence.md), usa el comando experimental en tu terminal con tu propio archivo JSON privado. Muestra cuántas veces aparece cada requisito que agrupaste en esa muestra, no qué demanda el mercado. Elige una sola práctica y sólo para una brecha que tú confirmes. El comando muestra el plan sin guardarlo ni actualizar el tracker.
+
 **Por qué va después de la preparación base.** La evaluación puede aprovechar criterios, historias y activos ya validados para priorizar con mayor rapidez y precisión.
 
 ### 7.6 Registrar prioridades y próximos pasos

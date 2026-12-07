@@ -30,6 +30,8 @@ For a blank CV template only, share [English](templates/base-cv.en.md) or [Espa√
 
 For a request to explore roles before choosing a target, or to resume only a saved initial plan, hand off to the human-operated commands in [role exploration and local plan](references/role-exploration.md) before the general startup steps below. Do not bootstrap, read evidence in chat, run the interactive prompts for the user, or call `initial_plan.py save --confirm` for this workflow.
 
+For [a practice plan based on a reviewed sample](references/practice-evidence.md), point to the optional manual terminal prototype. The person groups requirements and confirms their own status. Do not collect the sample in chat, turn missing evidence into a confirmed gap, infer market demand, or present a proposed exercise as experience.
+
 1. Use the private workspace path explicitly provided in the current user request or by the host for this session. If no explicit path is available, ask the user to choose and confirm one; never invent, infer, create, or reuse a path merely because this skill was installed or enabled.
 2. Confirm the chosen workspace is outside this skill/profile and any Git repository, including the distribution checkout.
 3. Check for `profile.yaml`, `rules.yaml`, `tracker.csv` and the private `stories.jsonl` story bank.
