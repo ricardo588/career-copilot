@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "apply-demo-a",
+      "opportunity_id": "job-demo-a",
+      "milestone": "application_submitted",
+      "occurred_on": "2026-11-20",
+      "confirmed_on": "2026-11-20",
+      "evidence": {"kind": "source_reference", "reference": "Fictional receipt A"}
+    },
+    {
+      "id": "interview-demo-a",
+      "opportunity_id": "job-demo-a",
+      "milestone": "interview_held",
+      "occurred_on": "2026-11-24",
+      "confirmed_on": "2026-11-25",
+      "evidence": {"kind": "manual_confirmation", "reference": "Nota ficticia A"}
+    },
+    {
+      "id": "offer-demo-b",
+      "opportunity_id": "job-demo-b",
+      "milestone": "offer_received",
+      "occurred_on": "2026-11-26",
+      "confirmed_on": "2026-11-26",
+      "evidence": {"kind": "source_reference", "reference": "Fictional offer B"}
+    },
+    {
+      "id": "fix-demo-a",
+      "corrects": "interview-demo-a",
+      "corrected_on": "2026-11-27",
+      "reason": "La nota ficticia registró un día incorrecto",
+      "replacement": {
+        "milestone": "interview_held",
+        "occurred_on": "2026-11-25",
+        "evidence": {"kind": "source_reference", "reference": "Fictional appointment A"}
+      }
+    }
+  ]
+}
