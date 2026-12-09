@@ -6,9 +6,15 @@
 
 [Read in English](README.md)
 
-**Un asistente que te ayuda a convertir tu experiencia real en un plan, sin tomar el control de tu búsqueda laboral.**
+**Un asistente que te ayuda a saber dónde buscar y a convertir tu experiencia real en un plan, sin tomar el control de tu búsqueda laboral.**
+
+**¿Todavía estás buscando?** El [Radar de empleo](docs/es/USER-GUIDE.md#opcional-elige-dónde-buscar-vacantes) te sugiere bolsas de trabajo y páginas de carreras de empresas según los puestos y las ubicaciones que te interesan. Tú eliges qué fuentes conservar. El Radar puede consultar los tableros públicos de Greenhouse y Lever que selecciones, cuando se lo pidas o con un horario que tú configures. Tú decides qué oportunidades agregar a tu registro privado.
 
 Empieza con un CV que puedas defender y una historia de tu propia experiencia. Úsalos para evaluar una vacante, decidir qué destacar y preparar una entrevista sin empezar de cero cada vez.
+
+**Pruébalo con un puesto que sí te interese.** Trae una vacante o usa el Radar para encontrar una que quieras revisar. Luego pregúntate: ¿qué experiencia me respalda?, ¿qué me falta averiguar?, ¿cuál es mi siguiente paso?
+
+*El Radar de empleo está en `main` y no se incluye en `v0.23.0`.*
 
 <a name="capacidades"></a>
 <a name="cómo-ayuda-career-copilot-en-tu-búsqueda-de-empleo"></a>
