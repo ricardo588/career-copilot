@@ -1,0 +1,9 @@
+{
+  "boards": [
+    {"provider": "greenhouse", "board": "synthetic-alpha", "company": "Synthetic Alpha"},
+    {"provider": "lever", "board": "synthetic-beta", "company": "Synthetic Beta"}
+  ],
+  "role_phrases": ["Technical Program Manager", "Gerente de Programas Técnicos"],
+  "location_phrases": ["Mexico", "México City"],
+  "limit": 15
+}

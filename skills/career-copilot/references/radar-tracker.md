@@ -21,6 +21,8 @@ El Radar conserva hallazgos y vacantes verificadas en **el mismo `tracker.csv` p
 
 ## Disposable smoke / Ejemplo desechable
 
+To generate a batch from explicitly selected public ATS boards without touching the tracker, use [automatic ATS search](radar-search.md). Search results can feed `record-batch` for an atomic local preview/apply cycle; the tracker command itself has no network route.
+
 Run from the distribution root with an existing disposable workspace outside the distribution and outside Git (`WORKSPACE` below). Use the actual Python 3.11+ interpreter in your environment.
 
 ```bash

@@ -27,6 +27,7 @@ from readiness import MAX_METADATA, workspace_access
 
 MAX_INPUT = 64 * 1024
 MAX_SOURCES = 20
+MAX_BATCH = 25
 TRACKER = 'tracker.csv'
 SOURCES = ('official_ats', 'company_site', 'job_board', 'recruiter_post', 'other_public')
 OFFICIAL_SOURCES = SOURCES[:2]
@@ -98,7 +99,7 @@ def sighting(item, as_of):
 
 
 def check_evidence(item, as_of):
-    shape(item, ('url', 'checked_on', 'state'), ('issuer', 'requisition_id', 'eligible_countries', 'published_on'))
+    shape(item, ('url', 'checked_on', 'state'), ('issuer', 'requisition_id', 'eligible_countries', 'published_on', 'basis'))
     url(item['url'])
     require(item['state'] in CHECKS, 'unknown verification state')
     checked = calendar(item['checked_on'])
@@ -106,6 +107,8 @@ def check_evidence(item, as_of):
     if item['state'] == 'inaccessible':
         require(set(item) == {'url', 'checked_on', 'state'}, 'inaccessible does not establish identity or dates')
     else:
+        require('basis' not in item or (item['basis'] == 'public_board_listing' and item['state'] == 'open'
+                and item.get('eligible_countries') is None), 'invalid listing evidence basis')
         require(isinstance(item.get('issuer'), str) and re.fullmatch(r'[a-z0-9][a-z0-9._/-]{0,119}', item['issuer']), 'missing or invalid employer-specific ATS issuer')
         text(item.get('requisition_id'), 'missing or invalid requisition ID')
         if item.get('eligible_countries') is not None:
@@ -214,6 +217,13 @@ def reconcile(rows, entry):
     if incoming and incoming['state'] == 'inaccessible':
         require(not row['canonical_url'] or row['canonical_url'] == incoming['url'], 'inaccessible report must target the canonical vacancy')
 
+    # Listing-only evidence cannot replace a same-day direct check or reopen an explicitly closed posting.
+    if (incoming and confirmed and incoming.get('basis') == 'public_board_listing'
+            and ((previous and incoming['checked_on'] == previous['checked_on'] and not previous.get('basis'))
+                 or (prior and prior['state'] == 'closed'))):
+        incoming = None
+        confirmed = None
+
     # Preserve source provenance while accepting idempotent replays and older detections.
     sources = {x['url']: x for x in evidence['sources']}
     for item in entry['sightings']:
@@ -235,12 +245,15 @@ def reconcile(rows, entry):
     evidence['sources'] = [sources[key] for key in sorted(sources)]
     first_seen = min(s['detected_on'] for s in sources.values())
     row['date_discovered'] = min(row['date_discovered'], first_seen) if row['date_discovered'] else first_seen
+    direct_check = bool(incoming and 'basis' not in incoming and incoming['state'] != 'inaccessible')
     if incoming and (not previous or incoming['checked_on'] >= previous['checked_on']):
-        require(not previous or incoming['checked_on'] != previous['checked_on'] or incoming == previous,
+        require(not previous or incoming['checked_on'] != previous['checked_on'] or incoming == previous
+                or (direct_check and previous.get('basis') == 'public_board_listing'),
                 'conflicting checks on the same day; nothing written')
         evidence['check'] = incoming
-    if confirmed and (not prior or incoming['checked_on'] >= prior['checked_on']):
-        require(not prior or incoming['checked_on'] != prior['checked_on'] or incoming == prior,
+    if incoming and confirmed and (not prior or incoming['checked_on'] >= prior['checked_on']):
+        require(not prior or incoming['checked_on'] != prior['checked_on'] or incoming == prior
+                or (direct_check and prior.get('basis') == 'public_board_listing'),
                 'conflicting confirmation on the same day; nothing written')
         evidence['last_confirmation'] = incoming
         row['canonical_url'] = incoming['url']
@@ -296,24 +309,25 @@ def read_tracker_bytes(fd, name):
         return raw
 
 
-def record(ws, args, entry, as_of):
+def record(ws, args, entries, as_of):
     def plan(fd, name):
         snapshot = read_tracker_bytes(fd, name)
         rows, fields = tracker_snapshot(snapshot.decode('utf-8-sig'))
-        delta = reconcile(rows, entry)
+        changes = [reconcile(rows, entry) for entry in entries]
+        delta = changes[0] if args.mode == 'record' else {'changes': changes, 'count': len(changes)}
         migrate = fields != TRACKER_FIELDS
         digest = hashlib.sha256(snapshot).hexdigest()
-        sha = hashlib.sha256(encode(['career-copilot-radar-v1', str(ws.root), digest, as_of.isoformat(), delta, migrate]).encode()).hexdigest()
-        return rows, delta, migrate, sha, snapshot
+        sha = hashlib.sha256(encode(['career-copilot-radar-v2', args.mode, str(ws.root), digest, as_of.isoformat(), entries, delta, migrate]).encode()).hexdigest()
+        changed = migrate or any(x['action'] != 'no_change' for x in changes)
+        return rows, delta, migrate, sha, snapshot, changed
 
     if args.apply_sha256 is None:
         with ws.parent(TRACKER) as (fd, name):
-            _, delta, migrate, sha, _ = plan(fd, name)
+            _, delta, migrate, sha, _, _ = plan(fd, name)
         return {**delta, 'migration': migrate, 'plan_sha256': sha, 'applied': False, 'external_actions': 0}
     with ws.parent(TRACKER) as (fd, name), tracker_lock(ws.root, fd):
-        rows, delta, migrate, sha, snapshot = plan(fd, name)
+        rows, delta, migrate, sha, snapshot, changed = plan(fd, name)
         require(args.apply_sha256 == sha, 'plan no longer matches input or tracker snapshot; nothing written')
-        changed = delta['action'] != 'no_change' or migrate
         if changed:
             # The prospective CSV must remain readable by the same bounded workspace reader.
             buffer = io.StringIO(newline='')
@@ -336,23 +350,31 @@ def main():
     modes = parser.add_subparsers(dest='mode', required=True)
     write = modes.add_parser('record', help='Read one vacancy observation bundle from stdin')
     write.add_argument('--apply-sha256', help='Apply only the exact previously previewed plan')
+    batch = modes.add_parser('record-batch', help='Preview or apply an atomic batch of observations from stdin')
+    batch.add_argument('--apply-sha256', help='Apply only the exact previously previewed batch')
     view = modes.add_parser('view', help='Read a filtered view of the same CSV')
     view.add_argument('--filter', choices=('all', 'potential', 'verified', 'in_process'), default='all')
     view.add_argument('--country', help='Compare with a stated country code, e.g. MX')
     args = parser.parse_args()
     try:
         as_of = calendar(args.as_of)
-        entry = None
-        if args.mode == 'record':
+        entries = []
+        if args.mode in ('record', 'record-batch'):
             raw = sys.stdin.buffer.read(MAX_INPUT + 1)
             require(0 < len(raw) <= MAX_INPUT, 'stdin observations required within size limit')
-            entry = parse_entry(json.loads(raw, object_pairs_hook=no_duplicate_fields), as_of)
+            payload = json.loads(raw, object_pairs_hook=no_duplicate_fields)
+            if args.mode == 'record-batch':
+                shape(payload, ('observations',))
+                items = payload['observations']
+                require(isinstance(items, list) and 1 <= len(items) <= MAX_BATCH, 'invalid observation batch size')
+            else:
+                items = [payload]
+            entries = [parse_entry(item, as_of) for item in items]
         with workspace_access(args.workspace) as ws:
             if ws is None:
                 raise Invalid('existing private tracker workspace required')
-            if args.mode == 'record':
-                assert entry is not None
-                result = record(ws, args, entry, as_of)
+            if args.mode in ('record', 'record-batch'):
+                result = record(ws, args, entries, as_of)
             else:
                 rows, _ = tracker_snapshot(ws.read(TRACKER))
                 result = list_view(rows, as_of, country(args.country) if args.country else None, args.filter)
