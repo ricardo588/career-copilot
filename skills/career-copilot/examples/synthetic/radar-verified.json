@@ -1,0 +1,27 @@
+{
+  "company": "Example Cloud",
+  "role": "Technical Program Manager",
+  "location": "Remote",
+  "sightings": [
+    {
+      "source": "recruiter_post",
+      "url": "https://social.example.test/posts/example-cloud-42",
+      "detected_on": "2026-12-03",
+      "observed_official_url": "https://jobs.example.test/example-cloud/jobs/42?locale=MX"
+    },
+    {
+      "source": "official_ats",
+      "url": "https://jobs.example.test/example-cloud/jobs/42?locale=MX",
+      "detected_on": "2026-12-07"
+    }
+  ],
+  "verification": {
+    "url": "https://jobs.example.test/example-cloud/jobs/42?locale=MX",
+    "state": "open",
+    "checked_on": "2026-12-07",
+    "issuer": "synthetic-ats/example-cloud",
+    "requisition_id": "SYN-42",
+    "eligible_countries": ["MX"],
+    "published_on": null
+  }
+}

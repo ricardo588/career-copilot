@@ -154,6 +154,16 @@ Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../..
 
 > **Qué exige el software.** El [onboarding](../../skills/career-copilot/references/onboarding.md) te permite terminar con respuestas manuales si no tienes CV; no te exige crear uno. Si declaras que sí tienes un CV, registra su ruta local antes de usar `cv-skip` para continuar manualmente cuando no se pueda extraer el texto. **Revisar un CV base antes de pedir recomendaciones personalizadas es una regla de esta guía, no un bloqueo automático del software.** Si no quieres usar el archivo anterior, prepara un CV base nuevo con los datos que sí decidas compartir. El borrador en el chat no es una exportación.
 
+### Opcional: elige dónde buscar vacantes
+
+Durante el onboarding, una vez que confirmes los puestos y los países o ciudades donde quieres buscar, pídele a Career Copilot que te sugiera fuentes. También puede tomar en cuenta las industrias, modalidades y empresas objetivo que decidas compartir. Este paso requiere una copia ejecutable que incluya el [descubrimiento de fuentes del Radar](../../skills/career-copilot/references/onboarding-radar-sources.md#español); no está disponible en `v0.23.0`.
+
+1. **Revisa la búsqueda antes de ejecutarla.** Si tu asistente tiene búsqueda web pública, Career Copilot puede buscar bolsas de trabajo y páginas de carreras de empresas con tu permiso. No envía tu CV, nombre ni datos de contacto en las consultas. Si no hay búsqueda pública o no la autorizas, usa el catálogo local y los enlaces que tú aportes, o salta este paso.
+2. **Elige qué fuentes conservar.** Las bolsas de trabajo y páginas de carreras son enlaces **para que tú explores**. El Radar puede consultar automáticamente **tableros públicos verificados de Greenhouse o Lever** cuando le pidas una búsqueda. Que se sugiera una fuente no significa que haya una vacante adecuada para ti ni que seas elegible para postularte.
+3. **Revisa la vista previa, confirma y comprueba lo guardado.** Career Copilot guarda sólo las fuentes que apruebes en `radar-sources.json`, dentro de tu espacio privado. Pídele que vuelva a leer la lista guardada de fuentes manuales y automáticas. Una propuesta en el chat no es una configuración guardada. Guardar fuentes no activa una agenda, no cambia una existente, no actualiza tu tracker ni te postula a vacantes.
+
+> Con los puestos y ubicaciones que confirmé, sugiéreme dónde buscar vacantes. Muéstrame las consultas públicas antes de ejecutarlas y pídeme permiso. Separa los enlaces que yo puedo explorar de los tableros que puede consultar el Radar. Muéstrame qué se guardaría y espera mi aprobación. Después de guardar, vuelve a leer la lista. No programes búsquedas ni cambies mi tracker.
+
 ---
 
 ## 6. Configurar el modo de trabajo seguro
@@ -253,7 +263,7 @@ Usa `--section about` para «Acerca de» o `--section experience` para las viñe
 
 ### 7.5 Descubrir, validar y evaluar vacantes
 
-- Empieza con vacantes que encuentres tú o que alguien te comparta. Que se sugiera un portal no significa que Career Copilot lo consulte. La [ruta documentada de consulta de feeds públicos](QUICKSTART.md) es sólo para Greenhouse y Lever, con invocación explícita; no es búsqueda general en cualquier portal.
+- Empieza con una publicación oficial que hayas encontrado o una descripción que alguien te comparta. Si [guardaste fuentes durante el onboarding](#opcional-elige-dónde-buscar-vacantes), abre los enlaces manuales o pídele al [Radar que consulte los tableros automáticos que elegiste](../../skills/career-copilot/references/radar-search.md). El Radar no busca en cualquier bolsa de trabajo. Consulta la [referencia avanzada](QUICKSTART.md) para importaciones privadas.
 - Revisar requisitos, elegibilidad, fecha, modalidad, contexto de la empresa y señales de ajuste contra los criterios definidos.
 - Evaluar fit con evidencia del perfil, señalando coincidencias, huecos, riesgos e información desconocida.
 - Descartar, aplazar o priorizar con justificación revisable; no transformar una recomendación en una aplicación automática.

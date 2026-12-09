@@ -779,6 +779,9 @@ def build_parser() -> argparse.ArgumentParser:
     catalog_audit.add_argument("--as-of", required=True, help="Explicit YYYY-MM-DD review date")
     catalog_audit.add_argument("--max-age-days", type=int, default=90)
     commands.add_parser("finalize", help="Validate and write profile/rules")
+    from onboarding_sources import add_commands
+
+    add_commands(commands)
     return parser
 
 
@@ -787,6 +790,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "readiness":
         from readiness import run
+
+        return run(args)
+    if args.command == "radar-sources":
+        from onboarding_sources import run
 
         return run(args)
     try:

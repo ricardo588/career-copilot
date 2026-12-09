@@ -1,6 +1,6 @@
 # Local tracker schema
 
-Version 0.3 uses `tracker.csv` in the private workspace.
+The local backend uses one `tracker.csv` in the private workspace, including [Radar findings](radar-tracker.md).
 
 ## Columns
 
@@ -13,13 +13,14 @@ Version 0.3 uses `tracker.csv` in the private workspace.
 - `status`, `fit_recommendation`, `priority`
 - `next_action`, `next_action_date`
 - `evidence_ref`: optional opaque private Gmail evidence reference (`evidence/gmail-evidence.jsonl#<UUID>`); never an email body, message ID or other source content.
+- `radar_evidence`: optional versioned JSON cell with source URLs, their first detection dates, the latest official check or access failure, and the last authoritative confirmation. It is not a copy of job descriptions, contact data, or a second vacancy store.
 - `contact`, `human_path_status`, `recruiter`, `hiring_manager`, `interviewer`, `notes`
 
 ## Independent freshness clocks
 
 Vacancy and Human Path freshness describe different evidence and must not share a timestamp.
 
-- Every explicit vacancy evaluation updates `vacancy_last_verified` from `--as-of`.
+- For pre-Radar evidence, the legacy evaluation pipeline updates `vacancy_last_verified` from `--as-of`. For Radar-managed rows only an authoritative official confirmation advances the clock; evaluation and access errors do not.
 - Human Path fields and `human_path_last_verified` change only when `--human-path` supplies a mapping with a valid, non-future `retrieved_at` date.
 - A vacancy-only refresh preserves `contact`, `human_path_status`, `recruiter`, `hiring_manager`, `interviewer` and `human_path_last_verified`.
 - Interviewer evidence changes only when an explicit interviewer-research artifact is supplied.
@@ -33,12 +34,12 @@ Store only directly sourced interviewer identities in `interviewer`. Keep unsour
 
 ## Legacy migration
 
-Version 0.2 had one ambiguous `last_verified` column. On the first tracker write with the 0.3 pipeline:
+Older supported headers have either one ambiguous `last_verified` column, independent freshness clocks but no `evidence_ref`, or no `radar_evidence`. On an authorized write against an older header:
 
 1. `last_verified` migrates to `vacancy_last_verified`.
 2. `human_path_last_verified` remains blank; migration must not fabricate a Human Path verification date.
 3. Stable IDs, rows, process status, next action and existing Human Path values are preserved.
-4. The file is rewritten atomically with the 0.3 header before the requested refresh is applied.
+4. New evidence columns stay blank unless supported by the incoming operation. The file is rewritten atomically with the current header and requested change together.
 5. A current-schema header with reordered columns is normalized safely; unsupported extra columns are rejected rather than discarded.
 
 ## Statuses
@@ -46,6 +47,8 @@ Version 0.2 had one ambiguous `last_verified` column. On the first tracker write
 `identified`, `evaluating`, `application_prepared`, `applied`, `contact`, `recruiter_screen`, `interview`, `offer`, `withdrawn`, `rejected`, `discarded`.
 
 `status` is process state. `fit_recommendation` is the latest `High`, `Medium`, `Low` or `Discard` evaluation. Reevaluation refreshes vacancy and fit fields but does not regress an advanced process status such as `applied` or `interview`.
+
+Radar-only rows start with blank `status` (process not started) and do not count toward follow-up or weekly volume. Radar verification, country eligibility and process status are independent, including when a posting has explicitly closed.
 
 ## Read-only follow-up review
 
@@ -56,20 +59,20 @@ Run `scripts/pipeline.py --review-tracker <csv> --as-of <YYYY-MM-DD>` to derive 
 - Missing dates are `unknown`; malformed dates are `invalid`.
 - The signal is neutral: it does not infer lack of response or change `status`, `next_action`, rows, headers or file metadata.
 - `applied`, `contact`, `recruiter_screen` and `interview` remain confirmed process states.
-- The input file must exist and have exactly the current header (in any order) or the supported legacy 0.2 header. Missing files and unknown/extra-column schemas fail closed without rewriting bytes.
+- The input file must exist and have exactly the current header (in any order) or a supported legacy header. Missing files and unknown/extra-column schemas fail closed without rewriting bytes.
 
 The command emits one JSON object with:
 
 - `read_only: true` and the explicit `as_of` date;
 - `summary` with `rows`, `follow_up_overdue`, `unknown_dates` and `invalid_dates` counts;
-- `items`, one per tracker row, preserving `id`, `company`, `role`, `status`, `next_action` and `next_action_date`;
+- `items`, one per follow-up row, preserving `id`, `company`, `role`, `status`, `next_action` and `next_action_date`; Radar-only rows are counted separately as `summary.radar_only` when present;
 - per-item `follow_up_overdue`, `next_action_date_state` (`valid`, `unknown` or `invalid`) and neutral `reason`.
 
 ## Dedupe
 
-1. Exact external job ID.
-2. Canonical URL after removing tracking parameters.
-3. Normalized company plus near-identical role, followed by human review.
+Radar uses an exact official URL or an official requisition scoped to its employer-specific issuer, backed by source observations. URLs retain their original query and fragment. The same raw ID in different issuers or the same job title is not equivalence. Ambiguity blocks the change. A matched row keeps its local ID when it gains a canonical URL.
+
+The non-Radar evaluation path retains legacy canonical URL matching and its near-role fallback for incomplete legacy rows. It no longer uses a bare external job ID as the local ID or a cross-record match. For Radar rows, record an evaluation against the exact, fresh confirmed canonical URL.
 
 A repost is not automatically a new opportunity. Compare source ID, scope, location and current status before reopening or creating a record.
 
