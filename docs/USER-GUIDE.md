@@ -73,6 +73,16 @@ Confirm your target roles, level, strengths, professional evidence, at least one
 
 **What the software requires:** [onboarding](../skills/career-copilot/references/onboarding.md) allows you to finish with manual answers if you have no CV; it does not require you to create one. If you say you have a CV, register its local path before using `cv-skip` to continue manually when text extraction is unavailable. Reviewing a base CV before asking for personalized recommendations is a rule of this guide, not an automatic software gate.
 
+### Optional: choose where to look for jobs
+
+During onboarding, once you've confirmed the roles and countries or cities you're targeting, ask Career Copilot to suggest where to look. It can also use the industries, work arrangements, and target companies you chose to share. This step requires an executable copy that includes [Radar source discovery](../skills/career-copilot/references/onboarding-radar-sources.md#english); it isn't available in `v0.23.0`.
+
+1. **Review the search before it runs.** If your host supports public web search, Career Copilot can look for job boards and employer career sites with your permission. It doesn't send your CV, name, or contact details in the queries. If public search is unavailable or you decline, use the local catalog and links you supply, or skip this step.
+2. **Choose which sources to keep.** Job boards and company career pages are links **for you to explore**. The Radar can read **verified public Greenhouse or Lever boards** automatically when you request a search. A suggested source doesn't mean there is a suitable opening or that you're eligible to apply.
+3. **Preview, approve, and check what was saved.** Career Copilot saves only the sources you approve in `radar-sources.json` in your private workspace. Ask it to read back the saved list of manual and automatic sources. A proposal in chat isn't a saved configuration. Saving sources doesn't start a schedule, change an existing one, update your tracker, or apply for jobs.
+
+> Using the roles and locations I confirmed, suggest where I can look for jobs. Show me the public search queries before you run them and ask for my permission. Keep links I can explore separate from boards the Radar can read. Show what would be saved and wait for my approval. After saving, read back the saved list. Don't schedule a search or change my tracker.
+
 ## 6. Set your working permissions
 
 In the permissions phase of onboarding, start with `ask` for the **private local tracker** and `draft_only` for **external actions**. `deny` or `allow` are other tracker choices; they do not grant permission to write to a Sheet, apply for a job, or send a message. In `draft_only`, you can request authorized reads and review drafts without enabling external changes. `confirm_each_external` is advanced, applies only to operations the product supports, and requires fresh authorization for the exact action, destination, and content. See [privacy and action modes](PRIVACY.md) and your host guide before using a persistent lock.
@@ -127,7 +137,7 @@ Use `--section about` for About or `--section experience` for the bullets of one
 
 ### 7.5 Find and evaluate a real job
 
-Start with an official posting you found or a description someone sent you. Recommending a job board is not searching it. The [advanced reference](QUICKSTART.md) covers private imports and the explicit public-feed reads for **Greenhouse and Lever**; it is not general job-board search.
+Start with an official posting you found or a description someone sent you. If you [saved search sources during onboarding](#optional-choose-where-to-look-for-jobs), use the manual links or ask the [Radar to read the automatic boards you selected](../skills/career-copilot/references/radar-search.md). The Radar doesn't search arbitrary job boards. See the [advanced reference](QUICKSTART.md) for private imports.
 
 > Evaluate this job <official link or description> against my confirmed profile. Separate requirements, direct evidence, transferable experience, gaps, and open questions. Say what you verified and what you couldn't check. Recommend whether it's worth pursuing and why. Don't apply or update the tracker.
 
