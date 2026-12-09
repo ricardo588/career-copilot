@@ -18,6 +18,8 @@ El resultado no escribe tracking. Puede pasar al mismo CSV vía `record-batch` (
 
 ## Commands / Comandos
 
+The on-demand command does not schedule itself. For opt-in recurring searches, see [scheduled Radar searches / calendarizar](radar-schedule.md).
+
 Choose a Python 3.11+ interpreter, set `SKILL_DIR` to the installed skill, and keep `SEARCH_CONFIG` (JSON with selected real boards) and transient reports in a private workspace outside Git. `WORKSPACE` must contain the existing `tracker.csv`.
 
 ```bash

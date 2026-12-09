@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "timezone": "America/Mexico_City",
+  "time": "09:00",
+  "weekdays": [1, 3, 5],
+  "search": {
+    "boards": [
+      {"provider": "greenhouse", "board": "synthetic-alpha", "company": "Synthetic Alpha"}
+    ],
+    "role_phrases": ["Technical Program Manager", "Gerente de Programas Técnicos"],
+    "location_phrases": ["Mexico"],
+    "limit": 15
+  }
+}
