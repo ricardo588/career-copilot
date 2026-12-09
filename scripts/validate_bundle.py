@@ -64,6 +64,8 @@ REQUIRED = [
     "skills/career-copilot/scripts/bootstrap_workspace.py",
     "skills/career-copilot/scripts/workspace_backup.py",
     "skills/career-copilot/scripts/onboarding.py",
+    "skills/career-copilot/scripts/onboarding_sources.py",
+    "skills/career-copilot/references/onboarding-radar-sources.md",
     "skills/career-copilot/scripts/readiness.py",
     "skills/career-copilot/scripts/initial_plan.py",
     "skills/career-copilot/scripts/role_flow.py",

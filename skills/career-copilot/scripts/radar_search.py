@@ -238,11 +238,21 @@ def search(config, as_of: date, fetch_json=fetch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fetch', action='store_true', help='Explicitly allow one credential-free GET to each configured public board')
+    parser.add_argument('--workspace', help='Use this workspace\'s saved onboarding sources instead of stdin')
     args = parser.parse_args()
     try:
-        raw = sys.stdin.buffer.read(MAX_SETTINGS + 1)
-        require(0 < len(raw) <= MAX_SETTINGS, 'search configuration required on stdin within size limit')
-        config = settings(json.loads(raw, object_pairs_hook=no_duplicate_fields))
+        if args.workspace:
+            from onboarding_sources import saved_search
+            from readiness import workspace_access
+
+            with workspace_access(args.workspace) as ws:
+                if ws is None:
+                    raise Invalid('existing private onboarding workspace required')
+                config = settings(saved_search(ws))
+        else:
+            raw = sys.stdin.buffer.read(MAX_SETTINGS + 1)
+            require(0 < len(raw) <= MAX_SETTINGS, 'search configuration required on stdin within size limit')
+            config = settings(json.loads(raw, object_pairs_hook=no_duplicate_fields))
         if not args.fetch:
             print(encode({'status': 'planned', 'endpoints': [b['endpoint'] for b in config[0]],
                           'outbound_get_attempts': 0, 'external_writes': 0, 'tracker_mutation': 'none'}))
@@ -250,7 +260,7 @@ def main():
         result = search(config, datetime.now(timezone.utc).date())
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if any(s['status'] in ('ok', 'partial_page') for s in result['boards']) else 2
-    except (ValueError, TypeError, KeyError, RecursionError):
+    except (OSError, ValueError, TypeError, KeyError, RecursionError):
         print('ERROR: invalid local Radar search configuration', file=sys.stderr)
         return 2
 
