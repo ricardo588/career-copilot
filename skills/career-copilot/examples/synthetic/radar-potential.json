@@ -1,0 +1,12 @@
+{
+  "company": "Example Cloud",
+  "role": "Technical Program Manager",
+  "location": "Remote",
+  "sightings": [
+    {
+      "source": "recruiter_post",
+      "url": "https://social.example.test/posts/example-cloud-42",
+      "detected_on": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Radar in the local tracker / Radar en el tracker local
+
+## English
+
+Radar stores potential and verified opportunities in the **same private `tracker.csv`** created by bootstrap. It consumes supplied public-source observations; it does not search the web, fetch links, infer geography, independently authenticate the source, or track applications and interviews automatically. Use only after establishing the evidence in the relevant source yourself. It does not read or synchronize a Google Sheet, the Hunter tracker, or any other connector.
+
+`view --filter all|potential|verified|in_process` is read-only. `potential` includes unverified, inaccessible and stale previously open vacancies. `verified` means open with supplied official evidence from the past 14 calendar days (inclusive), not necessarily eligible. `--country MX` reports `eligible`, `ineligible` or `unknown` from explicitly observed countries only. `in_process` uses the existing process stage independently. Explicit closure goes in `all` and, when appropriate, `in_process`; a block/404 without explicit closure is `inaccessible`, not closed. The latest check and the preceding authoritative confirmation remain separate. `--as-of` is for evaluating freshness, not reconstructing a historical snapshot.
+
+`record` accepts one JSON observation on stdin. See the [first discovery](../examples/synthetic/radar-potential.json) and [promotion of the same discovery](../examples/synthetic/radar-verified.json). Only pass public, stable job and post links; omit session URLs, signed parameters, tokens, contact information, private page contents and application forms. Do not convert detection or update dates to publication dates. The employer-specific issuer (e.g. `greenhouse/company-board`) and exact requisition belong to the official confirmation, not to an aggregator's claim. You can supply a single sighting at a time; a linked alias is recognized against an existing confirmed official URL. When supplying multiple sightings together, each alias must explicitly link to that exact verified URL. Title and bare requisition number do not merge records. Query/fragment changes are not silently normalized. If existing rows or evidence conflict, the command refuses to merge or overwrite any row.
+
+Preview is the default. Pass the same input and `--apply-sha256` from the preview only for the exact local change approved by the candidate. The first authorized write can append `radar_evidence` to supported CSV schemas; it preserves historical IDs and process data and does not convert legacy review dates into proof of availability. A new discovery has no process stage until explicitly evaluated or tracked. Only an open, fresh Radar canonical vacancy can have evaluation recorded through the existing pipeline; it updates the same ID. Passing the alias to pipeline tracking does not create a second row.
+
+## Español
+
+El Radar conserva hallazgos y vacantes verificadas en **el mismo `tracker.csv` privado** que crea el arranque del skill. Lee observaciones suministradas: no busca, no visita enlaces, no comprueba por sí mismo la autoridad del origen ni registra postulaciones o entrevistas. No conecta Sheets ni el tracker de Hunter. Las vistas no escriben y no generan un histórico paralelo.
+
+- `potential`: sin verificar, inaccesible o con verificación de vigencia desactualizada. `verified`: ficha abierta con evidencia oficial aportada dentro de los últimos 14 días naturales, incluido el día 14. Estar vigente no implica elegibilidad. `--country MX` compara únicamente con los países explícitos de la evidencia; si no constan, devuelve `unknown`.
+- `in_process`: usa la etapa ya registrada, independiente de la vigencia. Un cierre explícito no cancela una entrevista; un bloqueo/404 no confirma cierre. La vista `all` incluye cierres y hallazgos. La vista no reconstruye el pasado si se usa una fecha anterior a las observaciones.
+- `record`: lee una observación JSON por stdin; no incluyas credenciales, enlaces firmados/de sesión, información de contacto ni texto privado. Usa el nombre del empleador y del portal/espacio emisor, con el ID que publicó la fuente oficial. No fusiones por título, país inferido o número alegado. Mantén la fecha de detección separada y deja la publicación vacía si no consta. La equivalencia de enlaces requiere un vínculo observado a la ficha exacta. Si se disputan dos filas existentes, la operación se bloquea sin escribir.
+- Vista previa por defecto. La escritura local del plan requiere aprobación explícita y `--apply-sha256` del plan exacto, con la misma entrada. Al actualizar el esquema compatible en la primera escritura, conserva los IDs, la etapa y los datos de seguimiento. El Radar no cambia etapa, siguiente acción, contactos ni recomendación.
+
+## Disposable smoke / Ejemplo desechable
+
+Run from the distribution root with an existing disposable workspace outside the distribution and outside Git (`WORKSPACE` below). Use the actual Python 3.11+ interpreter in your environment.
+
+```bash
+SKILL_DIR=skills/career-copilot
+python3 "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
+python3 "$SKILL_DIR/scripts/radar_tracker.py" --workspace "$WORKSPACE" --as-of 2026-12-09 \
+  record < "$SKILL_DIR/examples/synthetic/radar-potential.json"
+```
+
+The preview does not write. In a disposable workspace, repeat it with `record --apply-sha256 <plan_sha256>` using the returned digest. Preview and apply `radar-verified.json` the same way, then inspect the shared tracker:
+
+```bash
+python3 "$SKILL_DIR/scripts/radar_tracker.py" --workspace "$WORKSPACE" --as-of 2026-12-09 \
+  view --filter verified --country MX
+```
+
+Expected / esperado: one eligible verified record with both links, same local ID, blank process stage and blank publication date. JSON output may contain private tracker context if used outside the synthetic example; keep it local. See the [CSV schema](tracker-schema.md).

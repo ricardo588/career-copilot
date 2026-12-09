@@ -6,26 +6,30 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
-TRACKER_FIELDS = [
+PRE_RADAR_TRACKER_FIELDS = [
     "id", "company", "role", "location", "source", "canonical_url", "external_job_id",
     "date_posted", "date_discovered", "status", "fit_recommendation", "priority", "next_action",
     "next_action_date", "contact", "human_path_status", "recruiter", "hiring_manager",
     "interviewer", "notes", "vacancy_last_verified", "human_path_last_verified", "evidence_ref",
 ]
-PRE_EVIDENCE_TRACKER_FIELDS = TRACKER_FIELDS[:-1]
+TRACKER_FIELDS = PRE_RADAR_TRACKER_FIELDS + ["radar_evidence"]
+PRE_EVIDENCE_TRACKER_FIELDS = PRE_RADAR_TRACKER_FIELDS[:-1]
 LEGACY_TRACKER_FIELDS = PRE_EVIDENCE_TRACKER_FIELDS[:-2] + ["last_verified"]
 STOPWORDS = {"and", "or", "the", "a", "an", "of", "for", "to", "in", "with", "de", "la", "el", "y", "para", "con"}
 TERMINAL_TRACKER_STATUSES = {"withdrawn", "rejected", "discarded"}
+RADAR_FRESH_DAYS = 14
 PROTECTED_REQUIREMENT_PATTERNS = [
     re.compile(
         r"\b(?:(?:candidate|applicant|candidato|candidata)(?:'s|\s+de)?\s+age|"
@@ -864,10 +868,10 @@ def offer_negotiation_brief(offer: dict[str, Any]) -> str:
 
 def stable_id(vacancy: dict[str, Any]) -> str:
     external = str(vacancy.get("external_job_id", "")).strip()
-    if external:
-        return external
-    identity = canonicalize_url(str(vacancy.get("canonical_url", ""))) or f"{vacancy.get('company', '')}|{vacancy.get('title', '')}"
-    return "job-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:12]
+    canonical = str(vacancy.get("canonical_url", "")).strip()
+    fallback = [vacancy.get(k, "") for k in ("company", "source", "title", "location")]
+    identity = ["canonical", canonical] if canonical else ["local", *fallback, external]
+    return "job-" + hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:24]
 
 
 def validate_evidence_ref(value: Optional[str]) -> str:
@@ -886,6 +890,8 @@ def _tracker_schema_kind(fieldnames: list[str]) -> str:
     current = len(fieldnames) == len(TRACKER_FIELDS) and set(fieldnames) == set(TRACKER_FIELDS)
     if current:
         return "current"
+    if len(fieldnames) == len(PRE_RADAR_TRACKER_FIELDS) and set(fieldnames) == set(PRE_RADAR_TRACKER_FIELDS):
+        return "pre_radar"
     pre_evidence = len(fieldnames) == len(PRE_EVIDENCE_TRACKER_FIELDS) and set(fieldnames) == set(PRE_EVIDENCE_TRACKER_FIELDS)
     if pre_evidence:
         return "pre_evidence"
@@ -906,15 +912,32 @@ def _tracker_schema_kind(fieldnames: list[str]) -> str:
 def read_tracker(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         return []
-    with path.open(newline="", encoding="utf-8") as handle:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         return [_normalize_tracker_row(row) for row in csv.DictReader(handle)]
+
+
+def tracker_snapshot(text: str) -> tuple[list[dict[str, str]], list[str]]:
+    reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
+    fields = list(reader.fieldnames or [])
+    _tracker_schema_kind(fields)
+    rows = []
+    ids = set()
+    for row in reader:
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError("malformed tracker row")
+        identity = row["id"]
+        if not identity.strip() or identity != identity.strip() or identity in ids:
+            raise ValueError("missing, malformed or duplicate tracker id")
+        ids.add(identity)
+        rows.append(_normalize_tracker_row(row))
+    return rows, fields
 
 
 def review_tracker(path: Path, as_of: date) -> dict[str, Any]:
     """Derive neutral follow-up signals without changing tracker data or status."""
     if not path.is_file():
         raise FileNotFoundError(f"tracker does not exist: {path}")
-    with path.open(newline="", encoding="utf-8") as handle:
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         _tracker_schema_kind(list(reader.fieldnames or []))
         rows = [_normalize_tracker_row(row) for row in reader]
@@ -922,8 +945,12 @@ def review_tracker(path: Path, as_of: date) -> dict[str, Any]:
     unknown_dates = 0
     invalid_dates = 0
     overdue_count = 0
+    radar_only = 0
     for row in rows:
         status = str(row.get("status", "")).strip()
+        if row["radar_evidence"] and not status:
+            radar_only += 1
+            continue
         normalized_status = status.casefold()
         next_action = str(row.get("next_action", "")).strip()
         raw_date = str(row.get("next_action_date", "")).strip()
@@ -973,6 +1000,7 @@ def review_tracker(path: Path, as_of: date) -> dict[str, Any]:
         "read_only": True,
         "summary": {
             "rows": len(items),
+            **({"radar_only": radar_only} if radar_only else {}),
             "follow_up_overdue": overdue_count,
             "unknown_dates": unknown_dates,
             "invalid_dates": invalid_dates,
@@ -989,29 +1017,58 @@ def _normalize_tracker_row(row: dict[str, Any]) -> dict[str, str]:
 
 
 def migrate_tracker_schema(path: Path) -> bool:
-    """Persist the legacy single verification clock as vacancy freshness only."""
+    """Update supported headers without inventing Radar or contact evidence."""
     if not path.exists():
         return False
-    with path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        fieldnames = reader.fieldnames or []
-        rows = list(reader)
-    schema_kind = _tracker_schema_kind(list(fieldnames))
-    if schema_kind == "current" and fieldnames == TRACKER_FIELDS:
-        return False
-    atomic_write_tracker(path, rows)
-    return True
+    with tracker_lock(path.parent):
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            rows, fieldnames = tracker_snapshot(handle.read())
+        if fieldnames == TRACKER_FIELDS:
+            return False
+        atomic_write_tracker(path, rows)
+        return True
 
 
-def atomic_write_tracker(path: Path, rows: list[dict[str, str]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    with temporary.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=TRACKER_FIELDS)
-        writer.writeheader()
-        writer.writerows(_normalize_tracker_row(row) for row in rows)
-    os.chmod(temporary, 0o600)
-    os.replace(temporary, path)
+@contextmanager
+def tracker_lock(directory: Path, directory_fd: int | None = None):
+    """Serialize cooperating local writers across atomic CSV replacement."""
+    import fcntl
+
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY) if directory_fd is None else os.dup(directory_fd)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            yield fd
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
+def atomic_write_tracker(path: Path, rows: list[dict[str, str]], *, directory_fd: int | None = None) -> None:
+    if directory_fd is None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    else:
+        fd = os.dup(directory_fd)
+    temporary = f".{path.name}.{os.urandom(12).hex()}.tmp"
+    try:
+        descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=fd)
+        try:
+            with os.fdopen(descriptor, "w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=TRACKER_FIELDS)
+                writer.writeheader()
+                writer.writerows(_normalize_tracker_row(row) for row in rows)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary, path.name, src_dir_fd=fd, dst_dir_fd=fd)
+        finally:
+            try:
+                os.unlink(temporary, dir_fd=fd)
+            except FileNotFoundError:
+                pass
+    finally:
+        os.close(fd)
 
 
 def track(
@@ -1023,9 +1080,16 @@ def track(
     interviewer_research: Optional[dict[str, Any]] = None,
     evidence_ref: Optional[str] = None,
 ) -> dict[str, Any]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tracker_lock(path.parent):
+        return _track(path, vacancy, evaluation, as_of, human_path, interviewer_research, evidence_ref)
+
+
+def _track(path, vacancy, evaluation, as_of, human_path, interviewer_research, evidence_ref):
     identity = stable_id(vacancy)
     referenced_evidence = validate_evidence_ref(evidence_ref)
-    canonical = canonicalize_url(str(vacancy.get("canonical_url", "")))
+    raw_canonical = str(vacancy.get("canonical_url", "")).strip()
+    canonical = canonicalize_url(raw_canonical)
     human_summary = _not_supplied_human_summary()
     human_fields: dict[str, str] = {}
     if human_path is not None:
@@ -1062,8 +1126,10 @@ def track(
             )
         ]
         interviewer_fields = {"interviewer": "; ".join(interviewers)}
-    migrate_tracker_schema(path)
-    rows = read_tracker(path)
+    rows = []
+    if path.exists():
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            rows, _ = tracker_snapshot(handle.read())
     recommendation = str(evaluation.get("recommendation", "Low"))
     priority = {"High": "high", "Medium": "medium", "Low": "low", "Discard": "discard"}.get(recommendation, "low")
     evaluation_fields = {
@@ -1082,18 +1148,47 @@ def track(
     }
     if referenced_evidence:
         evaluation_fields["evidence_ref"] = referenced_evidence
-    duplicate = next((
-        row for row in rows
-        if row.get("id") == identity
-        or canonical and row.get("canonical_url") == canonical
-        or same_company_near_role(row, vacancy)
-    ), None)
+    matches = []
+    for row in rows:
+        if row["radar_evidence"]:
+            radar = json.loads(row["radar_evidence"])
+            aliases = {item["url"] for item in radar["sources"]} | {item.get("observed_official_url") for item in radar["sources"]}
+            if raw_canonical and (raw_canonical == row["canonical_url"] or raw_canonical in aliases):
+                check = radar["check"] or {}
+                if (raw_canonical != row["canonical_url"] or check.get("state") != "open"
+                        or not 0 <= (as_of - parse_iso_day(check["checked_on"])).days <= RADAR_FRESH_DAYS):
+                    raise ValueError("use the open, verified Radar canonical vacancy before evaluation")
+                if str(vacancy.get("company", "")).strip().casefold() != row["company"].strip().casefold():
+                    raise ValueError("conflicting Radar employer")
+                radar_external = row["external_job_id"]
+                incoming_external = str(vacancy.get("external_job_id", "")).strip()
+                if radar_external and incoming_external and radar_external != incoming_external:
+                    raise ValueError("conflicting Radar requisition")
+                matches.append(row)
+        elif (row["id"] == identity or (canonical and row["canonical_url"] == canonical)
+              or same_company_near_role(row, vacancy)):
+            company = str(vacancy.get("company", "")).strip().casefold()
+            existing_company = row["company"].strip().casefold()
+            incoming_external = str(vacancy.get("external_job_id", "")).strip()
+            existing_external = row["external_job_id"].strip()
+            if ((company and existing_company and company != existing_company)
+                    or (incoming_external and existing_external and incoming_external != existing_external)):
+                raise ValueError("conflicting employer or requisition for an existing tracker identity")
+            matches.append(row)
+    if len(matches) > 1:
+        raise ValueError("ambiguous tracker identity")
+    duplicate = matches[0] if matches else None
+    if duplicate is None and any(row["id"] == identity for row in rows):
+        raise ValueError("tracker id conflicts with an existing record")
     if duplicate:
-        previous_status = duplicate.get("status", "identified")
+        if duplicate["radar_evidence"]:
+            for field in ("company", "role", "location", "canonical_url", "source", "external_job_id", "date_posted", "vacancy_last_verified"):
+                evaluation_fields.pop(field, None)
+        previous_status = duplicate.get("status") or "identified"
         if previous_status in {"identified", "evaluating", "discarded"}:
             if recommendation == "Discard":
                 duplicate["status"] = "discarded"
-            elif previous_status == "discarded":
+            elif not duplicate.get("status") or previous_status == "discarded":
                 duplicate["status"] = "identified"
         duplicate.update(evaluation_fields)
         if human_fields:
