@@ -28,6 +28,7 @@ You find a job you’d love. You know you’ve done work that fits, but your str
 
 - **[Follow the step-by-step user guide](docs/USER-GUIDE.md)** — build or update your CV, prepare your first STAR story, and work through a real opportunity. New to AI assistants? Start here. Already have an interview or job posting? The guide includes a shortcut.
 - **[Choose and install a host](docs/INSTALL.md)** — use Hermes Agent, Claude Code, OpenClaw, or [Codex in ChatGPT Desktop on macOS](docs/CODEX.md#install-in-chatgpt-desktop-on-macos). ChatGPT outside Codex remains guidance-only.
+- **[Request a feature](https://github.com/ricardo588/career-copilot/issues/new?template=feature-request.yml)** — suggest an improvement in English or Spanish. Use a fictional or anonymized example; issues are public.
 
 <a name="privacy-model"></a>
 

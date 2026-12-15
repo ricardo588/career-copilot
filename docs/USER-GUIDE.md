@@ -1,6 +1,6 @@
 # Career Copilot — Step-by-step user guide
 
-[Versión en español](es/USER-GUIDE.md)
+[Versión en español](es/USER-GUIDE.md) · [Request a feature](#request-a-feature)
 
 A job catches your eye. You remember a project that fits, but your CV doesn't tell that story, and you can't quite recall the details you'd want for an interview. Career Copilot helps you put what you did into words you can stand behind. It doesn't decide for you or promise interviews or offers.
 
@@ -218,3 +218,9 @@ No sending, replying, forwarding, or creation of Gmail drafts is provided. Marki
 > Use `sheets-read` on only the spreadsheet ID I supply privately and <tab and a small range, e.g. Jobs!A1:C3>. Tell me whether the headings match what I expect. Don't write, sync my tracker, or repeat the spreadsheet ID in your summary.
 
 **Without Sheets:** stay with the private `tracker.csv` or update a separate sheet yourself after review. To stop using Sheets, stop invoking the adapter and decide where you will keep recording opportunities. Don't delete the sheet or revoke a shared credential without reviewing what else uses it.
+
+## Request a feature
+
+1. [Search existing GitHub issues](https://github.com/ricardo588/career-copilot/issues?q=is%3Aissue). If one matches, add your use case there rather than opening a duplicate.
+2. [Open the feature request form](https://github.com/ricardo588/career-copilot/issues/new?template=feature-request.yml) with your GitHub account. In English or Spanish, explain what you were trying to do, what got in the way, and what would help. Your host and version are optional.
+3. Review the text and submit it yourself. **Issues are public:** use a fictional or anonymized example, not your CV, recruiter emails, tracker data, credentials, or private links. Career Copilot can help draft text, but does not publish it for you. Submitting a request does not commit the project to implementing it.
