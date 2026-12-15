@@ -24,11 +24,11 @@ Si quieres un perfil dedicado, sigue la [instalación desde un tag revisado](HER
 
 ## Codex — marketplace local sólo-con-skills
 
-Si ya usas Codex CLI, sigue la [guía del marketplace local](CODEX.md). No es una ficha del directorio público de OpenAI.
+Usa el [ZIP de la release en Codex dentro de ChatGPT Desktop en macOS](CODEX.md#instalar-en-chatgpt-desktop-en-macos) o sigue la [guía de Codex CLI](CODEX.md). Ninguna ruta usa el directorio público de OpenAI.
 
 ## ChatGPT — sólo guía
 
-Consulta los [límites de hosts](AGENT-HOSTS.md#límite-de-hosts-locales). ChatGPT no es una instalación ni da acceso a tus archivos locales.
+Consulta los [límites de hosts](AGENT-HOSTS.md#límite-de-hosts-locales). ChatGPT fuera de Codex no es una ruta de instalación de este skill.
 
 ## Ruta de registry no soportada: ClawHub
 

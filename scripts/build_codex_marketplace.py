@@ -131,6 +131,7 @@ def build(output: Path) -> Path:
 
         marketplace = {
             "name": MARKETPLACE_NAME,
+            "interface": {"displayName": "Career Copilot Local"},
             "plugins": [
                 {
                     "name": PLUGIN_NAME,

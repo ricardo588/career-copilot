@@ -33,6 +33,7 @@ class CodexMarketplaceBuilderTests(unittest.TestCase):
             manifest = json.loads((output / "plugins/career-copilot/plugin.json").read_text(encoding="utf-8"))
             provenance = json.loads((output / "SOURCE.json").read_text(encoding="utf-8"))
             self.assertEqual("career-copilot-local", marketplace["name"])
+            self.assertEqual("Career Copilot Local", marketplace["interface"]["displayName"])
             self.assertEqual("career-copilot", marketplace["plugins"][0]["name"])
             self.assertEqual("local", marketplace["plugins"][0]["source"]["source"])
             self.assertEqual("./plugins/career-copilot", marketplace["plugins"][0]["source"]["path"])

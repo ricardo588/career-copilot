@@ -16,7 +16,7 @@ You find a job you’d love. You know you’ve done work that fits, but your str
 
 **Try it on a role you actually want.** Bring a job posting, or use the Radar to find one to review. Then ask: What makes me a fit? What do I still need to find out? What’s my next move?
 
-*The Job Radar is on `main` and isn’t included in `v0.23.0`.*
+*The Job Radar requires `v0.24.0` or newer. [Back up your tracker before its first Radar write](docs/ROADMAP-0.24.0.md#upgrading-and-going-back).*
 
 <a name="capabilities"></a>
 <a name="documentation"></a>
@@ -27,7 +27,7 @@ You find a job you’d love. You know you’ve done work that fits, but your str
 ## Start here
 
 - **[Follow the step-by-step user guide](docs/USER-GUIDE.md)** — build or update your CV, prepare your first STAR story, and work through a real opportunity. New to AI assistants? Start here. Already have an interview or job posting? The guide includes a shortcut.
-- **[Choose and install a host](docs/INSTALL.md)** — use one documented route for Hermes Agent, Claude Code, OpenClaw, or Codex. ChatGPT is guidance-only.
+- **[Choose and install a host](docs/INSTALL.md)** — use Hermes Agent, Claude Code, OpenClaw, or [Codex in ChatGPT Desktop on macOS](docs/CODEX.md#install-in-chatgpt-desktop-on-macos). ChatGPT outside Codex remains guidance-only.
 
 <a name="privacy-model"></a>
 
