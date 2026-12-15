@@ -26,6 +26,7 @@ Empieza con un CV que puedas defender y una historia de tu propia experiencia. �
 
 - **[Sigue la guía paso a paso](docs/es/USER-GUIDE.md)** — crea o actualiza tu CV, prepara tu primera historia STAR y trabaja con una oportunidad real. Si nunca has usado un asistente de IA, empieza aquí. Si ya tienes una entrevista o vacante, la guía incluye un atajo.
 - **[Elige e instala un host](docs/es/INSTALL.md)** — usa Hermes Agent, Claude Code, OpenClaw o [Codex dentro de ChatGPT Desktop en macOS](docs/es/CODEX.md#instalar-en-chatgpt-desktop-en-macos). ChatGPT fuera de Codex sigue siendo sólo una guía conversacional.
+- **[Solicita una mejora](https://github.com/ricardo588/career-copilot/issues/new?template=feature-request.yml)** — propón una mejora en español o inglés. Usa un ejemplo ficticio o anonimizado; los issues son públicos.
 
 <a name="modelo-de-privacidad"></a>
 

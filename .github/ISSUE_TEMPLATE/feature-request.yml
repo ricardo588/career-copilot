@@ -1,0 +1,34 @@
+name: Request a feature / Solicitar una mejora
+description: Suggest an improvement to Career Copilot. / Propón una mejora para Career Copilot.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Spanish. [Search existing issues](https://github.com/ricardo588/career-copilot/issues?q=is%3Aissue) first; if one matches, add your use case there instead.
+        **This issue will be public.** Use a fictional or anonymized example. Do not include CVs, recruiter emails, tracker screenshots or exports, credentials, or private links. Submitting a request does not commit the project to implementing it.
+
+        Puedes escribir en español o inglés. Primero [busca si ya existe una solicitud](https://github.com/ricardo588/career-copilot/issues?q=is%3Aissue); si coincide, agrega tu caso ahí.
+        **Este issue será público.** Usa un ejemplo ficticio o anonimizado. No incluyas CV, correos de reclutadores, capturas ni exportaciones del tracker, credenciales o enlaces privados. Enviar una solicitud no implica que se vaya a implementar.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do? / ¿Qué intentabas hacer?
+      description: What got in your way? / ¿Qué te lo impidió?
+      placeholder: I wanted to review several new opportunities, but had to compare them one by one. / Quería revisar varias vacantes nuevas, pero tuve que compararlas una por una.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-outcome
+    attributes:
+      label: What should Career Copilot do? / ¿Qué debería poder hacer Career Copilot?
+      description: Describe the result that would help, not necessarily how to build it. / Describe el resultado que te serviría, no necesariamente cómo implementarlo.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Optional context / Contexto opcional
+      description: If useful, mention your host, Career Copilot version, how often this happens, or your current workaround. / Si ayuda, indica tu asistente, versión de Career Copilot, con qué frecuencia te pasa o cómo lo resuelves hoy.
+    validations:
+      required: false

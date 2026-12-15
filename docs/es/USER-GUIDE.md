@@ -1,6 +1,6 @@
 # Career Copilot — Guía paso a paso
 
-[English version](../USER-GUIDE.md)
+[English version](../USER-GUIDE.md) · [Solicita una mejora](#solicita-una-mejora)
 
 ## Empieza con tu propia historia profesional
 
@@ -545,3 +545,9 @@ Esta opción puede servir si ya trabajas con una hoja como fuente de verdad, nec
 **Para dejar de usarlo.** Deja de usar los comandos contra esa hoja y elige dónde seguirás registrando tus oportunidades. No borres la hoja ni revoques una credencial compartida sin revisar qué otros usos dependen de ella.
 
 **Resultado esperado.** Si la conectas, la hoja se usa como un registro explícito y verificable; si no, no bloquea una búsqueda ordenada.
+
+## Solicita una mejora
+
+1. [Busca en los issues de GitHub](https://github.com/ricardo588/career-copilot/issues?q=is%3Aissue). Si ya hay una solicitud parecida, agrega tu caso ahí en vez de abrir un duplicado.
+2. [Abre el formulario de mejoras](https://github.com/ricardo588/career-copilot/issues/new?template=feature-request.yml) con tu cuenta de GitHub. En español o inglés, explica qué intentabas hacer, qué te lo impidió y qué te ayudaría. El asistente que usas y la versión son opcionales.
+3. Revisa el texto y envíalo tú. **Los issues son públicos:** usa un ejemplo ficticio o anonimizado, no tu CV, correos de reclutadores, datos del tracker, credenciales ni enlaces privados. Career Copilot puede ayudarte a redactar el texto, pero no lo publica por ti. Enviar la solicitud no implica que se vaya a implementar.
