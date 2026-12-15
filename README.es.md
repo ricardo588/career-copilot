@@ -14,7 +14,7 @@ Empieza con un CV que puedas defender y una historia de tu propia experiencia. �
 
 **Pruébalo con un puesto que sí te interese.** Trae una vacante o usa el Radar para encontrar una que quieras revisar. Luego pregúntate: ¿qué experiencia me respalda?, ¿qué me falta averiguar?, ¿cuál es mi siguiente paso?
 
-*El Radar de empleo está en `main` y no se incluye en `v0.23.0`.*
+*El Radar de empleo requiere `v0.24.0` o posterior. [Respalda tu tracker antes del primer guardado del Radar](docs/es/ROADMAP-0.24.0.md#actualizar-y-volver-a-la-versión-anterior).*
 
 <a name="capacidades"></a>
 <a name="cómo-ayuda-career-copilot-en-tu-búsqueda-de-empleo"></a>
@@ -25,7 +25,7 @@ Empieza con un CV que puedas defender y una historia de tu propia experiencia. �
 ## Empieza aquí
 
 - **[Sigue la guía paso a paso](docs/es/USER-GUIDE.md)** — crea o actualiza tu CV, prepara tu primera historia STAR y trabaja con una oportunidad real. Si nunca has usado un asistente de IA, empieza aquí. Si ya tienes una entrevista o vacante, la guía incluye un atajo.
-- **[Elige e instala un host](docs/es/INSTALL.md)** — usa una sola ruta documentada para Hermes Agent, Claude Code, OpenClaw o Codex. ChatGPT es sólo una guía conversacional.
+- **[Elige e instala un host](docs/es/INSTALL.md)** — usa Hermes Agent, Claude Code, OpenClaw o [Codex dentro de ChatGPT Desktop en macOS](docs/es/CODEX.md#instalar-en-chatgpt-desktop-en-macos). ChatGPT fuera de Codex sigue siendo sólo una guía conversacional.
 
 <a name="modelo-de-privacidad"></a>
 
