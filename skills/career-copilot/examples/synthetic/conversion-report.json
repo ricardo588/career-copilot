@@ -1,0 +1,266 @@
+{
+  "ledger": {
+    "schema_version": 1,
+    "events": [
+      {
+        "id": "app-01",
+        "opportunity_id": "job-demo-01",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-01",
+        "confirmed_on": "2026-10-01",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-02",
+        "opportunity_id": "job-demo-02",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-02",
+        "confirmed_on": "2026-10-02",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-03",
+        "opportunity_id": "job-demo-03",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-03",
+        "confirmed_on": "2026-10-03",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-04",
+        "opportunity_id": "job-demo-04",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-04",
+        "confirmed_on": "2026-10-04",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-05",
+        "opportunity_id": "job-demo-05",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-05",
+        "confirmed_on": "2026-10-05",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-06",
+        "opportunity_id": "job-demo-06",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-06",
+        "confirmed_on": "2026-10-06",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-07",
+        "opportunity_id": "job-demo-07",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-07",
+        "confirmed_on": "2026-10-07",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-08",
+        "opportunity_id": "job-demo-08",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-08",
+        "confirmed_on": "2026-10-08",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-09",
+        "opportunity_id": "job-demo-09",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-09",
+        "confirmed_on": "2026-10-09",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "app-10",
+        "opportunity_id": "job-demo-10",
+        "milestone": "application_submitted",
+        "occurred_on": "2026-10-10",
+        "confirmed_on": "2026-10-10",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "int-01",
+        "opportunity_id": "job-demo-01",
+        "milestone": "interview_held",
+        "occurred_on": "2026-10-01",
+        "confirmed_on": "2026-10-01",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "int-02",
+        "opportunity_id": "job-demo-02",
+        "milestone": "interview_held",
+        "occurred_on": "2026-11-01",
+        "confirmed_on": "2026-11-01",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "int-02-repeat",
+        "opportunity_id": "job-demo-02",
+        "milestone": "interview_held",
+        "occurred_on": "2026-11-05",
+        "confirmed_on": "2026-11-05",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "int-03",
+        "opportunity_id": "job-demo-03",
+        "milestone": "interview_held",
+        "occurred_on": "2026-10-07",
+        "confirmed_on": "2026-10-07",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "offer-03",
+        "opportunity_id": "job-demo-03",
+        "milestone": "offer_received",
+        "occurred_on": "2026-10-09",
+        "confirmed_on": "2026-10-09",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      },
+      {
+        "id": "offer-02-day31",
+        "opportunity_id": "job-demo-02",
+        "milestone": "offer_received",
+        "occurred_on": "2026-12-02",
+        "confirmed_on": "2026-12-02",
+        "evidence": {
+          "kind": "manual_confirmation",
+          "reference": "Synthetic example only"
+        }
+      }
+    ]
+  },
+  "review": {
+    "coverage": {
+      "start": "2026-10-01",
+      "end": "2026-10-10",
+      "cutoff": "2026-12-15",
+      "confirmed_on": "2026-12-15",
+      "complete": true
+    },
+    "negatives": [
+      {
+        "opportunity_id": "job-demo-04",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-04",
+        "window_end": "2026-11-03",
+        "confirmed_on": "2026-11-03",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-05",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-05",
+        "window_end": "2026-11-04",
+        "confirmed_on": "2026-11-04",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-06",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-06",
+        "window_end": "2026-11-05",
+        "confirmed_on": "2026-11-05",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-07",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-07",
+        "window_end": "2026-11-06",
+        "confirmed_on": "2026-11-06",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-08",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-08",
+        "window_end": "2026-11-07",
+        "confirmed_on": "2026-11-07",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-09",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-09",
+        "window_end": "2026-11-08",
+        "confirmed_on": "2026-11-08",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-10",
+        "transition": "application_to_interview",
+        "origin_on": "2026-10-10",
+        "window_end": "2026-11-09",
+        "confirmed_on": "2026-11-09",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-01",
+        "transition": "interview_to_offer",
+        "origin_on": "2026-10-01",
+        "window_end": "2026-10-31",
+        "confirmed_on": "2026-10-31",
+        "outcome": "confirmed_no_event"
+      },
+      {
+        "opportunity_id": "job-demo-02",
+        "transition": "interview_to_offer",
+        "origin_on": "2026-11-01",
+        "window_end": "2026-12-01",
+        "confirmed_on": "2026-12-01",
+        "outcome": "confirmed_no_event"
+      }
+    ]
+  }
+}

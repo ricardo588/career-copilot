@@ -131,21 +131,24 @@ def reject_constant(_token):
     raise InvalidInput('JSON')
 
 
+def read_input(stream):
+    raw = stream.read(MAX_BYTES + 1)
+    require(len(raw) <= MAX_BYTES, 'input size')
+    try:
+        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
+                          parse_constant=reject_constant)
+    except InvalidInput:
+        raise
+    except (ValueError, RecursionError):
+        raise InvalidInput('JSON') from None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lang', choices=('en', 'es'), default='en')
     args = parser.parse_args()
     try:
-        raw = sys.stdin.buffer.read(MAX_BYTES + 1)
-        require(len(raw) <= MAX_BYTES, 'input size')
-        try:
-            ledger = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
-                                parse_constant=reject_constant)
-        except InvalidInput:
-            raise
-        except (ValueError, RecursionError):
-            raise InvalidInput('JSON') from None
-        result = review(ledger, args.lang)
+        result = review(read_input(sys.stdin.buffer), args.lang)
     except InvalidInput as error:
         prefix = 'Entrada inválida' if args.lang == 'es' else 'Invalid input'
         print(f'{prefix}: {error}.', file=sys.stderr)

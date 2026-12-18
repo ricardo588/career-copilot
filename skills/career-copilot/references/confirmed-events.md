@@ -16,6 +16,8 @@ python3 scripts/confirmed_events.py --lang es < examples/synthetic/confirmed-eve
 
 ## Read the output / Lee el resultado
 
+This command does not calculate rates. For an optional, separate local report with explicit cohort dates and reviewed coverage, see [Conversion report](conversion-report.md). / Este comando no calcula tasas. Para un reporte local separado y opcional, con fechas de cohorte y cobertura revisada, consulta [Reporte de conversiones](conversion-report.md).
+
 For your own private input, replace the path with your file. / Para tu propia entrada privada, reemplaza la ruta por la de tu archivo:
 
 ```bash
