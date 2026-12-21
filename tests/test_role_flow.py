@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,10 +11,33 @@ from unittest.mock import Mock, patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'skills/career-copilot/scripts'
 sys.path.insert(0, str(SCRIPTS))
-from role_flow import run
+from role_flow import apple_proposer, run
 
 CV = ('Coordiné dependencias y bloqueos de tres equipos.', 'Coordiné talleres y escribí las guías de capacitación.')
 PROPOSAL = [{'evidence': 'E1', 'role': 'programs'}, {'evidence': 'E2', 'role': 'change'}]
+
+
+class AppleProposerTest(unittest.TestCase):
+    def test_on_device_subprocess_does_not_inherit_parent_environment(self):
+        evidence = dict(zip(('E1', 'E2'), CV))
+        result = subprocess.CompletedProcess([], 0, stdout=json.dumps(PROPOSAL).encode('utf-8'))
+        with (
+            patch.dict(os.environ, {'CAREER_COPILOT_TEST_PARENT_ONLY': 'synthetic-canary'}),
+            patch('role_flow.sys.platform', 'darwin'),
+            patch('role_flow.Path.is_file', return_value=True),
+            patch('role_flow.subprocess.run', return_value=result) as invoke,
+        ):
+            self.assertEqual(apple_proposer(evidence, 'es'), PROPOSAL)
+            self.assertEqual(os.environ['CAREER_COPILOT_TEST_PARENT_ONLY'], 'synthetic-canary')
+
+        self.assertEqual(invoke.call_count, 1)
+        args, options = invoke.call_args
+        self.assertEqual(args[0][:-1], ['/usr/bin/fm', 'respond', '--model', 'system', '--no-stream',
+                                       '--greedy', '--instructions'])
+        self.assertEqual(options.get('env'), {})
+        payload = json.loads(options['input'])
+        self.assertEqual(payload['authorized_evidence'], evidence)
+        self.assertEqual(payload['language'], 'es')
 
 
 class RoleFlowTest(unittest.TestCase):

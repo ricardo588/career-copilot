@@ -52,8 +52,10 @@ def apple_proposer(evidence, lang):
                    'No prose or extra fields.')
     if sys.platform != 'darwin' or not Path('/usr/bin/fm').is_file():
         raise ValueError('on-device model unavailable')
+    # The absolute executable needs no inherited environment (not even PATH).
     called = subprocess.run(['/usr/bin/fm', 'respond', '--model', 'system', '--no-stream', '--greedy',
-                             '--instructions', instruction], input=prompt.encode('utf-8'), capture_output=True, timeout=45)
+                             '--instructions', instruction], input=prompt.encode('utf-8'), env={},
+                            capture_output=True, timeout=45)
     if called.returncode != 0:
         raise ValueError('on-device model unavailable')
     data = called.stdout.strip()
