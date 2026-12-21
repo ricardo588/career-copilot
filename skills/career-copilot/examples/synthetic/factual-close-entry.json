@@ -1,0 +1,11 @@
+{
+  "opportunity_id": "opp-88",
+  "milestone": "offer_received",
+  "date": "2025-12-15",
+  "confirmed_on": "2025-12-15",
+  "evidence": {
+    "kind": "manual_confirmation",
+    "reference": "synthetic-confirmation-1"
+  },
+  "supersedes": null
+}

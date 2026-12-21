@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.24.0
+version: 0.25.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -25,6 +25,8 @@ Use this skill to run a structured job search from each user's private candidate
 - Use optional Google Sheets, Gmail or Obsidian adapters.
 
 ## Startup
+
+For the [offline job inbox pilot](references/gmail-inbox-pilot.md), use only synthetic messages and a disposable private tracker. Do not open Gmail, follow links, mark messages read, send replies or pass real message bodies into chat. Show proposed tracker changes and candidate actions separately; only apply the exact reviewed plan when the user explicitly approves it. For [factual search closure](references/factual-close.md), record only specifically confirmed milestones for the named opportunity, never infer acceptance or actual start, and never close other opportunities.
 
 For a blank CV template only, share [English](templates/base-cv.en.md) or [Español](templates/base-cv.es.md) before workspace setup. No private path, personal facts, integration, or previous CV is required. If links to the installed skill cannot be opened in the host, show the unfilled template as copyable Markdown. Do not populate or write it unless the user requests that separately.
 

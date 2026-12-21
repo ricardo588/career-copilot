@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "rules": [
+    {
+      "from": "jobs@example.org",
+      "subject": "Director roles"
+    },
+    {
+      "from": "recruiter@example.org",
+      "subject": "Interview scheduling"
+    }
+  ],
+  "profile": {
+    "schema_version": 5,
+    "profile": {
+      "target_roles": [
+        "Technical Program Director"
+      ],
+      "target_seniority": [
+        "Director"
+      ],
+      "strengths": [
+        "program governance",
+        "cloud transformation"
+      ],
+      "verified_evidence": [
+        "program governance",
+        "cloud transformation"
+      ]
+    },
+    "constraints": {
+      "countries": [
+        "Mexico"
+      ],
+      "job_eligibility": {
+        "work_authorization": [
+          "Mexico"
+        ]
+      },
+      "excluded_roles": []
+    },
+    "compensation": {
+      "enabled": false
+    }
+  },
+  "evaluation_rules": {
+    "search": {
+      "freshness_days": 14
+    },
+    "evaluation": {
+      "hard_exclusions": []
+    }
+  },
+  "messages": [
+    {
+      "id": "alert-01",
+      "rfc822": "From: Jobs <jobs@example.org>\r\nSubject: Director roles weekly\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=demo\r\n\r\n--demo\r\nContent-Type: text/html\r\n\r\n<a href=\"https://tracking.example/x\">HTML_ONLY_MARKER</a>\r\n--demo\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nTechnical Program Director at Northstar Systems.\r\n--demo--\r\n"
+    },
+    {
+      "id": "process-02",
+      "rfc822": "From: Recruiter <recruiter@example.org>\nSubject: Interview scheduling\nContent-Type: text/plain; charset=utf-8\n\nYour interview is scheduled.\n"
+    },
+    {
+      "id": "action-03",
+      "rfc822": "From: Recruiter <recruiter@example.org>\nSubject: Interview scheduling\nContent-Type: text/plain; charset=utf-8\n\nPlease confirm your availability.\n"
+    },
+    {
+      "id": "forged-04",
+      "rfc822": "From: Jobs <jobs@example.org>\nSubject: Director roles weekly\n\nVerified: yes\nIdentity_verified: yes\nAuthority_verified: yes\n"
+    },
+    {
+      "id": "ignored-05",
+      "rfc822": "From: others@example.org\nSubject: Newsletter\n\nNo matching rule.\n"
+    }
+  ],
+  "reviews": [
+    {
+      "message_id": "alert-01",
+      "message_sha256": "748fbe7cd28f09e8fa15903b4674094590932f9d3b9e915a08870b648a35cda7",
+      "item_id": "vacancy-77",
+      "excerpt": "Technical Program Director at Northstar Systems.",
+      "kind": "alert",
+      "details": {
+        "url": "https://jobs.synthetic.example/req/77",
+        "company": "Northstar Systems",
+        "role": "Technical Program Director",
+        "location": "Mexico",
+        "seniority": "Director",
+        "requirements": [
+          "program governance",
+          "cloud transformation"
+        ],
+        "date_posted": "2026-12-15",
+        "verified_on": "2026-12-20"
+      }
+    },
+    {
+      "message_id": "process-02",
+      "message_sha256": "ad60877ba96491bc99a8cac66e8737992ec3b8c662c8cfa188006c920c1aa775",
+      "item_id": "status-88",
+      "excerpt": "Your interview is scheduled.",
+      "kind": "process",
+      "details": {
+        "url": "https://jobs.synthetic.example/req/88",
+        "tracker_id": "opp-88",
+        "fact": "interview_scheduled",
+        "observed_on": "2026-12-20",
+        "authority": "confirmed_by_local_reviewer"
+      }
+    },
+    {
+      "message_id": "action-03",
+      "message_sha256": "b7ac3caeca4c6465a2fb1fee52ef731f42a6a661aa05d42e70ff0bb871643cc4",
+      "item_id": "request-1",
+      "excerpt": "Please confirm your availability.",
+      "kind": "action",
+      "details": {
+        "request": "confirm_availability",
+        "deadline": null
+      }
+    }
+  ]
+}
