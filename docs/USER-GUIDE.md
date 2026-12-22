@@ -36,11 +36,11 @@ Once you have a private workspace and have opened a Career Copilot session, past
 
 > Help me start or resume Career Copilot onboarding. Ask one short question at a time. First ask whether I have a CV and want to use it. Before reading a file, explain where its text may be processed. If I don't have a CV or don't want to use my old one, help me draft a new base CV from facts I choose to share. Keep confirmed facts separate from suggestions and leave unknowns open. Ask me to review the CV before evaluating jobs. Keep `draft_only` and leave integrations off.
 
-This prompt is a conversation starter, not an installation command. Use your host's setup or the [Hermes guide](HERMES.md) to start or resume its stored onboarding state.
+This prompt is a conversation starter, not an installation command. Use your host's setup or the [Hermes guide](HERMES.md) to start or resume its stored onboarding state. For a route without chat, follow the [terminal CV walkthrough](../skills/career-copilot/references/cv-first-onboarding.md#terminal-walkthrough). Use `python3.11` or substitute your verified Python 3.11+ interpreter in the commands below.
 
 > Run the Career Copilot readiness checklist on my private workspace, without changing anything. Show what is ready, missing, unverified or not applicable, and give me one next step. Do not enable or contact any integration.
 
-With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
+With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
 
 If the chat stops or says it saved something you haven't verified, resume using the same workspace and check the actual saved state before repeating the request. For Hermes, see [resume and check your next step](HERMES.md#resume-and-check-your-next-step). The checklist uses the saved data, not the chat's summary.
 
@@ -64,12 +64,12 @@ The template uses one column: **contact → name → experience → leadership a
 **Optional: export a reviewed Markdown base CV to a new, editable DOCX.** This is separate from onboarding and is available in `v0.23.0` or newer. From the skill directory, with `WORKSPACE` set to your existing private directory outside Git:
 
 ```sh
-python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
+python3.11 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
 ```
 
 This only previews the operation. Use your own file names, review the source and destination, then run the same command with `--write` and type `EXPORT` if you want to create that exact copy. It will not overwrite the source or an existing file, send the DOCX, or touch the tracker. It does not convert PDFs or check the truth of your CV. See the [local export reference](../skills/career-copilot/references/base-cv-docx-export.md) for supported formatting and how to check the result.
 
-With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
+With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
 
 Confirm your target roles, level, strengths, professional evidence, at least one eligible country or location, and how the private tracker may be updated. Compensation, target companies, and integrations are optional. In the same workspace, you can resume a saved checkpoint. You're ready for this guide's personalized steps when your CV is reviewed, required questions are complete, and the profile and rules are saved. Finalizing onboarding does not modify the tracker.
 

@@ -1,5 +1,7 @@
 # CV-first onboarding
 
+[Terminal walkthrough](#terminal-walkthrough) · [Pasos en español](#pasos-en-español)
+
 ## Intent
 
 Ask whether the candidate already has a CV before asking for goals and evidence. When a CV exists, extract supported onboarding information locally, present it as a proposal, and apply it only after the user confirms or corrects it.
@@ -72,19 +74,25 @@ Prefer a temporary JSON file with private permissions rather than embedding cand
 ```
 
 ```bash
-python3 scripts/onboarding.py \
-  --workspace <WORKSPACE> cv-propose --json-file <PRIVATE_PROPOSAL_JSON>
+python3.11 -B scripts/onboarding.py \
+  --workspace "$WORKSPACE" cv-propose --json-file "$PRIVATE_PROPOSAL_JSON"
 ```
 
 The source path must match `documents.primary_cv`. Unsupported fields—including compensation, permissions and external-action settings—are rejected.
 
 ## Confirm, correct or reject
 
-After the user explicitly confirms the summary:
+After the user explicitly confirms the exact summary and no corrections are needed:
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" cv-confirm
+```
+
+If the user explicitly corrects or rejects specific proposed values, use the matching overrides or rejected fields, as in this fictional example:
 
 ```bash
-python3 scripts/onboarding.py \
-  --workspace <WORKSPACE> cv-confirm \
+python3.11 -B scripts/onboarding.py \
+  --workspace "$WORKSPACE" cv-confirm \
   --overrides-json '{"profile.target_roles":["Transformation Director"]}' \
   --reject-fields-json '["profile.target_industries"]'
 ```
@@ -100,8 +108,8 @@ Changing `documents.primary_cv` clears fields still attributed to the previous C
 If local extraction cannot be completed:
 
 ```bash
-python3 scripts/onboarding.py \
-  --workspace <WORKSPACE> cv-skip --reason "local text extraction unavailable"
+python3.11 -B scripts/onboarding.py \
+  --workspace "$WORKSPACE" cv-skip --reason "local text extraction unavailable"
 ```
 
 ## Privacy rules
@@ -112,3 +120,66 @@ python3 scripts/onboarding.py \
 - Do not retain full extracted CV text in the checkpoint. Store only the proposed values, `direct`/`inferred` basis and source-section labels needed for confirmation.
 - The configured host model provider may process extracted CV text; do not claim the entire inference path is local unless it uses a verified local model.
 - Never extract or request passwords, tokens, government IDs, financial identifiers or other secrets.
+
+## Terminal walkthrough
+
+Use this route if you want to check the saved state without sending a CV through chat. Open the installed `skills/career-copilot` folder, set `WORKSPACE` to your existing private directory outside Git and the installation, and use `python3.11` or the interpreter you verified runs Python 3.11 or later. These steps don't need an account or model. The commands below that start or answer onboarding save a local checkpoint; the readiness check does not write.
+
+1. [Start or resume](#start-or-resume) and look at `next_question`. Use the same workspace after closing the session; don't reset it to continue.
+2. **No CV, or you won't use the original:** [continue without importing](#continue-without-importing). Don't provide the old path. Answer the remaining questions manually if you want, or stop with a [blank editable template](#start-with-a-blank-base-cv). No CV file is created automatically. If you don't want to provide any facts, don't ask for personalized advice. Manual onboarding can finish without a CV; this guide still asks you to review a base CV before seeking tailored recommendations.
+3. **Existing CV you choose to use:** after accepting the file-reading and model boundary above, set `CV_FILE` to the absolute path of the local file outside Git and the installation. [Register it](#register-an-existing-file). The checkpoint stores the path; registration does not extract or review it. If you can't read it locally, run [the fallback under Confirm, correct or reject](#confirm-correct-or-reject) rather than uploading it to a separate extraction service. To try another file later, register its new path and review any replaced proposals.
+4. **Only if you want to import facts:** inspect the file yourself or authorize the host to read it. Create the JSON shown in [Stage proposals](#stage-proposals) with `source_file` set to the exact registered path. Put it in a private `0600` file and set `PRIVATE_PROPOSAL_JSON` to its absolute path. Include only supported, evidenced values and mark inferences as `inferred`. After staging, look for `cv_import.status: pending_confirmation`; you can close the session and `start` again to recover the proposal. After reviewing those exact values, run the plain `cv-confirm` example under [Confirm, correct or reject](#confirm-correct-or-reject), or specify only the changes you agreed. If the file changed, re-read and restage before confirming. Confirmation applies these values to onboarding; it does not review, edit, or export the CV itself.
+5. Complete the remaining onboarding fields and save the profile and rules ([Finish onboarding](#finish-onboarding)). Then [check readiness](#check-readiness) **after** opening the current CV and reviewing its content. Add the review flag only for that check. In `items`, find `id: cv`: a registered file without that confirmation is `review: unverified`, while a registered file found by the checklist with it can report `review: confirmed_this_run`. A missing file isn't reviewed even with the flag. The checklist checks availability, not readability or facts. Use [the separate DOCX export](base-cv-docx-export.md) only if you want an editable copy of reviewed Markdown.
+
+## Pasos en español
+
+Usa esta ruta si quieres comprobar el estado guardado sin mandar un CV por chat. Abre la carpeta instalada `skills/career-copilot`, asigna a `WORKSPACE` la ruta de tu carpeta privada existente fuera de Git y de la instalación, y usa `python3.11` o un intérprete que hayas verificado que corre Python 3.11 o posterior. Estos pasos no necesitan cuenta ni modelo. Iniciar o contestar la configuración guarda un punto de control local; el checklist no escribe.
+
+1. [Inicia o retoma](#start-or-resume) y consulta `next_question` (siguiente pregunta). Usa la misma carpeta al retomar; no reinicies el estado para continuar.
+2. **No tienes CV o no quieres usar el anterior:** [continúa sin importar](#continue-without-importing). No proporciones la ruta del archivo anterior. Responde manualmente las preguntas restantes si quieres seguir, o detente con la [plantilla editable en español](../templates/base-cv.es.md). No se genera un CV de forma automática. Si tampoco deseas compartir hechos, detén la personalización. El programa permite terminar sin CV; esta guía pide que revises una base antes de solicitar recomendaciones personalizadas.
+3. **Ya tienes un CV y decides usarlo:** autoriza por separado su lectura. Que la extracción sea local no impide que un proveedor en la nube procese el texto si lo usas. Asigna a `CV_FILE` la ruta absoluta de tu archivo local fuera de Git y la instalación, y [regístralo](#register-an-existing-file). El punto de control guarda su ruta; eso no extrae ni revisa el contenido. Si no puede leerse localmente, usa el [comando alterno `cv-skip`](#confirm-correct-or-reject) y continúa manualmente en lugar de subir el original a otro servicio. Si después quieres usar otro archivo, registra su ruta y revisa las nuevas propuestas.
+4. **Sólo si quieres importar datos:** lee el documento o autoriza al host a leerlo. En el [ejemplo de propuesta](#stage-proposals), `source_file` debe ser la ruta exacta registrada. Guarda los valores en un JSON privado con permisos `0600` y asigna la ruta absoluta a `PRIVATE_PROPOSAL_JSON`. `direct` significa que consta en el CV; `inferred`, que requiere confirmación. Tras ejecutar la propuesta, `cv_import.status: pending_confirmation` significa que aún no se aplicó; puedes cerrar y usar `start` para recuperarla. Sólo después de revisar esos datos, ejecuta el ejemplo `cv-confirm` sin cambios en [Confirmar, corregir o rechazar](#confirm-correct-or-reject) o incluye sólo los cambios acordados. Si el archivo cambió, vuelve a leerlo y genera otra propuesta antes de confirmar. Confirmar aplica valores a la configuración inicial, no revisa, modifica ni exporta el CV.
+5. Completa las preguntas restantes y guarda el perfil y las reglas ([termina la configuración](#finish-onboarding)). Después [consulta el checklist](#check-readiness) **después** de abrir y revisar el CV registrado actual. Usa la bandera de revisión sólo para esa consulta. En `items` busca `id: cv`: el archivo registrado sin confirmación da `review: unverified`; con confirmación y archivo disponible puede dar `review: confirmed_this_run`. Un archivo ausente no queda revisado aunque pases la bandera. El checklist comprueba disponibilidad, no legibilidad ni veracidad. Usa la [exportación a DOCX por separado](base-cv-docx-export.md#español) si quieres una copia editable del Markdown revisado.
+
+### Start or resume
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" start
+```
+
+### Continue without importing
+
+Use this answer when the first question asks whether you have a CV you want to use, not as a reset of an existing import. / Usa esta respuesta cuando salga la primera pregunta, no para borrar una importación anterior.
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" answer --field documents.has_cv --json-value false
+```
+
+### Register an existing file
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" answer --field documents.has_cv --json-value true
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" answer --field documents.primary_cv --value "$CV_FILE"
+```
+
+### Finish onboarding
+
+Use the next question from `start`. Set `FIELD` to the exact `next_question.field` and `VALUE` to your answer as valid JSON, for example `FIELD=profile.target_roles` and `VALUE='["Program Director"]'` with fictional data. Use `answer` for the remaining questions and use `finalize` only when `missing` is empty. Expect `status: complete` and the private `profile.yaml` and `rules.yaml` to be saved.
+
+Sigue la pregunta indicada por `start`. Asigna a `FIELD` el identificador exacto de `next_question.field` y a `VALUE` tu respuesta en JSON válido; por ejemplo, `FIELD=profile.target_roles` y `VALUE='["Dirección de programas"]'` con datos ficticios. Corre `answer` para las preguntas restantes y `finalize` sólo si `missing` está vacío. Verifica `status: complete` y que se guardaron `profile.yaml` y `rules.yaml` en tu carpeta.
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" answer --field "$FIELD" --json-value "$VALUE"
+```
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" finalize
+```
+
+### Check readiness
+
+Set `LANGUAGE` to `en` or `es`. To confirm an actual review, add `--confirm-reviewed-cv` once; omit it for an ordinary check. / Asigna `LANGUAGE` a `en` o `es`. Para confirmar una revisión real, agrega `--confirm-reviewed-cv` sólo a esa consulta; omítela en un chequeo normal.
+
+```sh
+python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang "$LANGUAGE"
+```

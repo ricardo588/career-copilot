@@ -109,11 +109,11 @@ Después de crear tu carpeta privada y abrir una sesión que pueda usar Career C
 
 > Quiero iniciar o retomar mi onboarding de Career Copilot. Hazme una pregunta breve a la vez. Primero confirma si tengo un CV y si quiero usarlo. Antes de leer un archivo, explícame dónde podría procesarse su texto. Si no tengo CV o prefiero no usar el anterior, ayúdame a preparar un CV base con los hechos que yo decida aportar, sin pedir el archivo anterior. Distingue los hechos confirmados de lo que propongas; si algo falta, pregúntamelo o déjalo pendiente. Pídeme revisar el CV base antes de evaluar vacantes. Conserva `draft_only` y no actives integraciones.
 
-El mensaje es una instrucción conversacional para guiarte; no instala el skill ni cambia las reglas del programa. Para iniciar, consultar el estado o retomar un punto de control, usa la [guía de Hermes](HERMES.md) o los pasos comprobados de tu host.
+El mensaje es una instrucción conversacional para guiarte; no instala el skill ni cambia las reglas del programa. Para iniciar, consultar el estado o retomar un punto de control, usa la [guía de Hermes](HERMES.md) o los pasos comprobados de tu host. Si no quieres usar chat, sigue los [pasos de CV por terminal](../../skills/career-copilot/references/cv-first-onboarding.md#pasos-en-español). Usa `python3.11` o sustitúyelo por tu intérprete verificado de Python 3.11 o posterior en los comandos de abajo.
 
 > Ejecuta el checklist de preparación de Career Copilot en mi espacio privado, sin cambiar nada. Dime qué está listo, qué falta, qué no verificaste o qué no aplica, y dame un solo siguiente paso. No actives ni consultes integraciones.
 
-Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [checklist de solo lectura](../../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). Desde la carpeta del skill: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang es`. No requiere Obsidian ni cuentas conectadas. Registrar el CV y revisarlo son pasos distintos: confirma la revisión sólo si comprobaste el archivo actual.
+Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [checklist de solo lectura](../../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). Desde la carpeta del skill: `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang es`. No requiere Obsidian ni cuentas conectadas. Registrar el CV y revisarlo son pasos distintos: confirma la revisión sólo si comprobaste el archivo actual.
 
 Si el chat se interrumpe o dice que guardó algo que no has comprobado, retoma la misma carpeta privada y verifica el estado guardado antes de repetir la solicitud. Si usas Hermes, consulta [cómo retomar y comprobar qué sigue](HERMES.md#retoma-y-comprueba-qué-sigue). El checklist usa los datos guardados, no el resumen del chat.
 
@@ -134,12 +134,12 @@ Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. 
 **Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding y está disponible desde `v0.23.0`. Desde la carpeta del skill, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
 
 ```sh
-python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang es
+python3.11 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang es
 ```
 
-Esto sólo muestra una vista previa. Usa tus propios nombres de archivo, revisa el origen y el destino, y ejecuta el mismo comando con `--write` si quieres crear esa copia exacta. Cuando te lo pida la terminal, escribe `EXPORTAR`. No sobrescribe el original ni otro archivo, no envía el DOCX y no toca el tracker. No convierte PDF ni verifica los hechos de tu CV. Consulta la [referencia de exportación local](../../skills/career-copilot/references/base-cv-docx-export.md) para revisar los formatos admitidos y comprobar el resultado.
+Esto sólo muestra una vista previa. Usa tus propios nombres de archivo, revisa el origen y el destino, y ejecuta el mismo comando con `--write` si quieres crear esa copia exacta. Cuando te lo pida la terminal, escribe `EXPORTAR`. No sobrescribe el original ni otro archivo, no envía el DOCX y no toca el tracker. No convierte PDF ni verifica los hechos de tu CV. Consulta la [referencia de exportación local](../../skills/career-copilot/references/base-cv-docx-export.md#español) para revisar los formatos admitidos y comprobar el resultado.
 
-Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Desde la carpeta del skill: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang es`. Usa el nombre de tu propio archivo. El reporte distingue lo que pudo extraer, posibles problemas de formato y lo que no pudo verificar. No sube el archivo, no pide vacante ni matriz y no da puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
+Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Desde la carpeta del skill: `python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang es`. Usa el nombre de tu propio archivo. El reporte distingue lo que pudo extraer, posibles problemas de formato y lo que no pudo verificar. No sube el archivo, no pide vacante ni matriz y no da puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
 
 ### Elige según el estado de tu CV
 
