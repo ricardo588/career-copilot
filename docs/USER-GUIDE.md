@@ -42,6 +42,8 @@ This prompt is a conversation starter, not an installation command. Use your hos
 
 With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
 
+If the chat stops or says it saved something you haven't verified, resume using the same workspace and check the actual saved state before repeating the request. For Hermes, see [resume and check your next step](HERMES.md#resume-and-check-your-next-step). The checklist uses the saved data, not the chat's summary.
+
 ### What it can and can't do with a CV
 
 - **Draft and refine in conversation.** Ask for a clearer summary, less repetition, or better wording for a real achievement. Confirm dates, titles, scope, and results yourself. For a CV, the [story bank](../skills/career-copilot/references/story-bank-and-career-direction.md) selects only confirmed stories marked shareable.
@@ -123,6 +125,8 @@ STAR stands for **Situation, Task, Action, Result**. Start with something real. 
 
 Reviewing a proposal, confirming it, and [saving it to the bank](../skills/career-copilot/references/guided-story-capture.md) are separate steps.
 
+Use the checklist's **reusable** count to verify your first saved STAR. The bank can also contain facts imported from a reviewed profile; a fact without situation, task and action is not a reusable story. A STAR is recommended before active searching, not required for personalized recommendations based on your reviewed CV.
+
 ### 7.4 Prepare reusable materials
 
 > Using my reviewed CV and confirmed shareable stories, suggest a short professional summary and the strongest achievements for my general CV. Tell me what supports each change. Keep the original intact so I can decide what to copy into a new version.
@@ -163,6 +167,10 @@ The [optional CV review](../skills/career-copilot/references/requirement-matrix-
 
 > Help me decide whether to apply, ask for an introduction, or wait. If you recommend contact, prepare a draft and show what I should verify about the recipient, channel, and purpose. Don't send, apply, or mark anything as sent or submitted.
 
+**Optional local workflow: an introduction through someone you know (candidate; not in `v0.25.0`).** Start with a tracked opportunity and name someone you already know. Explain how you know them and why they may be able to introduce you; check their current connection to the company. You can [preview and record the request locally](../skills/career-copilot/references/ally-introductions.md). Review the draft and choose whether to approve the wording. Only you send it, if you decide to. An ally saying «I'll check» is not an introduction. Record the introduction only after the ally actually connects you, and a reply only after the person introduced responds. Reopen the same workspace to check the saved state. No suitable ally or no response? Continue directly; no automatic follow-up or tracker-stage change.
+
+> For this tracked opportunity, I already know <ally> and can explain the connection. Use only the current Human Path evidence I provide. Preview a private draft that asks for an introduction, not a referral. Do not send anything, share my CV, or save a record without asking me to approve it separately.
+
 ### 7.10 Prepare for the interview or meeting
 
 > I have <an interview or meeting> for <role>. Use the job description, the stage I confirm, and my approved stories. Choose one story to practice, ask one question at a time, and suggest questions I can ask. Label uncertain details about the meeting or interviewer.
@@ -178,6 +186,23 @@ Mark excerpts by number or copy them from your answer; press Enter to leave a cr
 ### 7.11 Debrief and learn
 
 > Help me review <the interview or meeting>. Separate confirmed facts, impressions, explicit commitments, and open questions. Suggest one lesson and, if useful, draft a follow-up. Don't change the tracker or send anything.
+
+**Optional v1 candidate: [save an interview evidence gap](../skills/career-copilot/references/debrief-star.md).** If a question you were asked lacked a defensible example, select that question and approve a private pending item. Resume it later, link an existing confirmed story, draft and separately confirm a new one, or close without a story. Saving the gap is not saving a story. Use the private terminal workflow; the tracker and CV stay unchanged.
+
+### 7.12 Review an offer before you decide
+
+Use the offer decision card when you have an offer and want to see what matters beyond base salary. Separate what the employer confirmed, what is still open, and what matters to you. A term you haven't verified isn't zero or a “no.” The card helps you review; it does not score or choose an offer.
+
+1. Keep one copy of your offer record in your private workspace. Note its source and date, then check the role scope, manager and team, learning and career path, work arrangement, employment conditions, pay and benefits, and risks. For example: “Two days in the office” can be confirmed while travel expectations are still open. “I need predictable travel” is your priority, not a term of the offer.
+2. If your copy includes the [offer decision card](../skills/career-copilot/references/offers-and-negotiation.md#read-only-offer-decision-card), try this from the skill directory. If `python3.11` isn't available, use `python3` only if `python3 --version` shows 3.11 or later. This uses a fictional record; for your own review, replace the example path with the path to the private JSON instead. This view is not in the `v0.25.0` download.
+
+   ```sh
+   python3.11 scripts/pipeline.py --offer-negotiation examples/synthetic/offer-decision.json --offer-decision en
+   ```
+
+3. Check that the card shows confirmed terms, unknowns, your priorities and any questions you listed. If the start date or who controls the budget would change your decision, write a specific question. Update the private record yourself once you verify the answer, then rerun the card. If the command rejects the file, check the path and JSON format or use the manual option below. The script reads only the file you specify and prints the card in your terminal: no account, model, saved card, tracker change or external action. Keep the output out of shared terminals and chats.
+
+**Without the command:** In a private note, write one line for each topic: “Confirmed or still open / my priority / what would change my decision / question to ask.” Use that note to decide what you want to clarify or discuss. Career Copilot doesn't send a question or accept, decline, or sign the offer for you.
 
 ## 8. Review before acting outside your workspace
 
@@ -196,6 +221,8 @@ Follow the instructions for your host when updating or removing it. Keep your pr
 You don't need an integration to finish the main workflow. Confirm that your host can run the local adapter. The [adapter reference](ADAPTERS.md) owns command syntax and approval steps. For Gmail and Sheets, use the [Google Workspace CLI setup](https://github.com/googleworkspace/cli#authentication); authorize it yourself, confirm the account, and choose the narrowest available permissions. `gws --help` confirms the CLI is available, not that it can read your account. Never paste tokens or OAuth codes. Don't switch out of `draft_only` just to test a read.
 
 ### 10.1 Gmail — optional
+
+**v1 candidate · inbox by rules:** use the [dedicated reader and local tracker workflow](../skills/career-copilot/references/gmail-inbox.md) from your private terminal. It checks the account and date window, reads headers first, and extracts only eligible text on request. Review individual alert cards or a confirmed interview status change offline. You can then approve selected changes to your local CSV; Gmail remains read-only.
 
 **Why use it:** find an interview or recruiter thread without retyping the context. **First check:** after you authenticate, search one known subject in a narrow date range. This initial search can identify matches without reading message bodies; no matches are not the same as an authorization error.
 

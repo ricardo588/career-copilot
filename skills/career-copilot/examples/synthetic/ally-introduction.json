@@ -1,0 +1,24 @@
+{
+  "opportunity_id": "opp-001",
+  "stage": "proposed",
+  "on": "2026-08-27",
+  "ally": "Synthetic Contact",
+  "relationship": "Former colleague, supplied by the fictional candidate.",
+  "bridge": "Works with the target team; willingness to introduce is unknown.",
+  "human_path": {
+    "retrieved_at": "2026-08-26",
+    "relationships": [
+      {
+        "name": "Synthetic Contact",
+        "relationship_role": "connector",
+        "current_company": "Acme Cloud Services",
+        "current_role": "Transformation Leader",
+        "confidence": "confirmed",
+        "freshness": "2026-08-26",
+        "source_url": "https://example.test/people/synthetic-contact",
+        "evidence": ["Current fictional company profile"],
+        "authorization": {"contact": false, "introduce": false, "referral": false}
+      }
+    ]
+  }
+}

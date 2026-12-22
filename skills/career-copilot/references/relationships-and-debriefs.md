@@ -81,6 +81,8 @@ Keep `observed_facts` separate from `candidate_interpretation`. Sentiment is ref
 
 `learning` can inform future private briefs. It is not evidence about an employer and must not retroactively alter prior interview records or tracker rows.
 
+The optional [debrief → pending STAR workflow](debrief-star.md) is separate from rendering a debrief. A candidate-selected `star_gaps` item is a question asked of the candidate that lacks evidence, not an unanswered question for the employer. Save it only after a separate preview approval. No story is added until an exact new story gets its own confirmation.
+
 Rejected and failed-interview outcomes may produce respectful closure drafts. Other outcomes may also contain an appropriate draft. All remain drafts until an exact external action is separately approved, executed and verified; this CLI performs no external action.
 
 ## Synthetic verification

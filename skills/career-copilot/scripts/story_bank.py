@@ -208,6 +208,19 @@ def story_bank_path(profile_path: Path) -> Path:
     return profile_path.expanduser().resolve().with_name("stories.jsonl")
 
 
+def migrate_empty_bank(path: Path, legacy_evidence: Iterable[str], *, create_empty: bool = False) -> list[dict[str, Any]]:
+    """Serialize legacy initialization with confirmed writes to the same bank."""
+    from pipeline import tracker_lock
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tracker_lock(path.parent):
+        was_empty = not path.exists() or path.stat().st_size == 0
+        stories = load_story_bank(path, legacy_evidence=legacy_evidence)
+        if was_empty and (stories or create_empty):
+            save_story_bank(path, stories)
+        return stories
+
+
 def _story_visible(story: dict[str, Any], mode: str) -> bool:
     confidentiality = str(story.get("confidentiality", "candidate_private")).casefold()
     if mode == "cv":
@@ -452,10 +465,8 @@ def main() -> int:
         vacancy = _load_document(Path(args.vacancy).expanduser().resolve()) if args.vacancy else {}
         bank_path = Path(args.stories).expanduser().resolve() if args.stories else story_bank_path(profile_path)
         legacy = profile.get("profile", {}).get("verified_evidence", [])
-        bank_was_empty = not bank_path.exists() or bank_path.stat().st_size == 0
-        stories = load_story_bank(bank_path, legacy_evidence=legacy if args.migrate_verified_evidence else None)
-        if args.migrate_verified_evidence and bank_was_empty:
-            save_story_bank(bank_path, stories)
+        stories = (migrate_empty_bank(bank_path, legacy, create_empty=True)
+                   if args.migrate_verified_evidence else load_story_bank(bank_path))
         result = serialize_story_views(
             stories,
             profile=profile,

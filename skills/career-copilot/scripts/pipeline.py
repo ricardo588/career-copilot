@@ -1641,6 +1641,10 @@ def interview_debrief(debrief: dict[str, Any]) -> str:
         lines.extend(f"- {item}" for item in unanswered)
     else:
         lines.append("- No unanswered questions were supplied.")
+    if "star_gaps" in debrief:
+        lines.extend(["", "## Candidate evidence gaps (STAR)",
+                      "- These are not evidence or confirmed stories. Rendering this debrief does not save a pending item."])
+        lines.extend(f"- {item}" for item in _as_text_list(debrief.get("star_gaps")))
     lines.extend([
         "",
         "## Debrief themes",
@@ -1740,8 +1744,20 @@ def main() -> int:
     parser.add_argument("--interview-debrief-md", help="write the interview debrief markdown to this path")
     parser.add_argument("--offer-negotiation", help="JSON/YAML file with a private offer negotiation artifact")
     parser.add_argument("--offer-negotiation-md", help="write the offer negotiation markdown to this path")
+    parser.add_argument("--offer-decision", choices=("en", "es"),
+                        help="show a read-only decision card from --offer-negotiation JSON in this language")
     args = parser.parse_args()
     try:
+        if args.offer_decision:
+            allowed = {"offer_decision", "offer_negotiation"}
+            if not args.offer_negotiation or any(value is not None for key, value in vars(args).items() if key not in allowed):
+                raise ValueError("--offer-decision requires --offer-negotiation JSON and does not accept other modes or output files")
+            # A preview must not create bytecode in the installed skill.
+            sys.dont_write_bytecode = True
+            from offer_decision import load_offer_record, render_offer_decision
+
+            print(render_offer_decision(load_offer_record(Path(args.offer_negotiation).expanduser()), args.offer_decision), end="")
+            return 0
         special_modes = [name for name, enabled in (("relationship-prep", args.relationship_prep), ("assessment-prep", args.assessment_prep), ("interview-debrief", args.interview_debrief), ("offer-negotiation", args.offer_negotiation)) if enabled]
         if args.relationship_prep_md and not args.relationship_prep:
             raise ValueError("--relationship-prep-md requires --relationship-prep")

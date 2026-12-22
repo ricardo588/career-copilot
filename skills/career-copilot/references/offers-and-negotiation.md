@@ -28,6 +28,20 @@ The record may also include a package comparison for:
 
 Each category should keep the offer value separate from the candidate priority or tradeoff note.
 
+## Read-only offer decision card
+
+From the skill directory, preview the same UTF-8 negotiation JSON (up to 256 KiB). The example is fictional; `es` translates the labels, not the text in the offer:
+
+```sh
+python3.11 scripts/pipeline.py --offer-negotiation examples/synthetic/offer-decision.json --offer-decision en
+```
+
+In the user's private copy, `record` keeps the source and date alongside currency, geography and employment type. Under `package`, the card reads `scope`, `manager`, `team`, `learning`, `trajectory`, `work_mode`, `location`, `flexibility`, `conditions`, `base`, `variable`, `equity`, `benefits` and `risk`. Each can be absent. Use `"offer": {"value": "two office days per week", "status": "confirmed"}` only after the person checks the term. If not confirmed, use `"status": "unknown"` inside `offer` or leave it out. An unlabelled value does not become a fact. Keep amounts with their currency, gross/net basis and period as text; the card does not calculate a total or value equity. A flat `value` with explicit sibling `status` is also accepted for a package entry.
+
+Add `candidate_priority` inside an entry to show what matters to the person next to the term. Use the optional top-level lists `candidate_priorities`, `decision_tradeoffs` and `questions` for overall preferences, explicit concessions and questions to verify. For example: “I could trade one remote day for a predictable travel schedule” is a trade-off, not an offer term. The previous `candidate_tradeoffs.offer`, package notes, market notes, negotiation drafts, and authorization metadata are not included in the card. `requested_action` must be absent or empty. Use the existing negotiation brief separately for local drafts, not for executing actions.
+
+Unknown terms stay visible. If a material term is missing, add a specific question to `questions`, verify it independently, update the private source yourself and rerun the same command. The command reads only the selected record and prints to the terminal; it does not save, fetch source links, consult a model, update the tracker, or send, accept, decline or sign anything.
+
 ## Market research
 
 Any market note must carry its own source URL and date.

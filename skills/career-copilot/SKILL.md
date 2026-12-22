@@ -26,6 +26,8 @@ Use this skill to run a structured job search from each user's private candidate
 
 ## Startup
 
+The [optional Gmail inbox candidate](references/gmail-inbox.md) reads Gmail using a separately authorized, owner-operated terminal flow. Do not reuse a signed-in assistant's credentials or feed private message text into chat. Local tracker application is an offline operation with an exact selected preview and separate human approval; it never writes to Gmail.
+
 For the [offline job inbox pilot](references/gmail-inbox-pilot.md), use only synthetic messages and a disposable private tracker. Do not open Gmail, follow links, mark messages read, send replies or pass real message bodies into chat. Show proposed tracker changes and candidate actions separately; only apply the exact reviewed plan when the user explicitly approves it. For [factual search closure](references/factual-close.md), record only specifically confirmed milestones for the named opportunity, never infer acceptance or actual start, and never close other opportunities.
 
 For a blank CV template only, share [English](templates/base-cv.en.md) or [Español](templates/base-cv.es.md) before workspace setup. No private path, personal facts, integration, or previous CV is required. If links to the installed skill cannot be opened in the host, show the unfilled template as copyable Markdown. Do not populate or write it unless the user requests that separately.
@@ -99,6 +101,7 @@ Without a selected path, use `python3 -B scripts/readiness.py --lang <en-or-es>`
 
 For relationship artifacts, selective weak-tie reconnection, informational-meeting preparation, assessment briefs and post-interview reflection, apply `references/relationships-and-debriefs.md` and `references/assessment-prep.md`. Keep role, influence, strength, current company/role, evidence/freshness and authorization independent. Probable and confirmed decision makers must never be collapsed.
 For private offer records and negotiation drafts, apply `references/offers-and-negotiation.md`. Preserve source/date/currency/geography/employment type, compare total package components against candidate priorities and keep market notes source- and date-attributed.
+For a decision card, use the same private record and the read-only terminal view in that reference. Keep confirmed terms, open questions and the person's priorities distinct. Do not request that they paste private offer terms into chat; offer a manual worksheet instead when they prefer not to use the local command. Never score, choose or act on the offer.
 
 For encrypted private-workspace backup, verification and non-destructive recovery, apply `references/encrypted-backups.md`. Use `age`, preserve key/passphrase boundaries and never upload or overwrite by default.
 10. For a weekly campaign review, read `references/weekly-campaign.md`. Keep drafts, approval, attempts, verified outcomes and learning distinct; do not force activity, mutate state or send messages.
@@ -246,12 +249,14 @@ See `references/demo.md` for pass criteria.
 - `references/adapters.md` — optional integration safety contract.
 - `references/demo.md` — synthetic end-to-end verification.
 - `references/human-path-and-interviewer-research.md` — sourced Human Path and interviewer intelligence.
+- `references/ally-introductions.md` — optional local OP-10 preview and history, only for a candidate-named ally and a tracked opportunity. Never send, attach a CV, request a referral, or infer that a proposal, approval or acknowledgment means an introduction actually happened.
 - `references/story-bank-and-career-direction.md` — private evidence stories, view reuse and optional career criteria.
 - `references/guided-story-capture.md` — guided STAR proposal and confirmation boundary.
 - `references/guided-interview-intake.md` — guided logistics intake before separate interviewer research.
 - `references/linkedin-human-path-import.md` — read-only connections-export discovery clues and evidence limits.
 - `references/assessment-prep.md` — private presentation, case and assessment prep.
 - `references/relationships-and-debriefs.md` — relationship roles/authorization, informational meetings, assessment briefs and read-only interview debriefs.
+- `references/debrief-star.md` — optional v1 candidate: review and save one candidate evidence gap, resume it privately, link a confirmed story or close; a new story needs its own exact confirmation. Never infer a pending item or story from debrief sentiment. Use a scoped private view in later preparation only by request.
 - `references/offers-and-negotiation.md` — private offer records, total-package comparison and negotiation drafts.
 
 ## Verification

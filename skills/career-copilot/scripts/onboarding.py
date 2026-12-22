@@ -18,7 +18,7 @@ from typing import Any
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from story_bank import load_story_bank, save_story_bank, story_bank_path
+from story_bank import migrate_empty_bank, story_bank_path
 from vacancy_acquisition import audit_catalog
 QUESTIONS = [
     {"phase": "documents", "field": "documents.has_cv", "prompt": "Do you already have a CV?", "required": True},
@@ -731,10 +731,7 @@ def finalize(workspace: Path, state: dict[str, Any]) -> dict[str, Any]:
 
     bank_path = story_bank_path(profile_path)
     legacy_evidence = answers.get("profile", {}).get("verified_evidence", [])
-    bank_was_empty = not bank_path.exists() or bank_path.stat().st_size == 0
-    stories = load_story_bank(bank_path, legacy_evidence=legacy_evidence)
-    if stories and bank_was_empty:
-        save_story_bank(bank_path, stories)
+    stories = migrate_empty_bank(bank_path, legacy_evidence)
 
     state["status"] = "complete"
     state["completed_at"] = utc_now()
