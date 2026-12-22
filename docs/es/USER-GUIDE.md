@@ -1,6 +1,6 @@
 # Career Copilot — Guía paso a paso
 
-[English version](../USER-GUIDE.md) · [Solicita una mejora](#solicita-una-mejora)
+[English version](../USER-GUIDE.md) · [Elige tu siguiente paso](WORKFLOWS.md) · [Solicita una mejora](#solicita-una-mejora)
 
 ## Empieza con tu propia historia profesional
 

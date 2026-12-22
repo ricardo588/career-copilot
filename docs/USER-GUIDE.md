@@ -1,6 +1,6 @@
 # Career Copilot — Step-by-step user guide
 
-[Versión en español](es/USER-GUIDE.md) · [Request a feature](#request-a-feature)
+[Versión en español](es/USER-GUIDE.md) · [Choose your next step](WORKFLOWS.md) · [Request a feature](#request-a-feature)
 
 A job catches your eye. You remember a project that fits, but your CV doesn't tell that story, and you can't quite recall the details you'd want for an interview. Career Copilot helps you put what you did into words you can stand behind. It doesn't decide for you or promise interviews or offers.
 

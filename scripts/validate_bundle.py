@@ -63,6 +63,8 @@ REQUIRED = [
     "skills/career-copilot/references/adapters.md",
     "skills/career-copilot/references/demo.md",
     "skills/career-copilot/references/offers-and-negotiation.md",
+    "docs/WORKFLOWS.md",
+    "docs/es/WORKFLOWS.md",
     "skills/career-copilot/references/ally-introductions.md",
     "skills/career-copilot/references/debrief-star.md",
     "skills/career-copilot/references/gmail-inbox.md",
