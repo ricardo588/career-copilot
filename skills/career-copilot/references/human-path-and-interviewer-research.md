@@ -6,6 +6,8 @@ For every viable vacancy, research whether the candidate has a credible human ro
 
 Research is read-only. Finding a person never authorizes following, connecting, messaging, emailing, reacting or requesting a referral.
 
+When the candidate supplies a real ally they already know, the optional [manual introduction workflow](ally-introductions.md) uses the supplied evidence without creating permission, contacting anyone or changing the vacancy tracker.
+
 ## Human Path workflow
 
 Run this after canonical vacancy verification and before final prioritization.

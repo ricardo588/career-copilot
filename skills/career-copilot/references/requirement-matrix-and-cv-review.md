@@ -42,12 +42,14 @@ The private report uses `0700/0600` permissions, keeps the original file untouch
 
 ## Standalone local format check
 
+Use `python3.11`, or substitute a verified Python 3.11+ command. / Usa `python3.11` o sustitúyelo por un comando verificado de Python 3.11 o posterior.
+
 Use this for a base CV or final export **without** a vacancy or matrix. Ask for permission to read the exact local file. From the skill directory:
 
 ```bash
-python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en
+python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en
 # En español, con reporte opcional en una ruta JSON nueva:
-python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.pdf --lang es --output formato-cv.json
+python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.pdf --lang es --output formato-cv.json
 ```
 
 - The workspace must already exist outside Git and the installed package. Provide `.txt`, `.md`, `.docx` or `.pdf` (up to 12 MiB) inside it. The optional `--output` must be a new `.json` path inside it, with an existing parent; it is created with private permissions. The command never changes the CV or overwrites an existing report. Without `--output`, it only prints the report.

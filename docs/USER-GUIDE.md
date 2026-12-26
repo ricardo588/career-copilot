@@ -1,6 +1,6 @@
 # Career Copilot — Step-by-step user guide
 
-[Versión en español](es/USER-GUIDE.md) · [Request a feature](#request-a-feature)
+[Versión en español](es/USER-GUIDE.md) · [Choose your next step](WORKFLOWS.md) · [Request a feature](#request-a-feature)
 
 A job catches your eye. You remember a project that fits, but your CV doesn't tell that story, and you can't quite recall the details you'd want for an interview. Career Copilot helps you put what you did into words you can stand behind. It doesn't decide for you or promise interviews or offers.
 
@@ -36,11 +36,15 @@ Once you have a private workspace and have opened a Career Copilot session, past
 
 > Help me start or resume Career Copilot onboarding. Ask one short question at a time. First ask whether I have a CV and want to use it. Before reading a file, explain where its text may be processed. If I don't have a CV or don't want to use my old one, help me draft a new base CV from facts I choose to share. Keep confirmed facts separate from suggestions and leave unknowns open. Ask me to review the CV before evaluating jobs. Keep `draft_only` and leave integrations off.
 
-This prompt is a conversation starter, not an installation command. Use your host's setup or the [Hermes guide](HERMES.md) to start or resume its stored onboarding state.
+This prompt is a conversation starter, not an installation command. Use your host's setup or the [Hermes guide](HERMES.md) to start or resume its stored onboarding state. For a route without chat, follow the [terminal CV walkthrough](../skills/career-copilot/references/cv-first-onboarding.md#terminal-walkthrough). Use `python3.11` or substitute your verified Python 3.11+ interpreter in the commands below.
 
 > Run the Career Copilot readiness checklist on my private workspace, without changing anything. Show what is ready, missing, unverified or not applicable, and give me one next step. Do not enable or contact any integration.
 
-With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
+With a local executable copy of the skill from `v0.20.0` or newer, use the [read-only checklist](../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). From the skill directory: `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang en`. It does not require Obsidian or connected accounts. A registered CV and a reviewed CV are separate; confirm review only after checking the current file yourself.
+
+If the chat stops or says it saved something you haven't verified, resume using the same workspace and check the actual saved state before repeating the request. For Hermes, see [resume and check your next step](HERMES.md#resume-and-check-your-next-step). The checklist uses the saved data, not the chat's summary.
+
+If the assistant says “I'll read it” but shows no result, don't treat the CV as reviewed or the proposal as saved. After authorizing the read, give the exact local path and ask it to run the step now and report what it actually read or saved. If it still shows only a promise, use the [terminal CV walkthrough](../skills/career-copilot/references/cv-first-onboarding.md#terminal-walkthrough) in the same workspace; check its saved state before starting anything over.
 
 ### What it can and can't do with a CV
 
@@ -62,12 +66,12 @@ The template uses one column: **contact → name → experience → leadership a
 **Optional: export a reviewed Markdown base CV to a new, editable DOCX.** This is separate from onboarding and is available in `v0.23.0` or newer. From the skill directory, with `WORKSPACE` set to your existing private directory outside Git:
 
 ```sh
-python3 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
+python3.11 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang en
 ```
 
 This only previews the operation. Use your own file names, review the source and destination, then run the same command with `--write` and type `EXPORT` if you want to create that exact copy. It will not overwrite the source or an existing file, send the DOCX, or touch the tracker. It does not convert PDFs or check the truth of your CV. See the [local export reference](../skills/career-copilot/references/base-cv-docx-export.md) for supported formatting and how to check the result.
 
-With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
+With `v0.22.0` or newer, use the [standalone local format check](../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) on a CV you authorize inside your private workspace. From the skill directory: `python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang en`. Use the name of your own file. The check reports extraction, possible layout problems, and what it could not verify. It does not upload the file, require a vacancy or matrix, give an ATS score, or certify compatibility. Use the separate job-specific review to compare evidence with a particular vacancy.
 
 Confirm your target roles, level, strengths, professional evidence, at least one eligible country or location, and how the private tracker may be updated. Compensation, target companies, and integrations are optional. In the same workspace, you can resume a saved checkpoint. You're ready for this guide's personalized steps when your CV is reviewed, required questions are complete, and the profile and rules are saved. Finalizing onboarding does not modify the tracker.
 
@@ -123,6 +127,8 @@ STAR stands for **Situation, Task, Action, Result**. Start with something real. 
 
 Reviewing a proposal, confirming it, and [saving it to the bank](../skills/career-copilot/references/guided-story-capture.md) are separate steps.
 
+Use the checklist's **reusable** count to verify your first saved STAR. The bank can also contain facts imported from a reviewed profile; a fact without situation, task and action is not a reusable story. A STAR is recommended before active searching, not required for personalized recommendations based on your reviewed CV.
+
 ### 7.4 Prepare reusable materials
 
 > Using my reviewed CV and confirmed shareable stories, suggest a short professional summary and the strongest achievements for my general CV. Tell me what supports each change. Keep the original intact so I can decide what to copy into a new version.
@@ -163,6 +169,10 @@ The [optional CV review](../skills/career-copilot/references/requirement-matrix-
 
 > Help me decide whether to apply, ask for an introduction, or wait. If you recommend contact, prepare a draft and show what I should verify about the recipient, channel, and purpose. Don't send, apply, or mark anything as sent or submitted.
 
+**Optional local workflow: an introduction through someone you know (`v1.0.0` or newer; terminal route).** Start with a tracked opportunity and name someone you already know. Explain how you know them and why they may be able to introduce you; check their current connection to the company. You can [preview and record the request locally](../skills/career-copilot/references/ally-introductions.md). Review the draft and choose whether to approve the wording. Only you send it, if you decide to. An ally saying «I'll check» is not an introduction. Record the introduction only after the ally actually connects you, and a reply only after the person introduced responds. Reopen the same workspace to check the saved state. No suitable ally or no response? Continue directly; no automatic follow-up or tracker-stage change.
+
+> For this tracked opportunity, I already know <ally> and can explain the connection. Use only the current Human Path evidence I provide. Preview a private draft that asks for an introduction, not a referral. Do not send anything, share my CV, or save a record without asking me to approve it separately.
+
 ### 7.10 Prepare for the interview or meeting
 
 > I have <an interview or meeting> for <role>. Use the job description, the stage I confirm, and my approved stories. Choose one story to practice, ask one question at a time, and suggest questions I can ask. Label uncertain details about the meeting or interviewer.
@@ -179,6 +189,23 @@ Mark excerpts by number or copy them from your answer; press Enter to leave a cr
 
 > Help me review <the interview or meeting>. Separate confirmed facts, impressions, explicit commitments, and open questions. Suggest one lesson and, if useful, draft a follow-up. Don't change the tracker or send anything.
 
+**Optional (`v1.0.0` or newer): [save an interview evidence gap](../skills/career-copilot/references/debrief-star.md).** If a question you were asked lacked a defensible example, select that question and approve a private pending item. Resume it later, link an existing confirmed story, draft and separately confirm a new one, or close without a story. Saving the gap is not saving a story. Use the private terminal workflow; the tracker and CV stay unchanged.
+
+### 7.12 Review an offer before you decide
+
+Use the offer decision card when you have an offer and want to see what matters beyond base salary. Separate what the employer confirmed, what is still open, and what matters to you. A term you haven't verified isn't zero or a “no.” The card helps you review; it does not score or choose an offer.
+
+1. Keep one copy of your offer record in your private workspace. Note its source and date, then check the role scope, manager and team, learning and career path, work arrangement, employment conditions, pay and benefits, and risks. For example: “Two days in the office” can be confirmed while travel expectations are still open. “I need predictable travel” is your priority, not a term of the offer.
+2. If your copy includes the [offer decision card](../skills/career-copilot/references/offers-and-negotiation.md#read-only-offer-decision-card), try this from the skill directory. If `python3.11` isn't available, use `python3` only if `python3 --version` shows 3.11 or later. This uses a fictional record; for your own review, replace the example path with the path to the private JSON instead. This view is not in the `v0.25.0` download.
+
+   ```sh
+   python3.11 scripts/pipeline.py --offer-negotiation examples/synthetic/offer-decision.json --offer-decision en
+   ```
+
+3. Check that the card shows confirmed terms, unknowns, your priorities and any questions you listed. If the start date or who controls the budget would change your decision, write a specific question. Update the private record yourself once you verify the answer, then rerun the card. If the command rejects the file, check the path and JSON format or use the manual option below. The script reads only the file you specify and prints the card in your terminal: no account, model, saved card, tracker change or external action. Keep the output out of shared terminals and chats.
+
+**Without the command:** In a private note, write one line for each topic: “Confirmed or still open / my priority / what would change my decision / question to ask.” Use that note to decide what you want to clarify or discuss. Career Copilot doesn't send a question or accept, decline, or sign the offer for you.
+
 ## 8. Review before acting outside your workspace
 
 > Review this draft for <recipient and channel>. Flag unsupported statements, private details I don't need to share, and anything uncertain about the recipient or timing. Give me a version to review. Don't send it or record it as sent.
@@ -193,9 +220,11 @@ Follow the instructions for your host when updating or removing it. Keep your pr
 
 ## 10. Add optional integrations only when useful
 
-You don't need an integration to finish the main workflow. Confirm that your host can run the local adapter. The [adapter reference](ADAPTERS.md) owns command syntax and approval steps. For Gmail and Sheets, use the [Google Workspace CLI setup](https://github.com/googleworkspace/cli#authentication); authorize it yourself, confirm the account, and choose the narrowest available permissions. `gws --help` confirms the CLI is available, not that it can read your account. Never paste tokens or OAuth codes. Don't switch out of `draft_only` just to test a read.
+You don't need an integration to finish the main workflow. Confirm that your host can run the local adapter. The [adapter reference](ADAPTERS.md) owns command syntax and approval steps. For the legacy Gmail and Sheets adapters, use the [Google Workspace CLI setup](https://github.com/googleworkspace/cli#authentication); authorize it yourself, confirm the account, and choose the narrowest available permissions. `gws --help` confirms the CLI is available, not that it can read your account. Never paste tokens or OAuth codes. Don't switch out of `draft_only` just to test a read. The candidate inbox below uses separate, dedicated authorization.
 
 ### 10.1 Gmail — optional
+
+**Optional inbox by rules (`v1.0.0` or newer).** In the [dedicated reader guide](../skills/career-copilot/references/gmail-inbox.md), try `plan` with fictional rules before authorizing any account. For a real read, use its separate read-only OAuth route from a private terminal, not the legacy adapter's authorization below. It checks the account and date window, reads headers first, and extracts only eligible text on request. Review alerts or a confirmed scheduled interview offline. You can approve selected changes to the local CSV; Gmail remains read-only.
 
 **Why use it:** find an interview or recruiter thread without retyping the context. **First check:** after you authenticate, search one known subject in a narrow date range. This initial search can identify matches without reading message bodies; no matches are not the same as an authorization error.
 
@@ -207,7 +236,7 @@ No sending, replying, forwarding, or creation of Gmail drafts is provided. Marki
 
 **Why use it:** keep research, interview notes, and lessons in your own notes folder. **First check:** select a private local vault and an approved Markdown source, then preview the relative destination and plan. This workflow does not require an Obsidian login. A preview changes nothing; adapter writes have their own approval and path rules and are blocked in `draft_only`.
 
-> Preview a note in my confirmed private Obsidian vault. Use the local Markdown file I choose and the relative destination <folder/Note.md>. Show the destination, intended text, and plan if you can run the adapter. Don't write or use `--apply`.
+> Preview a note in my confirmed private Obsidian vault. Use the local Markdown file I choose and the relative destination <folder/Note.md>. Show the relative destination and whether the adapter returned `dry_run`. I'll review the source Markdown and check the destination separately; the adapter's preview does not show the text or detect a replacement. Don't write or use `--apply`.
 
 **Without Obsidian:** keep artifacts in your workspace or copy a reviewed note manually. Stop passing the vault path to the adapter when you no longer need it; that does not delete notes.
 

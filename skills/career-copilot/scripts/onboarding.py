@@ -8,8 +8,12 @@ import copy
 import hashlib
 import json
 import os
+import re
+import secrets
 import shutil
+import stat
 import sys
+import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,7 +22,7 @@ from typing import Any
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
-from story_bank import load_story_bank, save_story_bank, story_bank_path
+from story_bank import migrate_empty_bank, story_bank_path
 from vacancy_acquisition import audit_catalog
 QUESTIONS = [
     {"phase": "documents", "field": "documents.has_cv", "prompt": "Do you already have a CV?", "required": True},
@@ -268,10 +272,13 @@ def state_file(workspace: Path) -> Path:
 
 def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.chmod(temporary, 0o600)
-    os.replace(temporary, path)
+    fd, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
 
 
 def containing_git_root(path: Path) -> Path | None:
@@ -312,7 +319,7 @@ def new_state(lock_draft_only: bool = False) -> dict[str, Any]:
 
 def load_state(workspace: Path) -> dict[str, Any]:
     path = state_file(workspace)
-    if not path.is_file():
+    if path.is_symlink() or not path.is_file():
         raise ValueError("onboarding has not started; run the start command first")
     state = json.loads(path.read_text(encoding="utf-8"))
     original_state = copy.deepcopy(state)
@@ -538,6 +545,7 @@ def status_payload(state: dict[str, Any]) -> dict[str, Any]:
         "cv_import": {
             "status": cv_import.get("status", "not_started"),
             "proposals": cv_import.get("proposals", {}) if cv_import.get("status") == "pending_confirmation" else {},
+            **({"review_id": cv_import["review_id"]} if cv_import.get("status") == "pending_confirmation" and "review_id" in cv_import else {}),
         },
         "portal_recommendations": portal_recommendations(state["answers"]),
         "external_action_policy": {
@@ -579,6 +587,85 @@ def local_cv_path(state: dict[str, Any]) -> Path:
     if not isinstance(raw_path, str) or not raw_path.strip():
         raise ValueError("set documents.primary_cv before importing the CV")
     return validate_local_cv_file(raw_path)
+
+
+def first_cv_snapshot(raw_path: str) -> tuple[Path, str, list[dict[str, Any]]]:
+    source = Path(raw_path).expanduser()
+    if not source.is_absolute() or source.is_symlink():
+        raise ValueError("first CV requires an absolute path to a regular text file, not a symlink")
+    path = validate_local_cv_file(raw_path)
+    if path.suffix.lower() not in {".md", ".txt"}:
+        raise ValueError("first CV quick route accepts .md or .txt; use the full guide for other formats")
+    limit = 64 * 1024
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise ValueError("first CV source is not a regular file")
+        data = handle.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("first CV exceeds 64 KiB; use the full guide")
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError("first CV must be UTF-8 text") from exc
+    section = "CV"
+    lines = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        heading = re.fullmatch(r"#{1,6}\s+(.{1,160})", line.strip()) if path.suffix.lower() == ".md" else None
+        if heading:
+            section = heading[1]
+        elif line.strip() and len(line) <= 300:
+            lines.append({"line": number, "section": section, "excerpt": line})
+            if len(lines) == 30:
+                break
+    return path, hashlib.sha256(data).hexdigest(), lines
+
+
+def first_cv_review_id(workspace: Path, cv_import: dict[str, Any]) -> str:
+    value = {"workspace": str(workspace), **{key: cv_import[key] for key in ("source_file", "source_sha256", "proposals")}}
+    return hashlib.sha256(b"career-copilot:first-cv:v1\0" + json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def first_cv_stage(ws: Any, raw_path: str, source_sha256: str, chosen_line: int) -> dict[str, Any]:
+    checkpoint = state_file(ws.root).name
+    if os.path.lexists(ws.root / checkpoint):
+        raise ValueError("onboarding checkpoint already exists; use status or the full guide")
+    path, digest, lines = first_cv_snapshot(raw_path)
+    if digest != source_sha256:
+        raise ValueError("CV changed since preview; review the current file before staging")
+    selected = next((item for item in lines if item["line"] == chosen_line), None)
+    if selected is None:
+        raise ValueError("choose a line from the reviewed CV preview")
+    state = new_state()
+    documents = state["answers"]["documents"]
+    documents.update(has_cv=True, primary_cv=str(path), cv_import_status="pending_confirmation")
+    state["answered_fields"] = ["documents.has_cv", "documents.primary_cv"]
+    proposal = {"value": [selected["excerpt"]], "basis": "direct", "source": selected["section"]}
+    state["cv_import"] = {"status": "pending_confirmation", "source_file": str(path), "source_sha256": digest,
+                          "proposals": {"profile.verified_evidence": proposal}, "proposed_at": utc_now()}
+    state["cv_import"]["review_id"] = first_cv_review_id(ws.root, state["cv_import"])
+    # Publish only after serialization. An existing checkpoint, including a concurrent first run, wins.
+    temp = ".first-cv-" + secrets.token_hex(16)
+    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=ws.fd)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(state, indent=2, ensure_ascii=False) + "\n")
+        if first_cv_snapshot(raw_path)[:2] != (path, digest):
+            raise ValueError("CV changed while staging; review the current file again")
+        with ws.parent(checkpoint) as (parent, name):
+            if not os.path.samestat(os.stat(ws.root, follow_symlinks=False), os.fstat(parent)):
+                raise ValueError("workspace moved before staging; no proposal was published")
+            try:
+                os.link(temp, name, src_dir_fd=ws.fd, dst_dir_fd=parent, follow_symlinks=False)
+            except FileExistsError as exc:
+                raise ValueError("onboarding checkpoint already exists; use status or the full guide") from exc
+    finally:
+        os.unlink(temp, dir_fd=ws.fd)
+    saved = json.loads(ws.read(checkpoint))
+    if saved != state:
+        raise ValueError("onboarding checkpoint readback differs; inspect status before retrying")
+    # This turn is for reviewing the staged fact, not suggesting portals or other steps.
+    result = status_payload(saved)
+    return {key: result[key] for key in ("cv_import", "next_question", "external_action_policy")}
 
 
 def reset_cv_import(state: dict[str, Any], status: str = "not_started") -> None:
@@ -731,10 +818,7 @@ def finalize(workspace: Path, state: dict[str, Any]) -> dict[str, Any]:
 
     bank_path = story_bank_path(profile_path)
     legacy_evidence = answers.get("profile", {}).get("verified_evidence", [])
-    bank_was_empty = not bank_path.exists() or bank_path.stat().st_size == 0
-    stories = load_story_bank(bank_path, legacy_evidence=legacy_evidence)
-    if stories and bank_was_empty:
-        save_story_bank(bank_path, stories)
+    stories = migrate_empty_bank(bank_path, legacy_evidence)
 
     state["status"] = "complete"
     state["completed_at"] = utc_now()
@@ -765,7 +849,15 @@ def build_parser() -> argparse.ArgumentParser:
     proposal_group = cv_propose.add_mutually_exclusive_group(required=True)
     proposal_group.add_argument("--json-value")
     proposal_group.add_argument("--json-file")
+    proposal_group.add_argument("--json-stdin", action="store_true", help="Read the proposal JSON from standard input")
+    cv_first_preview = commands.add_parser("cv-first-preview", help="Read-only preview of numbered CV excerpts (.md/.txt)")
+    cv_first_preview.add_argument("--cv", required=True)
+    cv_first_stage = commands.add_parser("cv-first-stage", help="Create a pending first CV proposal from one reviewed line")
+    cv_first_stage.add_argument("--cv", required=True)
+    cv_first_stage.add_argument("--source-sha256", required=True)
+    cv_first_stage.add_argument("--line", type=int, required=True)
     cv_confirm = commands.add_parser("cv-confirm", help="Apply pending CV proposals after user confirmation")
+    cv_confirm.add_argument("--expect-review-id", help="Exact ID shown by the first CV proposal")
     cv_confirm.add_argument("--overrides-json", default="{}")
     cv_confirm.add_argument("--reject-fields-json", default="[]")
     cv_skip = commands.add_parser("cv-skip", help="Fall back to manual onboarding when local CV extraction is unavailable")
@@ -798,6 +890,19 @@ def main() -> int:
         return run(args)
     try:
         workspace = ensure_private_workspace(Path(args.workspace))
+        if args.command == "cv-first-preview":
+            _, digest, lines = first_cv_snapshot(args.cv)
+            print(json.dumps({"source_sha256": digest, "lines": lines}, indent=2, ensure_ascii=False))
+            return 0
+        if args.command == "cv-first-stage":
+            from readiness import workspace_access
+
+            with workspace_access(args.workspace) as private:
+                if private is None:
+                    raise ValueError("first CV needs an existing private workspace directory")
+                staged = first_cv_stage(private, args.cv, args.source_sha256, args.line)
+            print(json.dumps(staged, indent=2, ensure_ascii=False))
+            return 0
         workspace_was_new = not workspace.exists()
         workspace.mkdir(parents=True, exist_ok=True)
         if workspace_was_new:
@@ -832,7 +937,9 @@ def main() -> int:
             print(json.dumps(status_payload(state), indent=2, ensure_ascii=False))
             return 0
         if args.command == "cv-propose":
-            if args.json_file is not None:
+            if args.json_stdin:
+                payload = json.load(sys.stdin)
+            elif args.json_file is not None:
                 payload = json.loads(Path(args.json_file).expanduser().read_text(encoding="utf-8"))
             else:
                 payload = json.loads(args.json_value)
@@ -842,6 +949,13 @@ def main() -> int:
             print(json.dumps(status_payload(state), indent=2, ensure_ascii=False))
             return 0
         if args.command == "cv-confirm":
+            cv_import = state.get("cv_import", {})
+            review_id = cv_import.get("review_id")
+            if review_id is not None or args.expect_review_id is not None:
+                if cv_import.get("status") != "pending_confirmation" or not review_id or args.expect_review_id != review_id or review_id != first_cv_review_id(workspace, cv_import):
+                    raise ValueError("use the exact review_id of the current pending first CV proposal")
+                if json.loads(args.overrides_json) or json.loads(args.reject_fields_json):
+                    raise ValueError("first CV review_id approves only the exact pending proposal; use the full guide for edits")
             confirm_cv_proposals(
                 state,
                 json.loads(args.overrides_json),

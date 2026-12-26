@@ -1,0 +1,22 @@
+{
+  "company": "Example Transit Labs",
+  "role": "Operations Lead",
+  "record": {
+    "source": {"value": "Fictional written offer, revision 2", "status": "confirmed"},
+    "date_received": {"value": "2026-12-10", "status": "confirmed"},
+    "currency": {"value": "MXN", "status": "confirmed"},
+    "employment_type": {"value": "Full-time", "status": "confirmed"}
+  },
+  "package": {
+    "scope": {"offer": {"value": "Lead service operations", "status": "confirmed"}, "candidate_priority": "clear budget authority"},
+    "manager": {"offer": {"status": "unknown"}, "candidate_priority": "weekly feedback"},
+    "team": {"offer": {"value": "Work with a team of four", "status": "confirmed"}},
+    "work_mode": {"offer": {"value": "two office days per week", "status": "confirmed"}, "candidate_priority": "predictable travel"},
+    "flexibility": {"offer": {"value": "possibly four days", "status": "unknown"}},
+    "conditions": {"offer": {"value": "Written start date still pending", "status": "unknown"}},
+    "base": {"offer": {"value": "MXN 85,000 gross per month", "status": "confirmed"}}
+  },
+  "candidate_priorities": ["Protect time for learning"],
+  "decision_tradeoffs": ["Trade some flexibility only if travel is predictable"],
+  "questions": ["Ask who owns budget decisions", "Confirm travel and any conditions before responding"]
+}

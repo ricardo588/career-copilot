@@ -122,6 +122,8 @@ El adaptador lee de vuelta el mismo rango y falla si los valores difieren.
 
 ## Gmail
 
+Para la **bandeja por reglas de la candidata a v1**, usa el [lector dedicado y flujo local sin red](../../skills/career-copilot/references/gmail-inbox.md). Gmail siempre es de solo lectura. Una aprobación separada permite escribir cambios seleccionados en el CSV local, sin habilitar escrituras en Gmail.
+
 Buscar y leer:
 
 ```bash
@@ -186,7 +188,7 @@ python3 "$ADAPTER" obsidian-write \
   --content-file '/path/to/local/interview-brief.md'
 ```
 
-La vista previa devuelve un `approval_sha256` ligado al contenido, ruta relativa de la nota y un vault canónico sin revelar la ruta del vault. Para aplicar se requieren el hash exacto revisado, perfil privado y workspace privado; el adaptador escribe de forma atómica, hace readback y conserva una auditoría mínima. Las escrituras aplicadas rechazan vaults que sean symlinks o estén dentro de la distribución o de cualquier repositorio Git. Kanban remoto queda intencionalmente fuera del alcance de 0.8: no existe adaptador ni sincronización con Kanban.
+Espera `status: dry_run`, la ruta relativa y `approval_sha256`. La vista previa no muestra el Markdown, no crea la nota ni comprueba si se reemplazará una nota existente. Revisa por separado el Markdown fuente y el destino. Una escritura aprobada puede reemplazar una nota; usa un destino nuevo salvo que quieras sustituirla y tengas respaldo. Para aplicar se necesitan el hash revisado, un perfil privado con `confirm_each_external` y un workspace privado. El adaptador escribe de forma atómica, vuelve a leer la nota exacta y conserva una auditoría mínima. Las escrituras rechazan vaults que sean symlinks o estén dentro de Git o de la distribución. La proyección local a Kanban descrita abajo no es una sincronización remota.
 
 ```bash
 python3 "$ADAPTER" obsidian-write \
