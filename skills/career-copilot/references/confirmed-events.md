@@ -3,8 +3,8 @@
 **Experimental, read-only terminal preview.** From `skills/career-copilot/`, try the bundled fictional example. / **Vista preliminar experimental de solo lectura.** Desde `skills/career-copilot/`, prueba el ejemplo ficticio incluido:
 
 ```bash
-python3 scripts/confirmed_events.py --lang en < examples/synthetic/confirmed-events.json
-python3 scripts/confirmed_events.py --lang es < examples/synthetic/confirmed-events.json
+python3.11 scripts/confirmed_events.py --lang en < examples/synthetic/confirmed-events.json
+python3.11 scripts/confirmed_events.py --lang es < examples/synthetic/confirmed-events.json
 ```
 
 ## Contract / Contrato
@@ -21,7 +21,7 @@ This command does not calculate rates. For an optional, separate local report wi
 For your own private input, replace the path with your file. / Para tu propia entrada privada, reemplaza la ruta por la de tu archivo:
 
 ```bash
-python3 scripts/confirmed_events.py --lang es < "/path/to/private-events.json"
+python3.11 scripts/confirmed_events.py --lang es < "/path/to/private-events.json"
 ```
 
 - `observed`: current confirmed events, sorted by actual date and ID; distinct interviews remain distinct. / Eventos confirmados vigentes, ordenados por fecha real e ID; las entrevistas distintas se conservan.

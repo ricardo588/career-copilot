@@ -23,6 +23,98 @@ class OnboardingTests(unittest.TestCase):
         completed = subprocess.run([sys.executable, str(ONBOARDING), *args], check=True, capture_output=True, text=True)
         return json.loads(completed.stdout)
 
+    def test_first_cv_preview_stage_resume_and_exact_confirmation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp).resolve()
+            cv = workspace / "CV de prueba.md"
+            source = "# Experiencia\nCoordiné el piloto de 'Luna'.\n"
+            cv.write_text(source, encoding="utf-8")
+            prefix = ("--workspace", str(workspace))
+            checkpoint = workspace / ".career_copilot_onboarding.json"
+            preview = self.run_command(*prefix, "cv-first-preview", "--cv", str(cv))
+            self.assertFalse(checkpoint.exists())
+            self.assertEqual(preview["lines"], [{"line": 2, "section": "Experiencia", "excerpt": "Coordiné el piloto de 'Luna'."}])
+            stage = ("cv-first-stage", "--cv", str(cv), "--source-sha256", preview["source_sha256"], "--line", "2")
+
+            def rejected(*args):
+                out = subprocess.run([sys.executable, str(ONBOARDING), *prefix, *args], capture_output=True, text=True)
+                self.assertEqual(out.returncode, 2, out.stderr)
+
+            rejected(*stage[:-1], "99")
+            cv.write_text(source + "edición", encoding="utf-8")
+            rejected(*stage)
+            self.assertEqual(list(workspace.iterdir()), [cv])
+            cv.write_text(source, encoding="utf-8")
+            pending = self.run_command(*prefix, *stage)
+            self.assertEqual(set(pending), {"cv_import", "next_question", "external_action_policy"})
+            self.assertEqual(pending["next_question"]["field"], "documents.cv_confirmation")
+            cv_import = pending["cv_import"]
+            self.assertEqual(cv_import["status"], "pending_confirmation")
+            self.assertEqual(pending["external_action_policy"]["mode"], "draft_only")
+            self.assertEqual(stat.S_IMODE(checkpoint.stat().st_mode), 0o600)
+            saved = checkpoint.read_bytes()
+            self.assertEqual(json.loads(saved)["answers"]["profile"]["verified_evidence"], [])
+            cv.unlink()  # Resuming reads the checkpoint, not the source document.
+            self.assertEqual(self.run_command(*prefix, "status")["cv_import"], cv_import)
+            cv.write_text(source + "edición", encoding="utf-8")
+            review_id = cv_import["review_id"]
+            rejected(*stage)
+            rejected("cv-confirm")
+            rejected("cv-confirm", "--expect-review-id", "0" * 64)
+            rejected("cv-confirm", "--expect-review-id", review_id)
+            self.assertEqual(checkpoint.read_bytes(), saved)
+            cv.write_text(source, encoding="utf-8")
+            rejected("cv-confirm", "--expect-review-id", review_id, "--reject-fields-json", '["profile.verified_evidence"]')
+            self.assertEqual(checkpoint.read_bytes(), saved)
+            confirmed = self.run_command(*prefix, "cv-confirm", "--expect-review-id", review_id)
+            self.assertEqual(confirmed["cv_import"]["status"], "confirmed")
+            self.assertEqual(json.loads(checkpoint.read_bytes())["answers"]["profile"]["verified_evidence"], [preview["lines"][0]["excerpt"]])
+            rejected("cv-confirm", "--expect-review-id", review_id)
+            self.assertEqual(cv.read_text(encoding="utf-8"), source)
+
+    def test_first_cv_concurrent_staging_never_replaces_a_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp).resolve()
+            cv = workspace / "CV.txt"
+            cv.write_text("First literal fact.\nSecond literal fact.\n", encoding="utf-8")
+            prefix = ("--workspace", str(workspace))
+            digest = self.run_command(*prefix, "cv-first-preview", "--cv", str(cv))["source_sha256"]
+            argv = [sys.executable, str(ONBOARDING), *prefix, "cv-first-stage", "--cv", str(cv), "--source-sha256", digest, "--line"]
+            with subprocess.Popen([*argv, "1"], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as first, \
+                 subprocess.Popen([*argv, "2"], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as second:
+                results = [(child.communicate(timeout=10)[0], child.returncode) for child in (first, second)]
+            self.assertEqual(sorted(code for _, code in results), [0, 2])
+            winner = next(json.loads(out)["cv_import"] for out, code in results if code == 0)
+            self.assertEqual(self.run_command(*prefix, "status")["cv_import"], winner)
+            self.assertEqual(sorted(p.name for p in workspace.iterdir()), [".career_copilot_onboarding.json", "CV.txt"])
+
+    def test_cv_proposal_stdin_is_pending_and_invalid_input_preserves_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            cv = workspace / "CV ficticio.md"
+            cv.write_text("# Experiencia\nCoordiné el piloto.\n", encoding="utf-8")
+            prefix = ("--workspace", str(workspace))
+            self.run_command(*prefix, "start")
+            self.run_command(*prefix, "answer", "--field", "documents.has_cv", "--json-value", "true")
+            self.run_command(*prefix, "answer", "--field", "documents.primary_cv", "--value", str(cv))
+            checkpoint = workspace / ".career_copilot_onboarding.json"
+            argv = [sys.executable, str(ONBOARDING), *prefix, "cv-propose", "--json-stdin"]
+            initial = checkpoint.read_bytes()
+            invalid = subprocess.run(argv, input="{", text=True, capture_output=True)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertEqual(checkpoint.read_bytes(), initial)
+            evidence = {"value": ["Coordiné el piloto."], "basis": "direct", "source": "Experiencia"}
+            payload = {"source_file": str(cv), "proposals": {"profile.verified_evidence": evidence}}
+            staged = subprocess.run(argv, input=json.dumps(payload, ensure_ascii=False), text=True,
+                                    capture_output=True, check=True)
+            actual = json.loads(staged.stdout)["cv_import"]
+            self.assertEqual(actual["status"], "pending_confirmation")
+            self.assertEqual(actual["proposals"]["profile.verified_evidence"], evidence)
+            saved = checkpoint.read_bytes()
+            self.assertEqual(json.loads(saved)["answers"]["profile"]["verified_evidence"], [])
+            self.assertEqual(self.run_command(*prefix, "status")["cv_import"], actual)
+            self.assertEqual(checkpoint.read_bytes(), saved)
+
     def test_checkpoint_resume_and_finalize(self):
         with tempfile.TemporaryDirectory() as tmp:
             workspace = Path(tmp) / "candidate"

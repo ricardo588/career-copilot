@@ -23,7 +23,9 @@ Before listing messages, the reader checks the active OAuth grant is encrypted s
 
 ## Private plan and read / Plan y lectura privada
 
-From the skill directory, prepare owner-only `rules.json` in your private directory. Example (fictional addresses only):
+**EN:** For an account-free rehearsal, save the fictional example below as `rules.json` in a new private directory. Set `PRIVATE` to that directory and run only `plan` from the installed skill directory. Expect `status: offline_plan`, `candidate_cap: 3`, and zero external or tracker writes. This command does not access Gmail or the tracker. Do not run `fetch` with this example.
+
+**ES:** Para practicar sin cuenta, guarda el ejemplo ficticio como `rules.json` en una carpeta privada nueva. Asigna su ruta a `PRIVATE` y ejecuta sólo `plan` desde el skill instalado. Debe mostrar `status: offline_plan`, `candidate_cap: 3` y cero escrituras externas o al tracker. Este comando no accede a Gmail ni al tracker. No ejecutes `fetch` con este ejemplo.
 
 ```json
 {"account":"pilot@example.com","days":2,"limit":3,"rules":[{"from":"jobs@example.net","subject":"Interview invitation"},{"subject":"Role digest"}]}
@@ -33,6 +35,13 @@ Both fields in one rule are required for that rule; any rule may admit a message
 
 ```sh
 python3.11 -B scripts/gmail_inbox.py plan < "$PRIVATE/rules.json"
+```
+
+**EN:** For a real read, verify the account in your private rules file and check the scope and bounds returned by `plan`. Run `fetch` only after separate consent for that read. A rules preview is not a test of OAuth or account access.
+
+**ES:** Para una lectura real, confirma la cuenta en tu archivo privado de reglas y revisa el permiso y los límites devueltos por `plan`. Sólo ejecuta `fetch` con autorización separada para esa lectura. Previsualizar las reglas no verifica OAuth ni acceso a la cuenta.
+
+```sh
 python3.11 -B scripts/gmail_inbox.py fetch --oauth-dir "$CC_GMAIL_OAUTH" < "$PRIVATE/rules.json"
 ```
 

@@ -21,22 +21,34 @@ El Radar conserva hallazgos y vacantes verificadas en **el mismo `tracker.csv` p
 
 ## Disposable smoke / Ejemplo desechable
 
-To generate a batch from explicitly selected public ATS boards without touching the tracker, use [automatic ATS search](radar-search.md). Search results can feed `record-batch` for an atomic local preview/apply cycle; the tracker command itself has no network route.
+**English.** Try this when you want to save a lead before you can verify the official vacancy. The fixtures are fictional: do not open their links or run this in your real tracker. Set `SKILL_DIR` to the installed skill directory and `WORKSPACE` to a new empty folder outside the installation and Git. Use `python3.11` or another interpreter you verified runs Python 3.11 or later. The date below matches the fixtures; for your own recent evidence use the date on which you are evaluating freshness. See [automatic search](radar-search.md) for a separate opt-in public read.
 
-Run from the distribution root with an existing disposable workspace outside the distribution and outside Git (`WORKSPACE` below). Use the actual Python 3.11+ interpreter in your environment.
-
-```bash
-SKILL_DIR=skills/career-copilot
-python3 "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
-python3 "$SKILL_DIR/scripts/radar_tracker.py" --workspace "$WORKSPACE" --as-of 2026-12-09 \
-  record < "$SKILL_DIR/examples/synthetic/radar-potential.json"
-```
-
-The preview does not write. In a disposable workspace, repeat it with `record --apply-sha256 <plan_sha256>` using the returned digest. Preview and apply `radar-verified.json` the same way, then inspect the shared tracker:
+**Español.** Usa este ejemplo para practicar cómo guardar un hallazgo antes de verificar la vacante oficial. Los datos son ficticios: no abras sus enlaces ni uses tu tracker real. Asigna a `SKILL_DIR` la ruta del skill instalado y a `WORKSPACE` una carpeta nueva y vacía fuera de la instalación y de Git. Usa `python3.11` o un intérprete que hayas comprobado que ejecuta Python 3.11 o posterior. La fecha corresponde al ejemplo; para tus propios datos usa la fecha en que estás evaluando la vigencia. La [búsqueda automática](radar-search.md) es una consulta pública separada y opcional.
 
 ```bash
-python3 "$SKILL_DIR/scripts/radar_tracker.py" --workspace "$WORKSPACE" --as-of 2026-12-09 \
-  view --filter verified --country MX
+RADAR="$SKILL_DIR/scripts/radar_tracker.py"
+LEAD="$SKILL_DIR/examples/synthetic/radar-potential.json"
+OFFICIAL="$SKILL_DIR/examples/synthetic/radar-verified.json"
+RADAR_DAY=2026-12-09
+python3.11 "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" record < "$LEAD"
 ```
 
-Expected / esperado: one eligible verified record with both links, same local ID, blank process stage and blank publication date. JSON output may contain private tracker context if used outside the synthetic example; keep it local. See the [CSV schema](tracker-schema.md).
+**English.** The first `record` shows a plan (`applied: false`). Review the intended row and, only if you want to save it, set `LEAD_PLAN` to its `plan_sha256` before running the next block. `verified_readback: true` confirms the local save, not that the lead is official. The potential view should show one `unverified` row. The last command previews the official evidence without writing.
+
+**Español.** El primer `record` muestra un plan (`applied: false`). Revisa la fila propuesta y, sólo si quieres guardarla, asigna su `plan_sha256` a `LEAD_PLAN` antes de continuar. `verified_readback: true` confirma el guardado local, no que la vacante sea oficial. La vista de hallazgos debe mostrar una fila `unverified`. El último comando previsualiza la evidencia oficial sin escribir.
+
+```bash
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" record --apply-sha256 "$LEAD_PLAN" < "$LEAD"
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" view --filter potential --country MX
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" record < "$OFFICIAL"
+```
+
+**English.** If the official evidence matches the same vacancy and you approve the update, set `OFFICIAL_PLAN` to the second plan's `plan_sha256`. Expect one verified and eligible row with both links, the same local ID, and no process stage or publication date. If the tracker or evidence changed after either preview, inspect a new plan rather than applying an obsolete one. Keep real JSON output private. See the [CSV schema](tracker-schema.md).
+
+**Español.** Si la evidencia oficial corresponde a la misma vacante y apruebas actualizarla, asigna a `OFFICIAL_PLAN` el `plan_sha256` del segundo plan. Debe quedar una sola fila verificada y elegible, con ambos enlaces, el mismo ID local y sin etapa ni fecha de publicación. Si el tracker o la evidencia cambió desde una vista previa, revisa un plan nuevo en vez de aplicar el anterior. Conserva en privado la salida JSON real. Consulta el [esquema CSV](tracker-schema.md).
+
+```bash
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" record --apply-sha256 "$OFFICIAL_PLAN" < "$OFFICIAL"
+python3.11 "$RADAR" --workspace "$WORKSPACE" --as-of "$RADAR_DAY" view --filter verified --country MX
+```

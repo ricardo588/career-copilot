@@ -41,10 +41,10 @@ Continue only if the last command prints Python 3.11 or newer. If it does not, i
 
 ## Install a pinned release
 
-Clone the desired tagged release. The example uses `v0.25.0`. Use this path for a new profile, not to overwrite an existing one.
+Clone the desired tagged release. The example uses `v1.0.0`. Use this path for a new profile, not to overwrite an existing one.
 
 ```bash
-git clone --depth 1 --branch v0.25.0 \
+git clone --depth 1 --branch v1.0.0 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \
@@ -66,8 +66,9 @@ Choose a location that is not the clone, not the installed profile, and not any 
 SKILL_DIR="$HOME/.hermes/profiles/my-career-copilot/skills/career-copilot"
 WORKSPACE="$HOME/Documents/CareerCopilot"
 "$CC_PYTHON" "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
-"$CC_PYTHON" "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start
 ```
+
+For a new Markdown or text CV, follow the [short first-CV route](../skills/career-copilot/references/first-use-quick-route.md) before `start`: preview, stage a pending fact and confirm it separately. For manual onboarding or the full PDF/DOCX route, run `"$CC_PYTHON" "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start` instead.
 
 Once you have configured your model provider for this profile, open the chat:
 
@@ -81,7 +82,7 @@ To start the conversation, use the [onboarding prompt in the user guide](USER-GU
 
 ### Resume and check your next step
 
-In a new terminal, repeat the interpreter check and set `SKILL_DIR` and `WORKSPACE` to the same locations. Run the `onboarding.py ... start` command above again. It resumes the saved checkpoint; do not use `--reset` to resume. Then reopen the chat and refer to the same workspace.
+In a new terminal, repeat the interpreter check and set `SKILL_DIR` and `WORKSPACE` to the same locations. Run `"$CC_PYTHON" "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" status` to inspect the saved checkpoint and any pending CV proposal; do not use `--reset` to resume. Then reopen the chat and refer to the same workspace.
 
 To check progress without writing anything, run:
 
@@ -95,10 +96,10 @@ To report your base CV as reviewed, add `--confirm-reviewed-cv` only after you h
 
 If you installed from a local clone as shown above, `hermes profile update` reads that **same directory**; it does not fetch the next release. Before updating, [create and verify a workspace backup](../skills/career-copilot/references/encrypted-backups.md), and store its recovery key separately. Back up any CV stored outside the workspace separately, too; a reference is not a copy.
 
-**1. Test the reviewed release separately.** This example updates from `v0.24.0` to `v0.25.0`. Substitute the tag you actually reviewed.
+**1. Test the reviewed release separately.** This example updates from `v0.25.0` to `v1.0.0`. Substitute the tag you actually reviewed.
 
 ```bash
-git clone --depth 1 --branch v0.25.0 \
+git clone --depth 1 --branch v1.0.0 \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot-test"
 hermes profile install "$HOME/src/career-copilot-test" \
   --name career-copilot-upgrade-test
@@ -110,16 +111,18 @@ Verify that `career-copilot` is enabled. Use a separate workspace and fictional 
 **2. Update the original profile.** Use these steps only if `hermes profile info my-career-copilot` shows that it was installed from the local clone below. Write down the installed tag. Run `git -C "$HOME/src/career-copilot" status --short` first. If there are local changes, stop before switching tags.
 
 ```bash
-git -C "$HOME/src/career-copilot" fetch --depth 1 origin tag v0.25.0
-git -C "$HOME/src/career-copilot" switch --detach v0.25.0
+git -C "$HOME/src/career-copilot" fetch --depth 1 origin tag v1.0.0
+git -C "$HOME/src/career-copilot" switch --detach v1.0.0
 hermes profile update my-career-copilot
 hermes profile info my-career-copilot
 hermes -p my-career-copilot skills list
 ```
 
-Confirm only if the prompt shows the expected profile and source. Do not use `--force-config`. Verify the version, then resume with the same workspace. If you cancel at the prompt, your installed profile stays unchanged, but the clone still points to the new tag. If you are interrupted after confirming, check the installed version and skill before resuming; an automatic rollback is not guaranteed. To reinstall the previous software in this example, run `git -C "$HOME/src/career-copilot" switch --detach v0.24.0` and repeat the last three commands above. This rolls back the installed package, not your data.
+Confirm only if the prompt shows the expected profile and source. Do not use `--force-config`. Verify the version, then resume with the same workspace. If you cancel at the prompt, your installed profile stays unchanged, but the clone still points to the new tag. If you are interrupted after confirming, check the installed version and skill before resuming; an automatic rollback is not guaranteed. To reinstall the previous software in this example, run `git -C "$HOME/src/career-copilot" switch --detach v0.25.0` and repeat the last three commands above. This rolls back the installed package, not your data.
 
 **3. Restore data only if needed.** First restore to a new folder and check the result. A restored checkpoint can still point to the original paths of documents such as your CV. To resume at the original path after data loss, restore there only if it is new or empty; keep any existing folder as a separate copy. Never overwrite or delete your only copy. See the backup guide for restore commands.
+
+**If an interrupted update reports `has no recorded source`:** stop using the profile until you verify both the installed skill and the recorded source. In Hermes 1.0.2, the skill can remain intact even when that source record is missing. Save the profile's `config.yaml` to a separate private location first; the workspace backup does not include it. If the file is missing or unreadable, use a known-good private copy or stop before reinstalling. Check the local clone is on the reviewed tag you intend to use. Only then preview `hermes profile install "$HOME/src/career-copilot" --name my-career-copilot --force` and confirm the exact path and profile. **This can reset `config.yaml`; it is not a normal update.** Restore the saved configuration locally and verify it, `hermes profile info my-career-copilot`, the installed skill, and the unchanged workspace before resuming. Do not delete the profile or share its configuration in chat.
 
 To remove the test profile, run `hermes profile delete career-copilot-upgrade-test` and type its exact name when prompted. This deletes that Hermes profile, not the separately stored private workspace. Do not delete your working profile to update it.
 

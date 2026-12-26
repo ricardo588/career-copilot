@@ -1,7 +1,7 @@
 ---
 name: career-copilot
 description: Use when managing a private, profile-driven job search.
-version: 0.25.0
+version: 1.0.0
 author: Career Copilot contributors
 license: Apache-2.0
 metadata:
@@ -25,6 +25,8 @@ Use this skill to run a structured job search from each user's private candidate
 - Use optional Google Sheets, Gmail or Obsidian adapters.
 
 ## Startup
+
+For a first CV import or to resume a pending CV proposal, use [the short first-use route](references/first-use-quick-route.md) before loading the general workflow or unrelated references. Run the authorized step in this turn or report the blocker; a promise is not a read, and a proposal is not saved until the checkpoint reports it.
 
 The [optional Gmail inbox candidate](references/gmail-inbox.md) reads Gmail using a separately authorized, owner-operated terminal flow. Do not reuse a signed-in assistant's credentials or feed private message text into chat. Local tracker application is an offline operation with an exact selected preview and separate human approval; it never writes to Gmail.
 

@@ -117,6 +117,8 @@ Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [
 
 Si el chat se interrumpe o dice que guardó algo que no has comprobado, retoma la misma carpeta privada y verifica el estado guardado antes de repetir la solicitud. Si usas Hermes, consulta [cómo retomar y comprobar qué sigue](HERMES.md#retoma-y-comprueba-qué-sigue). El checklist usa los datos guardados, no el resumen del chat.
 
+Si el asistente dice «voy a leerlo» pero no muestra un resultado, no des el CV por revisado ni la propuesta por guardada. Tras autorizar la lectura, indica la ruta local exacta y pídele que ejecute el paso ahora y diga qué leyó o guardó realmente. Si vuelve a quedarse en la promesa, usa los [pasos de CV por terminal](../../skills/career-copilot/references/cv-first-onboarding.md#pasos-en-español) en la misma carpeta privada; comprueba el estado guardado antes de volver a empezar.
+
 ### Qué puede hacer Career Copilot con tu CV
 
 - **Ayudarte a redactarlo y mejorarlo.** Puedes pedirle que convierta tus respuestas en un primer borrador, aclare el resumen, quite repeticiones o proponga otra manera de explicar un logro. Tú confirmas las fechas, los cargos, las cifras y los resultados. Si un dato falta, te pregunta o lo deja pendiente. Si usas el [banco de historias](../../skills/career-copilot/references/story-bank-and-career-direction.md), para el CV se seleccionan sólo historias confirmadas y marcadas como compartibles.
@@ -330,7 +332,7 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 
 > Ayúdame a decidir si me conviene postularme, pedir una introducción o esperar. Si recomiendas contacto, prepara un borrador y dime qué debo confirmar sobre el destinatario, canal y propósito. No envíes, no postules y no marques nada como enviado o aplicado.
 
-**Flujo local opcional: pedir una presentación a alguien que ya conoces (candidata; no incluido en `v0.25.0`).** Parte de una oportunidad en tu tracker e identifica a una persona que tú ya conozcas. Aclara de dónde se conocen y por qué podría presentarte, y verifica su vínculo actual con la empresa. Puedes [previsualizar y registrar la petición en tu carpeta privada](../../skills/career-copilot/references/ally-introductions.md). Revisa el borrador y decide si lo apruebas. Sólo tú lo envías si decides hacerlo. Un «déjame ver» del aliado no es una presentación. Regístrala sólo cuando realmente los ponga en contacto y registra una respuesta sólo si contesta la persona presentada. Retoma la misma carpeta para comprobar lo guardado. Si no tienes un aliado adecuado o no hay respuesta, sigue por la vía directa; no hay insistencia automática ni cambio de etapa en el tracker.
+**Flujo local opcional: pedir una presentación a alguien que ya conoces (`v1.0.0` o posterior; ruta por terminal).** Parte de una oportunidad en tu tracker e identifica a una persona que tú ya conozcas. Aclara de dónde se conocen y por qué podría presentarte, y verifica su vínculo actual con la empresa. Puedes [previsualizar y registrar la petición en tu carpeta privada](../../skills/career-copilot/references/ally-introductions.md). Revisa el borrador y decide si lo apruebas. Sólo tú lo envías si decides hacerlo. Un «déjame ver» del aliado no es una presentación. Regístrala sólo cuando realmente los ponga en contacto y registra una respuesta sólo si contesta la persona presentada. Retoma la misma carpeta para comprobar lo guardado. Si no tienes un aliado adecuado o no hay respuesta, sigue por la vía directa; no hay insistencia automática ni cambio de etapa en el tracker.
 
 > Para esta oportunidad de mi tracker, ya conozco a <aliado> y puedo explicar el vínculo. Usa sólo la evidencia vigente de Human Path que te dé. Muéstrame un borrador privado para pedir una presentación, no un referido. No envíes nada, no compartas mi CV ni guardes un registro sin pedirme aprobación por separado.
 
@@ -366,7 +368,7 @@ Marca fragmentos por número o cópialos de tu respuesta; presiona Enter para de
 
 > Ayúdame a revisar lo que pasó en <entrevista o reunión>. Separa hechos, impresiones, compromisos expresos y preguntas abiertas. Propón un aprendizaje y, si corresponde, un borrador de seguimiento. No cambies el tracker ni envíes nada.
 
-**Opcional, candidata a v1: [guardar un pendiente STAR](../../skills/career-copilot/references/debrief-star.md).** Si te hicieron una pregunta para la que no tenías un ejemplo defendible, elige esa pregunta y aprueba el registro privado. Al retomarlo, puedes enlazar una historia confirmada, preparar y confirmar otra por separado, o cerrarlo sin historia. Guardar el pendiente no agrega nada al banco. Usa la terminal privada; no cambia el tracker ni el CV.
+**Opcional (`v1.0.0` o posterior): [guardar un pendiente STAR](../../skills/career-copilot/references/debrief-star.md).** Si te hicieron una pregunta para la que no tenías un ejemplo defendible, elige esa pregunta y aprueba el registro privado. Al retomarlo, puedes enlazar una historia confirmada, preparar y confirmar otra por separado, o cerrarlo sin historia. Guardar el pendiente no agrega nada al banco. Usa la terminal privada; no cambia el tracker ni el CV.
 
 **Por qué cierra el ciclo.** Los aprendizajes vuelven a fortalecer la base profesional y hacen que el siguiente ciclo de búsqueda sea más preciso.
 
@@ -435,7 +437,7 @@ Puedes terminar el recorrido principal sin habilitar ninguna. Elige una únicame
 
 ### 10.1 Conectar Gmail — opcional
 
-**Candidata a v1 · bandeja por reglas:** usa el [lector con OAuth dedicado y flujo para el tracker local](../../skills/career-copilot/references/gmail-inbox.md) desde tu terminal privada. Verifica la cuenta y el rango, lee primero los encabezados y sólo extrae texto elegible si lo pides. Revisa cada ficha de alerta o un cambio de estado por entrevista agendada. Puedes aprobar cambios seleccionados en tu CSV local, sin modificar Gmail.
+**Bandeja opcional por reglas (`v1.0.0` o posterior).** En la [guía del lector dedicado](../../skills/career-copilot/references/gmail-inbox.md), prueba `plan` con reglas ficticias antes de autorizar una cuenta. Para una lectura real usa su OAuth separado y de sólo lectura desde una terminal privada, no la autorización del adaptador anterior que se describe abajo. Verifica la cuenta y el rango, lee primero los encabezados y sólo extrae texto elegible si lo pides. Revisa sin red las alertas o una entrevista agendada y confirmada. Puedes aprobar cambios seleccionados en el CSV local sin modificar Gmail.
 
 **Propósito.** Recuperar contexto útil de correos relacionados con tu búsqueda sin convertir tu bandeja en una fuente de acciones automáticas.
 
@@ -506,12 +508,12 @@ Obsidian puede ayudarte si quieres que una investigación de empresa, un brief d
 1. Revisa la sección [Obsidian de la referencia de adaptadores](ADAPTERS.md#obsidian).
 2. Define la ruta del vault privado de forma local, no en el repositorio ni dentro del paquete.
 3. Pide primero una **previsualización** de una nota: contenido, ruta relativa y propósito. Revisa que no contenga datos que no quieres conservar como memoria durable.
-4. La vista previa debe mostrar la ruta relativa y devolver el identificador de aprobación del plan; no cambia el vault. Si decides solicitar una escritura, verifica antes el texto fuente y confirma ruta, contenido y hash del plan. Con la política compatible, el adaptador escribe y comprueba el contenido por lectura posterior; en `draft_only` conserva la vista previa o agrega la nota tú como paso separado.
+4. La vista previa debe mostrar la ruta relativa y devolver el identificador de aprobación del plan; no cambia el vault. No muestra el texto ni detecta si se reemplazará una nota. Revisa el archivo fuente y el destino por separado. Si decides escribir, usa un destino nuevo salvo que quieras reemplazar la nota y tengas respaldo. Con la política compatible, el adaptador vuelve a leer el contenido escrito; en `draft_only` conserva la vista previa o agrega tú la nota por separado.
 5. Mantén la regla de oro: el vault es una capa de notas privadas; no sustituye tu tracker ni convierte una hipótesis en un hecho.
 
 **En el chat, con tu carpeta de Obsidian y la nota fuente ya elegidas:**
 
-> Quiero previsualizar una nota de Obsidian, sin escribir. Usa la ruta del vault privado que te confirme, la nota Markdown local que yo elija y la ruta relativa <por ejemplo, CareerCopilot/Entrevistas/Mi nota.md>. Muéstrame el destino y el contenido que usarías. Si el adaptador puede correr, devuelve el resultado del plan; no uses `--apply`.
+> Quiero previsualizar una nota de Obsidian, sin escribir. Usa la ruta del vault privado que te confirme, la nota Markdown local que yo elija y la ruta relativa <por ejemplo, CareerCopilot/Entrevistas/Mi nota.md>. Muéstrame la ruta relativa y si el adaptador devolvió `dry_run`. Voy a revisar el texto fuente y el destino por separado. No uses `--apply`.
 
 No se inicia sesión en Obsidian para este flujo: el adaptador usa rutas y un archivo Markdown local. Si el host no puede ejecutar `obsidian-write`, revisa el texto y crea la nota manualmente en el vault que elegiste. Una vista previa válida no equivale a haber escrito la nota.
 

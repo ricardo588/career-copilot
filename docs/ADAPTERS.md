@@ -187,7 +187,7 @@ python3 "$ADAPTER" obsidian-write \
   --content-file '/path/to/local/interview-brief.md'
 ```
 
-The preview returns an `approval_sha256` bound to the content, relative note path and one canonical vault without revealing the vault path. Applying requires that exact reviewed hash, a private profile and a private workspace; the adapter writes atomically, reads the exact note back and preserves a minimal audit trail. Applied writes reject vaults that are symlinks or reside in the distribution or any Git repository. Remote Kanban is intentionally out of scope for 0.8: there is no Kanban adapter or synchronization.
+Expect `status: dry_run`, the relative path and `approval_sha256`. The preview does not show the Markdown, create a note, or check whether an existing note will be replaced. Review the source Markdown and inspect the destination separately. An approved write can replace an existing note; use an unused destination unless you intentionally want to replace it and have a backup. Applying requires the reviewed hash, a private profile with `confirm_each_external`, and a private workspace. The adapter writes atomically, reads the exact note back, and preserves a minimal audit trail. Applied writes reject symlink vaults and vaults inside Git or the distribution. The local Kanban projection below is not remote synchronization.
 
 ```bash
 python3 "$ADAPTER" obsidian-write \

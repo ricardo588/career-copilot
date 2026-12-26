@@ -3,11 +3,21 @@
 **Experimental, local, read-only terminal report. / Reporte experimental, local y de solo lectura por terminal.** Run from `skills/career-copilot/`. The sample is fictional; neither command opens references, uses a model or the network, or modifies the tracker or weekly review. / Ejecuta desde `skills/career-copilot/`. El ejemplo es ficticio; ninguno de los comandos abre referencias, usa un modelo o la red, ni modifica el tracker o la revisión semanal.
 
 ```bash
-python3 scripts/conversion_report.py --lang en --start 2026-10-01 --end 2026-10-10 --cutoff 2026-12-15 < examples/synthetic/conversion-report.json
-python3 scripts/conversion_report.py --lang es --start 2026-10-01 --end 2026-10-10 --cutoff 2026-12-15 < examples/synthetic/conversion-report.json
+python3.11 scripts/conversion_report.py --lang en --start 2026-10-01 --end 2026-10-10 --cutoff 2026-12-15 < examples/synthetic/conversion-report.json
+python3.11 scripts/conversion_report.py --lang es --start 2026-10-01 --end 2026-10-10 --cutoff 2026-12-15 < examples/synthetic/conversion-report.json
 ```
 
 Expected / Esperado: **3/10** application to interview / postulación a entrevista, **1/3** interview to offer / entrevista a oferta. Remove `review` from a copy to see the same observed fractions but null `rate` values. / Quita `review` en una copia para ver las mismas fracciones observadas, pero con `rate` nulo.
+
+**EN:** To compare without saving a copy, choose `LANGUAGE=en` and run the pipeline below from the skill directory. It removes the fictional review only from the input sent to the command. Look for `provisional` in both transitions. For real data, resolve coverage or outcomes first, then rerun; don't report the observed fraction as a rate.
+
+**ES:** Para comparar sin guardar una copia, elige `LANGUAGE=es` y ejecuta la tubería desde el directorio del skill. Quita la revisión ficticia sólo de los datos que envía al comando. Busca `provisional` en ambas transiciones. Con datos reales, resuelve la cobertura o los resultados y vuelve a ejecutar; no reportes la fracción observada como tasa.
+
+```bash
+python3.11 -c 'import json,sys; x=json.load(sys.stdin); x.pop("review"); print(json.dumps(x))' \
+  < examples/synthetic/conversion-report.json | \
+  python3.11 scripts/conversion_report.py --lang "$LANGUAGE" --start 2026-10-01 --end 2026-10-10 --cutoff 2026-12-15
+```
 
 ## Prepare a private input / Prepara una entrada privada
 
