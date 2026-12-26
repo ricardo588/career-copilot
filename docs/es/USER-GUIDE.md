@@ -1,6 +1,8 @@
 # Career Copilot — Guía paso a paso
 
-[English version](../USER-GUIDE.md) · [Elige tu siguiente paso](WORKFLOWS.md) · [Solicita una mejora](#solicita-una-mejora)
+[English version](../USER-GUIDE.md) · [Elige tu siguiente paso](WORKFLOWS.md) · [Solicita una mejora](#solicita-una-mejora) · [Radar](#radar-paso-a-paso) · [Operación semanal](#opera-tu-búsqueda-semana-a-semana) · [Más funciones](#qué-más-puedes-hacer-en-career-copilot)
+
+Usa esta guía con la [última versión estable](https://github.com/ricardo588/career-copilot/releases/latest). Si tu host instaló un paquete que se versiona por separado, verifica qué versión cargó antes de actualizar. La publicación en GitHub no actualiza catálogos ni perfiles existentes.
 
 ## Empieza con tu propia historia profesional
 
@@ -42,6 +44,8 @@ Te mandan una vacante que sí te interesa. Al leerla, recuerdas un proyecto que 
 El host es el asistente desde el que usarás Career Copilot. Abre el [selector de instalación](INSTALL.md) y elige **una sola ruta**. Si no tienes un host y quieres un perfil dedicado, empieza por Hermes Agent; si ya usas Claude Code, OpenClaw o Codex, sigue su guía. [Compara las rutas y sus límites](AGENT-HOSTS.md) si necesitas saber qué se comprobó en cada host. ChatGPT es sólo una guía conversacional: no instala el skill ni accede a tu carpeta local.
 
 ## 3. Instala y comprueba que se cargó
+
+El [contrato de capacidades por host](../../contracts/host-capabilities.json) distingue rutas verificadas, vistas previas y sólo orientación. Para los comandos, abre la carpeta instalada `skills/career-copilot` y ejecuta `python3.11 --version`. Si usas otro ejecutable, verifica que sea Python 3.11 o posterior y sustitúyelo de forma consistente. Para comandos que lo requieran, asigna a `WORKSPACE` la ruta de la carpeta privada de la sección 4.
 
 Sigue los comandos de la guía de tu host, no los de otro. Comprueba que el host reconoce `career-copilot` antes de dar acceso a información personal. Si no lo detecta, abre una sesión en el perfil correcto y sigue la [solución de problemas](TROUBLESHOOTING.md) o la verificación de tu propia guía de host. Cuando esté listo, continúa aquí.
 
@@ -113,11 +117,15 @@ El mensaje es una instrucción conversacional para guiarte; no instala el skill 
 
 > Ejecuta el checklist de preparación de Career Copilot en mi espacio privado, sin cambiar nada. Dime qué está listo, qué falta, qué no verificaste o qué no aplica, y dame un solo siguiente paso. No actives ni consultes integraciones.
 
-Con una copia ejecutable local del skill `v0.20.0` o posterior, puedes usar el [checklist de solo lectura](../../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). Desde la carpeta del skill: `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang es`. No requiere Obsidian ni cuentas conectadas. Registrar el CV y revisarlo son pasos distintos: confirma la revisión sólo si comprobaste el archivo actual.
+Con una copia ejecutable local del skill, puedes usar el [checklist de solo lectura](../../skills/career-copilot/references/onboarding.md#read-only-readiness-checklist). Desde la carpeta del skill: `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" readiness --lang es`. No requiere Obsidian ni cuentas conectadas. Registrar el CV y revisarlo son pasos distintos: confirma la revisión sólo si comprobaste el archivo actual.
 
 Si el chat se interrumpe o dice que guardó algo que no has comprobado, retoma la misma carpeta privada y verifica el estado guardado antes de repetir la solicitud. Si usas Hermes, consulta [cómo retomar y comprobar qué sigue](HERMES.md#retoma-y-comprueba-qué-sigue). El checklist usa los datos guardados, no el resumen del chat.
 
 Si el asistente dice «voy a leerlo» pero no muestra un resultado, no des el CV por revisado ni la propuesta por guardada. Tras autorizar la lectura, indica la ruta local exacta y pídele que ejecute el paso ahora y diga qué leyó o guardó realmente. Si vuelve a quedarse en la promesa, usa los [pasos de CV por terminal](../../skills/career-copilot/references/cv-first-onboarding.md#pasos-en-español) en la misma carpeta privada; comprueba el estado guardado antes de volver a empezar.
+
+### Empieza con un hecho confirmado del CV
+
+Para un primer CV en Markdown o texto UTF-8, crea primero la carpeta privada y elige esta ruta **antes** de ejecutar `start`. En una terminal local, [previsualiza el CV y elige una línea literal](FIRST-CV.md). La vista previa no crea un punto de control. Una vez revisada la línea, guárdala por separado; `pending_confirmation` indica que el hecho aún no se aplicó. Si interrumpes el proceso, usa `status` en la misma carpeta en lugar de reiniciar o guardar de nuevo. Confirma sólo el hecho exacto con el ID de revisión actual, comprueba `confirmed` y sigue con la siguiente pregunta. El CV no cambia y confirmar un hecho no equivale a revisar todo el CV. Si el archivo cambió antes de guardar, vuelve a previsualizar; no reemplaces un punto de control existente. Para PDF, DOCX o un onboarding ya iniciado, usa la ruta completa de arriba. La terminal es la ruta verificada; no se ha verificado el chat autónomo hasta guardar la primera STAR.
 
 ### Qué puede hacer Career Copilot con tu CV
 
@@ -129,11 +137,11 @@ Si el asistente dice «voy a leerlo» pero no muestra un resultado, no des el CV
 
 ### Cómo darle un formato fácil de leer antes de buscar
 
-Si partes de cero, copia la [plantilla editable en Markdown](../../skills/career-copilot/templates/base-cv.es.md) o la [versión en inglés](../../skills/career-copilot/templates/base-cv.en.md), disponibles desde `v0.21.0`, a una carpeta privada fuera de Git. Usa un nombre nuevo para no reemplazar tu CV anterior. No necesitas una cuenta ni subir nada. La plantilla adapta el [formato con viñetas de Harvard College](https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/) con este orden: **contacto → nombre → experiencia → liderazgo y actividades → educación → habilidades e intereses**. Si tu formación es tu calificación más relevante, puedes moverla más arriba. Completa sólo hechos que puedas respaldar, elimina campos y secciones que no uses y revisa que no queden marcadores antes de compartir.
+Si partes de cero, copia la [plantilla editable en Markdown](../../skills/career-copilot/templates/base-cv.es.md) o la [versión en inglés](../../skills/career-copilot/templates/base-cv.en.md) a una carpeta privada fuera de Git. Usa un nombre nuevo para no reemplazar tu CV anterior. No necesitas una cuenta ni subir nada. La plantilla adapta el [formato con viñetas de Harvard College](https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/) con este orden: **contacto → nombre → experiencia → liderazgo y actividades → educación → habilidades e intereses**. Si tu formación es tu calificación más relevante, puedes moverla más arriba. Completa sólo hechos que puedas respaldar, elimina campos y secciones que no uses y revisa que no queden marcadores antes de compartir.
 
 Un **ATS** es un sistema que usan algunas empresas para gestionar candidaturas. Si la vacante pide un tipo de archivo, sigue esa indicación. Antes de enviar tu CV, abre la versión final y copia su texto a un editor sencillo: comprueba que nombre, cargos, fechas y secciones aparezcan completos y en el orden esperado. Si el texto sale incompleto o desordenado, simplifica el diseño o exporta de nuevo y repite la comprobación. **Esto ayuda a detectar problemas de lectura; no predice cómo interpretará el archivo un ATS específico.**
 
-**Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding y está disponible desde `v0.23.0`. Desde la carpeta del skill, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
+**Opcional: exporta tu CV base revisado en Markdown a un DOCX nuevo y editable.** Es un paso aparte del onboarding. Desde la carpeta del skill, con `WORKSPACE` apuntando a tu carpeta privada existente fuera de Git:
 
 ```sh
 python3.11 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --output cv-editable.docx --lang es
@@ -141,7 +149,7 @@ python3.11 -B scripts/cv_export.py --workspace "$WORKSPACE" --cv cv-base.md --ou
 
 Esto sólo muestra una vista previa. Usa tus propios nombres de archivo, revisa el origen y el destino, y ejecuta el mismo comando con `--write` si quieres crear esa copia exacta. Cuando te lo pida la terminal, escribe `EXPORTAR`. No sobrescribe el original ni otro archivo, no envía el DOCX y no toca el tracker. No convierte PDF ni verifica los hechos de tu CV. Consulta la [referencia de exportación local](../../skills/career-copilot/references/base-cv-docx-export.md#español) para revisar los formatos admitidos y comprobar el resultado.
 
-Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Desde la carpeta del skill: `python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang es`. Usa el nombre de tu propio archivo. El reporte distingue lo que pudo extraer, posibles problemas de formato y lo que no pudo verificar. No sube el archivo, no pide vacante ni matriz y no da puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
+Usa la [revisión local de formato sin vacante](../../skills/career-copilot/references/requirement-matrix-and-cv-review.md#standalone-local-format-check) con un CV que autorices dentro de tu espacio privado. Desde la carpeta del skill: `python3.11 -B scripts/cv_format.py --workspace "$WORKSPACE" --cv cv-final.docx --lang es`. Usa el nombre de tu propio archivo. El reporte distingue lo que pudo extraer, posibles problemas de formato y lo que no pudo verificar. No sube el archivo, no pide vacante ni matriz y no da puntaje ni garantía ATS. Para comparar tu evidencia con una vacante concreta, usa la revisión con matriz por separado.
 
 ### Elige según el estado de tu CV
 
@@ -160,7 +168,7 @@ Con `v0.22.0` o posterior, usa la [revisión local de formato sin vacante](../..
 
 ### Opcional: elige dónde buscar vacantes
 
-Durante el onboarding, una vez que confirmes los puestos y los países o ciudades donde quieres buscar, pídele a Career Copilot que te sugiera fuentes. También puede tomar en cuenta las industrias, modalidades y empresas objetivo que decidas compartir. Este paso requiere una copia ejecutable que incluya el [descubrimiento de fuentes del Radar](../../skills/career-copilot/references/onboarding-radar-sources.md#español); no está disponible en `v0.23.0`.
+Durante el onboarding, una vez que confirmes los puestos y los países o ciudades donde quieres buscar, pídele a Career Copilot que te sugiera fuentes. También puede tomar en cuenta las industrias, modalidades y empresas objetivo que decidas compartir. Sigue los [pasos completos de Radar](#radar-paso-a-paso).
 
 1. **Revisa la búsqueda antes de ejecutarla.** Si tu asistente tiene búsqueda web pública, Career Copilot puede buscar bolsas de trabajo y páginas de carreras de empresas con tu permiso. No envía tu CV, nombre ni datos de contacto en las consultas. Si no hay búsqueda pública o no la autorizas, usa el catálogo local y los enlaces que tú aportes, o salta este paso.
 2. **Elige qué fuentes conservar.** Las bolsas de trabajo y páginas de carreras son enlaces **para que tú explores**. El Radar puede consultar automáticamente **tableros públicos verificados de Greenhouse o Lever** cuando le pidas una búsqueda. Que se sugiera una fuente no significa que haya una vacante adecuada para ti ni que seas elegible para postularte.
@@ -259,17 +267,19 @@ Para comprobar que guardaste tu primera STAR, revisa el conteo de historias **re
 
 **Por qué va aquí.** Con evidencia y STAR listas, los activos pueden ser coherentes entre sí y requerir menos reescritura para cada oportunidad.
 
-**Opcional: revisa una sección de tu perfil de LinkedIn en tu propia terminal.** Con `v0.23.0` o posterior, ejecuta la [revisión guiada](../../skills/career-copilot/references/linkedin-profile-review.md) desde la carpeta del skill:
+**Opcional: revisa una sección de tu perfil de LinkedIn en tu propia terminal.** Ejecuta la [revisión guiada](../../skills/career-copilot/references/linkedin-profile-review.md) desde la carpeta del skill:
 
 ```sh
-python3 -B scripts/linkedin_profile_review.py --section headline --lang es
+python3.11 -B scripts/linkedin_profile_review.py --section headline --lang es
 ```
 
 Usa `--section about` para «Acerca de» o `--section experience` para las viñetas de un solo puesto histórico. Ingresa sólo el texto que quieras revisar y elige redacción que hayas confirmado y que puedas compartir. Compárala con la sección actual y decide por separado si la conservas, aceptas el borrador o lo descartas. Aceptar muestra un bloque para copiar; no lo guarda ni lo publica. No inicia sesión, no extrae datos, no usa un modelo y no abre tu CV ni tu banco de historias. Evita datos confidenciales en la terminal.
 
+**Vista previa alternativa:** el [prototipo de titular](../../skills/career-copilot/references/linkedin-headline-review-prototype.md) compara una propuesta con el texto que ya autorizaste para uso público. Si falta evidencia, conserva el titular; nada se publica.
+
 ### 7.5 Descubrir, validar y evaluar vacantes
 
-- Empieza con una publicación oficial que hayas encontrado o una descripción que alguien te comparta. Si [guardaste fuentes durante el onboarding](#opcional-elige-dónde-buscar-vacantes), abre los enlaces manuales o pídele al [Radar que consulte los tableros automáticos que elegiste](../../skills/career-copilot/references/radar-search.md). El Radar no busca en cualquier bolsa de trabajo. Consulta la [referencia avanzada](QUICKSTART.md) para importaciones privadas.
+- Empieza con una publicación oficial que hayas encontrado o una descripción que alguien te comparta. Si [guardaste fuentes durante el onboarding](#opcional-elige-dónde-buscar-vacantes), abre los enlaces manuales o pídele al [Radar que consulte los tableros automáticos que elegiste](#radar-paso-a-paso). El Radar no busca en cualquier bolsa de trabajo. Consulta la [referencia avanzada](QUICKSTART.md) para importaciones privadas.
 - Revisar requisitos, elegibilidad, fecha, modalidad, contexto de la empresa y señales de ajuste contra los criterios definidos.
 - Evaluar fit con evidencia del perfil, señalando coincidencias, huecos, riesgos e información desconocida.
 - Descartar, aplazar o priorizar con justificación revisable; no transformar una recomendación en una aplicación automática.
@@ -297,6 +307,8 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 **Por qué va aquí.** Un registro estructurado evita duplicados, conserva el razonamiento de prioridad y hace visibles los seguimientos reales.
 
 ### 7.7 Investigar empresa, rol y personas relevantes
+
+**Para profundizar:** [Human Path e investigación de entrevistadores](../../skills/career-copilot/references/human-path-and-interviewer-research.md) separa hechos con fuente y fecha de hipótesis. Puedes [revisar una exportación privada de conexiones de LinkedIn](../../skills/career-copilot/references/linkedin-human-path-import.md) para una vacante específica; una coincidencia es una pista, no identidad verificada ni permiso para contactar.
 
 - Construir un brief de empresa y rol a partir de fuentes actuales y verificables.
 - Si corresponde, usar Human Path o investigación de entrevistadores para distinguir hechos, hipótesis, relación con el proceso y vigencia.
@@ -332,13 +344,15 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 
 > Ayúdame a decidir si me conviene postularme, pedir una introducción o esperar. Si recomiendas contacto, prepara un borrador y dime qué debo confirmar sobre el destinatario, canal y propósito. No envíes, no postules y no marques nada como enviado o aplicado.
 
-**Flujo local opcional: pedir una presentación a alguien que ya conoces (`v1.0.0` o posterior; ruta por terminal).** Parte de una oportunidad en tu tracker e identifica a una persona que tú ya conozcas. Aclara de dónde se conocen y por qué podría presentarte, y verifica su vínculo actual con la empresa. Puedes [previsualizar y registrar la petición en tu carpeta privada](../../skills/career-copilot/references/ally-introductions.md). Revisa el borrador y decide si lo apruebas. Sólo tú lo envías si decides hacerlo. Un «déjame ver» del aliado no es una presentación. Regístrala sólo cuando realmente los ponga en contacto y registra una respuesta sólo si contesta la persona presentada. Retoma la misma carpeta para comprobar lo guardado. Si no tienes un aliado adecuado o no hay respuesta, sigue por la vía directa; no hay insistencia automática ni cambio de etapa en el tracker.
+**Flujo local opcional: pedir una presentación a alguien que ya conoces (ruta por terminal).** Parte de una oportunidad en tu tracker e identifica a una persona que tú ya conozcas. Aclara de dónde se conocen y por qué podría presentarte, y verifica su vínculo actual con la empresa. Puedes [previsualizar y registrar la petición en tu carpeta privada](../../skills/career-copilot/references/ally-introductions.md). Revisa el borrador y decide si lo apruebas. Sólo tú lo envías si decides hacerlo. Un «déjame ver» del aliado no es una presentación. Regístrala sólo cuando realmente los ponga en contacto y registra una respuesta sólo si contesta la persona presentada. Retoma la misma carpeta para comprobar lo guardado. Si no tienes un aliado adecuado o no hay respuesta, sigue por la vía directa; no hay insistencia automática ni cambio de etapa en el tracker.
 
 > Para esta oportunidad de mi tracker, ya conozco a <aliado> y puedo explicar el vínculo. Usa sólo la evidencia vigente de Human Path que te dé. Muéstrame un borrador privado para pedir una presentación, no un referido. No envíes nada, no compartas mi CV ni guardes un registro sin pedirme aprobación por separado.
 
 **Por qué va aquí.** La acción externa debe ser la consecuencia de una decisión informada, no el siguiente paso automático de generar un borrador.
 
 ### 7.10 Preparar entrevistas y reuniones
+
+**Empieza por la ficha de entrevista:** [registrar la entrevista](../../skills/career-copilot/references/guided-interview-intake.md) separa empresa, etapa, fuente, logística y preguntas abiertas. Si te asignaron un caso, presentación o assessment, prepara un [brief de evaluación](../../skills/career-copilot/references/assessment-prep.md) con instrucciones, entregables y evidencia confirmada. No inventes fechas ni hagas pasar el brief por un envío.
 
 - Conectar el brief de la oportunidad con las historias STAR previamente confirmadas.
 - Preparar respuestas, preguntas, evidencia relevante, hipótesis por validar y una estrategia de conversación sin memorizar afirmaciones inventadas.
@@ -350,10 +364,10 @@ Una recomendación de encaje no cambia el estado del proceso. Por ejemplo, prepa
 
 **Por qué va después de una oportunidad concreta.** Las historias ya existen; ahora se seleccionan y adaptan al contexto real, lo que reduce el tiempo de preparación cuando se confirma una entrevista.
 
-**Opcional: ensaya una pregunta conductual en tu propia terminal (experimental).** No requiere un agente, modelo, vacante ni espacio de trabajo. Con `v0.23.0` o posterior, ejecuta esto desde la raíz del repositorio:
+**Opcional: ensaya una pregunta conductual en tu propia terminal (experimental).** No requiere un agente, modelo, vacante ni espacio de trabajo. Desde la carpeta del skill:
 
 ```sh
-python3 -B skills/career-copilot/scripts/interview_rehearsal.py --lang es
+python3.11 -B scripts/interview_rehearsal.py --lang es
 ```
 
 Marca fragmentos por número o cópialos de tu respuesta; presiona Enter para dejar un criterio sin marcar. Recibirás una repregunta y, tras el segundo intento, una comparación de las citas. Sirve para revisar tu propia respuesta, no para calificarte ni verificar lo que afirmas. Consulta la [referencia del simulacro local](../../skills/career-copilot/references/interview-rehearsal-prototype.md) para conocer sus límites. Úsalo antes de la entrevista, no durante, y evita datos confidenciales en la terminal.
@@ -368,7 +382,7 @@ Marca fragmentos por número o cópialos de tu respuesta; presiona Enter para de
 
 > Ayúdame a revisar lo que pasó en <entrevista o reunión>. Separa hechos, impresiones, compromisos expresos y preguntas abiertas. Propón un aprendizaje y, si corresponde, un borrador de seguimiento. No cambies el tracker ni envíes nada.
 
-**Opcional (`v1.0.0` o posterior): [guardar un pendiente STAR](../../skills/career-copilot/references/debrief-star.md).** Si te hicieron una pregunta para la que no tenías un ejemplo defendible, elige esa pregunta y aprueba el registro privado. Al retomarlo, puedes enlazar una historia confirmada, preparar y confirmar otra por separado, o cerrarlo sin historia. Guardar el pendiente no agrega nada al banco. Usa la terminal privada; no cambia el tracker ni el CV.
+**Opcional: [guardar un pendiente STAR](../../skills/career-copilot/references/debrief-star.md).** Si te hicieron una pregunta para la que no tenías un ejemplo defendible, elige esa pregunta y aprueba el registro privado. Al retomarlo, puedes enlazar una historia confirmada, preparar y confirmar otra por separado, o cerrarlo sin historia. Guardar el pendiente no agrega nada al banco. Usa la terminal privada; no cambia el tracker ni el CV.
 
 **Por qué cierra el ciclo.** Los aprendizajes vuelven a fortalecer la base profesional y hacen que el siguiente ciclo de búsqueda sea más preciso.
 
@@ -379,15 +393,50 @@ Marca fragmentos por número o cópialos de tu respuesta; presiona Enter para de
 Usa la ficha de decisión cuando tengas una oferta y quieras revisar más que el sueldo base. Separa lo que confirmó la empresa, lo que sigue abierto y lo que te importa a ti. Un dato sin verificar no equivale a cero ni a un «no». La ficha te ayuda a revisar; no puntúa ni elige una oferta.
 
 1. Conserva una copia del registro en tu carpeta privada. Anota la fuente y la fecha de la oferta; revisa el alcance del rol, el responsable directo y el equipo, aprendizaje y trayectoria, modalidad, condiciones de contratación, compensación y prestaciones, y riesgos. Por ejemplo: «Dos días en oficina» puede estar confirmado aunque falte saber cuánto viajarías. «Necesito que los viajes sean previsibles» es tu prioridad, no una condición de la oferta.
-2. Si tu copia incluye la [ficha de decisión](../../skills/career-copilot/references/offers-and-negotiation.md#read-only-offer-decision-card), prueba este comando desde la carpeta del skill. Si no tienes `python3.11`, usa `python3` sólo si `python3 --version` muestra 3.11 o posterior. El comando usa un registro ficticio; para revisar el tuyo, sustituye la ruta del ejemplo por la de tu archivo JSON privado. Esta vista no está en la descarga `v0.25.0`.
+2. Prueba la ficha desde la carpeta del skill. El comando usa un registro ficticio; para revisar el tuyo, sustituye la ruta del ejemplo por la de tu archivo JSON privado.
 
    ```sh
-   python3.11 scripts/pipeline.py --offer-negotiation examples/synthetic/offer-decision.json --offer-decision es
+   python3.11 -B scripts/pipeline.py --offer-negotiation examples/synthetic/offer-decision.json --offer-decision es
    ```
 
 3. Verifica que la ficha muestre lo confirmado, las incógnitas, tus prioridades y las preguntas que anotaste. Si la fecha de inicio o quién controla el presupuesto cambiarían tu decisión, escribe una pregunta concreta. Cuando confirmes la respuesta, actualiza tú el registro privado y vuelve a generar la ficha. Si el comando rechaza el archivo, revisa la ruta y el formato JSON o usa la opción manual. El comando sólo lee el archivo indicado y muestra la ficha en tu terminal: sin cuenta, modelo, guardado de ficha, cambio al tracker ni acción externa. Evita mostrar la salida en terminales o chats compartidos.
 
 **Sin el comando:** En una nota privada, escribe una línea por tema: «Confirmado o pendiente / mi prioridad / qué cambiaría mi decisión / qué quiero preguntar». Usa la nota para decidir qué aclarar o conversar. Career Copilot no envía la pregunta ni acepta, rechaza o firma la oferta por ti.
+
+## Radar paso a paso
+
+Usa Radar cuando ya sepas qué puestos o ubicaciones te interesan. Puede leer tableros públicos seleccionados; no es una búsqueda general en internet ni un servicio de postulación automática.
+
+1. **Elige fuentes.** Confirma puestos y ubicaciones en el onboarding y revisa las sugerencias: sugerir un tablero no significa que esté verificado. Conserva enlaces de portales o sitios de empresas para consultar manualmente. Para lectura automática, confirma el identificador del tablero público de Greenhouse o del sitio de Lever y su URL exacta. Guardar fuentes guarda la lista, no crea un horario.
+2. **Previsualiza el alcance.** Desde la carpeta del skill instalado, prueba este ejemplo ficticio, sin cuenta ni lectura en vivo:
+
+   ```sh
+   python3.11 -B scripts/radar_search.py < examples/synthetic/radar-search-config.json
+   ```
+
+   Busca `status: planned`, dos destinos ficticios y cero intentos de GET. No hagas una búsqueda real con esos datos ficticios. Para tus fuentes, verifica primero los destinos exactos. Si guardaste fuentes, usa `python3.11 -B scripts/radar_search.py --workspace "$WORKSPACE"` para ver sus destinos. Añade `--fetch` sólo después de aprobarlos; la lectura real se limita a un GET sin credenciales por feed público de Greenhouse o Lever con identificador confirmado. No abre portales arbitrarios ni páginas que requieren sesión, ni envía tu CV. Revisa la publicación original y la fecha: un resultado vacío o fallido no significa que la vacante cerró.
+3. **Pasa un resultado al tracker.** Verifica la publicación manualmente si hace falta. Elige qué resultado guardar y previsualiza el registro o la promoción de su observación en el **mismo** `tracker.csv` privado. Revisa fila, evidencia y cambios. En terminal, `radar_tracker.py record` previsualiza una observación; `record-batch`, un lote. Si tienes un resultado nuevo, usa el [ejemplo de guardado y lectura](RADAR.md#4-previsualizar-aplicar-y-leer-de-vuelta-en-el-único-tracker) con los mismos datos en ambas operaciones. Aplica sólo el plan actual aprobado con `--apply-sha256` y reabre la fila por su ID estable. Un resultado de Radar no es una fila guardada; comprobar que la vacante existe no es postularte. Usa las vistas de potenciales, verificadas o en proceso de ese mismo CSV, no un segundo tracker.
+4. **Repite a demanda o programa por separado.** Un horario necesita zona horaria, horas, fuentes, permiso de lectura real y un lanzador habilitado por separado. Consulta el estado y el reporte para saber qué se ejecutó. Pausa el horario y desactiva el lanzador si ya no lo quieres. No escribe en el tracker automáticamente.
+
+**¿No hay un feed compatible?** Pega la publicación o [revisa una exportación privada de vacantes](../../skills/career-copilot/references/acquisition-and-actions.es.md) como insumo aparte. La [selección de proveedor](../../skills/career-copilot/references/provider-selection.md) recomienda una ruta; no consulta nada por sí sola. Sigue con la misma evaluación y aprobación del tracker. Consulta la [referencia de Radar para terminal](RADAR.md) para ver las recetas exactas de fuentes, tracker y programación.
+
+## Opera tu búsqueda semana a semana
+
+- **Revisa el tracker.** Desde la carpeta del skill, ejecuta `python3.11 -B scripts/pipeline.py --review-tracker "$WORKSPACE/tracker.csv" --as-of 2026-12-25`, sustituyendo la fecha de ejemplo. En la [revisión de seguimientos](../../skills/career-copilot/references/tracker-schema.md#read-only-follow-up-review), de sólo lectura, busca `follow_up_overdue` y fechas ausentes o inválidas. Una acción vencida no significa que nadie te respondió. Elige una acción y fecha después de revisar la fila exacta; el comando no guarda ni envía nada. Un borrador no es un intento.
+- **Mantén tus empresas objetivo.** [Guarda un registro privado](../../skills/career-copilot/references/target-companies.md) con tu preferencia, la fuente y fecha de la evidencia de empresa, y por separado cualquier evidencia de contactos. Revisa vigencia de empresa y contactos; archiva lo que ya no aplique sin borrar el historial. Esto no autoriza contactar.
+- **Revisa una semana.** Usa la [revisión semanal](../../skills/career-copilot/references/weekly-campaign.md) con el tracker, el registro de empresas y un registro de actividad separado. Distingue borradores, intentos y resultados confirmados; anota una referencia para los resultados. Revisa qué vence, qué sigue en espera y un ajuste que valga la pena probar. Si no usas el registro, anota las mismas categorías en una nota privada: eso no crea registros en el producto.
+- **Cierra con hechos, no supuestos.** En el [cierre factual](../../skills/career-copilot/references/factual-close.md), registra por separado oferta recibida, aceptación, inicio previsto o ingreso efectivo, con el ID exacto y la fecha. Previsualiza, aprueba y reabre el historial; agrega una revisión para corregir. No cambia el tracker ni cierra otras oportunidades. Los [eventos confirmados](../../skills/career-copilot/references/confirmed-events.md) son un historial separado. El [reporte experimental de conversiones](../../skills/career-copilot/references/conversion-report.md) necesita un grupo de entrada y periodo revisados; si falta evidencia puede omitir una tasa en vez de contar un fracaso.
+
+## Qué más puedes hacer en Career Copilot
+
+- **Usa distintas vistas del banco de historias.** Elige [evaluación, entrevista o CV](../../skills/career-copilot/references/story-bank-and-career-direction.md) para revisar historias confirmadas pertinentes a tu tarea. Una vista no convierte un borrador en un hecho ni autoriza compartirlo.
+- **Contrasta la compensación con tu política.** Si tú decides definirla, [compara las condiciones confirmadas con tu política](../../skills/career-copilot/references/compensation-policy.md). Distingue periodicidad, moneda y componentes desconocidos; no trates lo desconocido como cero ni como un descarte automático. Omite la política si no te sirve.
+- **Retoma contactos selectivamente.** Para alguien que ya conoces, arma una [ficha de relación](../../skills/career-copilot/references/relationships-and-debriefs.md) con motivo, pregunta y posible siguiente paso. Tú decides si contactas y registras sólo lo que sucedió. No es una lista para contactar automáticamente.
+- **Audita las sugerencias de portales.** Ejecuta `python3.11 -B scripts/onboarding.py --workspace "$WORKSPACE" catalog-audit --as-of 2026-12-25`, sustituyendo la fecha de ejemplo, para [revisar la antigüedad de la evidencia registrada](../../skills/career-copilot/references/portal-catalog.es.md). No visita URLs ni prueba cobertura actual; verifica la fuente antes de elegirla.
+- **Revisa un snapshot de Hunter.** Prepara un [diagnóstico o paquete de decisión](../../skills/career-copilot/references/hunter-process-review.md) con una exportación privada elegida y su mapeo de campos, no con una hoja en vivo. Revisa el resultado sin reemplazar tu tracker operativo.
+- **Prueba sin datos privados.** Sigue la [demo ficticia](DEMO.md) o el [piloto de Gmail sin red](../../skills/career-copilot/references/gmail-inbox-pilot.md). Son recorridos simulados, no pruebas de acceso a cuentas reales. Consulta los [ejemplos de uso](WORKFLOWS.md) para ver comandos y resultados esperados.
+
+- **Si necesitas conservar un plan inicial:** confirma prioridades y próximas acciones antes de guardar tu [plan de búsqueda retomable](../../skills/career-copilot/references/role-exploration.md). Vuelve a consultarlo en la misma carpeta; un plan no programa Radar ni hace postulaciones.
 
 ## 8. Revisar, aprobar y ejecutar sólo cuando corresponda
 
@@ -409,7 +458,11 @@ Si tú haces la acción, confírmala después por separado antes de pedir que se
 
 ---
 
+Tras una escritura aprobada con un adaptador, reabre la nota o tarjeta exacta, lee las celdas planeadas o consulta el estado del mensaje previsto. Si no puedes leer el destino o no coincide con lo aprobado, reporta la acción como no verificada; no la repitas a ciegas. Esto aplica a escrituras de adaptadores, no sólo al tracker.
+
 ## 9. Mantener, actualizar y pedir ayuda
+
+**Si se rechaza un comando:** conserva `draft_only` para lecturas y vistas previas; no cambies las reglas del host para saltarte el bloqueo. Si la ruta es inválida, corrige la ubicación: privada, fuera de Git y de la instalación, sin enlaces simbólicos. Si falta la aprobación o quedó obsoleta, vuelve a generar el plan, revisa el destino exacto y autoriza de nuevo; no reintentes con el plan anterior. Si pudo haberse escrito algo, consulta el ID, la ruta o las celdas exactas antes de repetir. Verifica la integridad del paquete según tu ruta de instalación (por ejemplo, compara el ZIP descargado de Codex con `SHA256SUMS`). Un paquete verificado no prueba que todas las acciones funcionen por chat nativo.
 
 **Propósito.** Conservar la instalación y el conocimiento privado en condiciones seguras conforme cambia la búsqueda o el host.
 
@@ -431,13 +484,17 @@ Para actualizar, vuelve a la guía de tu host y distingue **la instalación** de
 
 ## 10. Configura integraciones sólo cuando las necesites
 
+**Bitácora privada de acciones:** las aplicaciones avanzadas que usan la auditoría de adaptadores registran `audit/external-actions.jsonl` en la carpeta privada. No es un registro de cada lectura ni vista previa. Revísala localmente por operación, fecha e ID; un intento no es un resultado verificado. Puede contener referencias privadas: no la adjuntes a reportes públicos. Si la archivas, detén antes las operaciones de adaptadores, conserva la copia en un respaldo privado y no borres el workspace ni la confundas con los registros de evidencia de cada flujo.
+
 Puedes terminar el recorrido principal sin habilitar ninguna. Elige una únicamente si ya reconoces el problema que te resolvería y está disponible en tu host.
 
 **Para Gmail o Google Sheets:** sigue la [instalación y autenticación de `gws`](https://github.com/googleworkspace/cli#authentication). La guía de la CLI distingue la preparación interactiva con `gcloud` de la configuración manual de OAuth. Abre tú la autorización en el navegador, elige la cuenta correcta y revisa los permisos solicitados: para las primeras pruebas usa sólo el servicio que necesitas y, donde se ofrezca, permisos de lectura. No entregues credenciales, códigos ni tokens al chat, ni hace falta cambiar `draft_only` para comprobar una lectura. Si tu cuenta no permite ese acceso o tu host no puede ejecutar el adaptador local, sigue la alternativa manual.
 
 ### 10.1 Conectar Gmail — opcional
 
-**Bandeja opcional por reglas (`v1.0.0` o posterior).** En la [guía del lector dedicado](../../skills/career-copilot/references/gmail-inbox.md), prueba `plan` con reglas ficticias antes de autorizar una cuenta. Para una lectura real usa su OAuth separado y de sólo lectura desde una terminal privada, no la autorización del adaptador anterior que se describe abajo. Verifica la cuenta y el rango, lee primero los encabezados y sólo extrae texto elegible si lo pides. Revisa sin red las alertas o una entrevista agendada y confirmada. Puedes aprobar cambios seleccionados en el CSV local sin modificar Gmail.
+**Avanzado:** `gmail-triage` puede guardar una referencia privada de un mensaje elegido. `gmail-reconcile` sólo calcula un plan con esa evidencia y un snapshot validado; no modifica el correo ni la hoja. Ambos son distintos del lector de solo lectura por reglas; consulta [adaptadores](ADAPTERS.md).
+
+**Bandeja opcional por reglas.** En la [guía del lector dedicado](../../skills/career-copilot/references/gmail-inbox.md), prueba `plan` con reglas ficticias antes de autorizar una cuenta. Para una lectura real usa su OAuth separado y de sólo lectura desde una terminal privada, no la autorización del adaptador anterior que se describe abajo. Verifica la cuenta y el rango, lee primero los encabezados y sólo extrae texto elegible si lo pides. Revisa sin red las alertas o una entrevista agendada y confirmada. Puedes aprobar cambios seleccionados en el CSV local sin modificar Gmail.
 
 **Propósito.** Recuperar contexto útil de correos relacionados con tu búsqueda sin convertir tu bandeja en una fuente de acciones automáticas.
 
@@ -490,6 +547,8 @@ Si prefieres usar Terminal, la [sección de Gmail](ADAPTERS.md#gmail) documenta 
 
 ### 10.2 Conectar Obsidian — opcional
 
+Usa una carpeta real para el vault y un destino Markdown relativo dentro de ella. Mantén ambos fuera de Git y evita enlaces simbólicos en las rutas. La vista previa no indica si el destino será reemplazado: abre ese destino por separado y respalda una nota existente antes de aprobar su reemplazo. El adaptador opcional de Kanban proyecta una tarjeta revisada en una columna explícita; revisa la tarjeta exacta y reabre el board tras aprobar la escritura por separado.
+
 **Propósito.** Mantener investigación, decisiones, briefs y aprendizajes en notas privadas y navegables cuando Obsidian ya forma parte de tu forma de trabajar.
 
 #### Cuándo vale la pena conectarlo
@@ -537,6 +596,8 @@ No se inicia sesión en Obsidian para este flujo: el adaptador usa rutas y un ar
 ---
 
 ### 10.3 Conectar Google Sheets — opcional
+
+Para un rango exacto, `sheets-update` puede previsualizar una actualización directa. Para localizar un registro y previsualizar la conciliación, usa `sheets-reconcile` antes de considerar `sheets-reconcile-apply`. Tras una escritura aprobada, confirma la hoja, la fila y las celdas exactas con una lectura posterior; estas rutas también cotejan los valores devueltos. Si algo no coincide o se interrumpe un lote, inspecciona las celdas reales antes de volver a planear. Un fallo de verificación no significa que la escritura se haya revertido.
 
 **Propósito.** Usar una hoja de cálculo u otro registro compatible cuando necesitas una vista tabular de oportunidades, etapas y próximos pasos.
 

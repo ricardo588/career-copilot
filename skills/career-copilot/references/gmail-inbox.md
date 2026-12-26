@@ -1,4 +1,4 @@
-# Optional Gmail inbox / Bandeja Gmail opcional (v1 candidate)
+# Optional Gmail inbox / Bandeja Gmail opcional
 
 **EN:** This candidate inbox reads Gmail without changing it, separate from the [offline pilot](gmail-inbox-pilot.md) and the legacy exact-message Gmail adapter. It checks one chosen account, an inbox-only date window and sender/subject rules. Preview and approved application use only your local CSV and do not contact Google. No sending, drafts, labels, mark-read, scheduling, links, or attachment reads. Do not run mail reads in a recorded chat or a shared shell.
 
