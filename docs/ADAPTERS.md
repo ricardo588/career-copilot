@@ -121,7 +121,7 @@ The adapter reads the same range back and fails if values differ.
 
 ## Gmail
 
-For the optional **v1 candidate rule-based inbox**, use the separate [dedicated Gmail reader and offline tracker workflow](../skills/career-copilot/references/gmail-inbox.md). Gmail access is read-only. A separate approval can write selected records to a local CSV, without enabling any Gmail mutation below.
+For the optional **rule-based inbox**, use the separate [dedicated Gmail reader and offline tracker workflow](../skills/career-copilot/references/gmail-inbox.md). Gmail access is read-only. A separate approval can write selected records to a local CSV, without enabling any Gmail mutation below.
 
 Search and read:
 

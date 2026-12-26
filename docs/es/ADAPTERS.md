@@ -122,7 +122,7 @@ El adaptador lee de vuelta el mismo rango y falla si los valores difieren.
 
 ## Gmail
 
-Para la **bandeja por reglas de la candidata a v1**, usa el [lector dedicado y flujo local sin red](../../skills/career-copilot/references/gmail-inbox.md). Gmail siempre es de solo lectura. Una aprobación separada permite escribir cambios seleccionados en el CSV local, sin habilitar escrituras en Gmail.
+Para la **bandeja por reglas**, usa el [lector dedicado y flujo local sin red](../../skills/career-copilot/references/gmail-inbox.md). Gmail siempre es de solo lectura. Una aprobación separada permite escribir cambios seleccionados en el CSV local, sin habilitar escrituras en Gmail.
 
 Buscar y leer:
 

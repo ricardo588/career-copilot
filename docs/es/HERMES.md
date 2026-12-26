@@ -41,10 +41,11 @@ Continúa sólo si el último comando muestra Python 3.11 o superior. Si no lo m
 
 ## Instala una release fijada
 
-Clona la versión etiquetada que quieras usar. El ejemplo usa `v1.0.0`. Usa esta ruta para un perfil nuevo, no para reemplazar uno existente.
+Abre la [última versión estable](https://github.com/ricardo588/career-copilot/releases/latest) y copia el nombre exacto del tag a `CC_TAG` en tu terminal. Usa esta ruta para un perfil nuevo, no para reemplazar uno existente.
 
 ```bash
-git clone --depth 1 --branch v1.0.0 \
+: "${CC_TAG:?Asigna a CC_TAG el tag revisado}"
+git clone --depth 1 --branch "$CC_TAG" \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot"
 
 hermes profile install "$HOME/src/career-copilot" \
@@ -68,7 +69,7 @@ WORKSPACE="$HOME/Documents/CareerCopilot"
 "$CC_PYTHON" "$SKILL_DIR/scripts/bootstrap_workspace.py" --workspace "$WORKSPACE"
 ```
 
-Para un CV nuevo en Markdown o texto, sigue la [ruta corta del primer CV](../../skills/career-copilot/references/first-use-quick-route.md#español) antes de `start`: revisa la vista previa, guarda un hecho pendiente y confírmalo por separado. Para el onboarding manual o la ruta completa de PDF/DOCX, ejecuta en cambio `"$CC_PYTHON" "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start`.
+Para un CV nuevo en Markdown o texto, sigue la [ruta corta del primer CV](FIRST-CV.md) antes de `start`: revisa la vista previa, guarda un hecho pendiente y confírmalo por separado. Para el onboarding manual o la ruta completa de PDF/DOCX, ejecuta en cambio `"$CC_PYTHON" "$SKILL_DIR/scripts/onboarding.py" --workspace "$WORKSPACE" start`.
 
 Una vez que hayas configurado el proveedor de modelos en este perfil, abre el chat:
 
@@ -96,10 +97,11 @@ Para que el informe muestre el CV base como revisado, añade `--confirm-reviewed
 
 Si instalaste desde un clon local como arriba, `hermes profile update` lee **esa misma carpeta**; no descarga la siguiente versión. Antes de actualizar, [crea y verifica un respaldo de tu carpeta privada](../../skills/career-copilot/references/encrypted-backups.md) y guarda la clave de recuperación por separado. Respalda aparte cualquier CV que esté fuera de la carpeta privada: una referencia no es una copia.
 
-**1. Prueba la versión revisada por separado.** Este ejemplo actualiza de `v0.25.0` a `v1.0.0`. Sustituye el tag por el que tú revisaste.
+**1. Prueba la versión revisada por separado.** Verifica que `CC_TAG` sea el tag nuevo que revisaste en GitHub.
 
 ```bash
-git clone --depth 1 --branch v1.0.0 \
+: "${CC_TAG:?Asigna a CC_TAG el tag revisado}"
+git clone --depth 1 --branch "$CC_TAG" \
   https://github.com/ricardo588/career-copilot.git "$HOME/src/career-copilot-test"
 hermes profile install "$HOME/src/career-copilot-test" \
   --name career-copilot-upgrade-test
@@ -108,17 +110,17 @@ hermes -p career-copilot-upgrade-test skills list
 
 Verifica que `career-copilot` esté habilitado. Para probarlo, usa otra carpeta con datos ficticios; no apuntes el perfil de prueba a tu carpeta privada real.
 
-**2. Actualiza el perfil original.** Usa estos pasos sólo si `hermes profile info my-career-copilot` indica que se instaló desde el clon local de abajo. Anota el tag instalado. Primero ejecuta `git -C "$HOME/src/career-copilot" status --short`. Si hay cambios locales, detente antes de cambiar de tag.
+**2. Actualiza el perfil original.** Usa estos pasos sólo si `hermes profile info my-career-copilot` indica que se instaló desde el clon local de abajo. Anota el tag instalado y asígnalo a `CC_PREVIOUS_TAG` antes de cambiar la copia local. Primero ejecuta `git -C "$HOME/src/career-copilot" status --short`. Si hay cambios locales, detente antes de cambiar de tag.
 
 ```bash
-git -C "$HOME/src/career-copilot" fetch --depth 1 origin tag v1.0.0
-git -C "$HOME/src/career-copilot" switch --detach v1.0.0
+git -C "$HOME/src/career-copilot" fetch --depth 1 origin tag "$CC_TAG"
+git -C "$HOME/src/career-copilot" switch --detach "$CC_TAG"
 hermes profile update my-career-copilot
 hermes profile info my-career-copilot
 hermes -p my-career-copilot skills list
 ```
 
-Confirma sólo si el aviso muestra el perfil y la fuente esperados. No uses `--force-config`. Verifica la versión y retoma el trabajo desde la misma carpeta. Si cancelas en el aviso, el perfil instalado no cambia, pero el clon sigue apuntando al tag nuevo. Si hay una interrupción después de confirmar, comprueba la versión instalada y el skill antes de continuar; no hay garantía de reversión automática. Para reinstalar el software anterior de este ejemplo, ejecuta `git -C "$HOME/src/career-copilot" switch --detach v0.25.0` y repite los últimos tres comandos de arriba. Esto revierte el paquete instalado, no tus datos.
+Confirma sólo si el aviso muestra el perfil y la fuente esperados. No uses `--force-config`. Verifica la versión y retoma el trabajo desde la misma carpeta. Si cancelas en el aviso, el perfil instalado no cambia, pero el clon sigue apuntando al tag nuevo. Si hay una interrupción después de confirmar, comprueba la versión instalada y el skill antes de continuar; no hay garantía de reversión automática. Para reinstalar el software anterior de este ejemplo, ejecuta `git -C "$HOME/src/career-copilot" switch --detach "$CC_PREVIOUS_TAG"` y repite los últimos tres comandos de arriba. Esto revierte el paquete instalado, no tus datos.
 
 **3. Recupera los datos sólo si hace falta.** Restaura primero en una carpeta nueva y comprueba el resultado. El punto de control restaurado puede seguir apuntando a las rutas originales de documentos como el CV. Para retomarlo en la ruta original después de una pérdida, restaura ahí sólo si la ruta no existe o está vacía; conserva cualquier carpeta existente como copia aparte. No sobrescribas ni borres tu única copia. Consulta la guía de respaldo.
 
