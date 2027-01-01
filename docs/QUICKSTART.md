@@ -8,7 +8,7 @@ For your first real search, follow the [step-by-step user guide](USER-GUIDE.md).
 
 ## Install
 
-See the [Hermes guide](HERMES.md) or [choose another host](INSTALL.md).
+Start with the [default installation prompt](INSTALL.md#default-install-with-a-prompt), or choose an [alternative method](INSTALL.md#alternative-installation-methods).
 
 ## Initialize private state
 

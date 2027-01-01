@@ -14,13 +14,13 @@ Use it to organize your experience, compare jobs with your criteria, and prepare
 
 ## 2. Choose your host
 
-The host is the assistant you use to run Career Copilot. Open the [installation selector](INSTALL.md) and choose **one** route. If you want a dedicated profile and don't already have a host, start with Hermes Agent. If you already use Claude Code, OpenClaw, or Codex, follow its own guide. The [host support reference](AGENT-HOSTS.md) distinguishes verified installation from feature parity. ChatGPT is guidance-only: it does not install the skill or access your local workspace.
+The host is the agent environment where you use Career Copilot. If your agent can install skills, start with the [default installation prompt](INSTALL.md#default-install-with-a-prompt). Otherwise, choose **one** [alternative method](INSTALL.md#alternative-installation-methods). Hermes Agent is an option if you want a dedicated profile. The [host support reference](AGENT-HOSTS.md) distinguishes verified installation from feature parity. ChatGPT outside Codex is guidance-only: it does not install the skill or access your local workspace.
 
 ## 3. Install and check that it loaded
 
 The host [capability contract](../contracts/host-capabilities.json) lists what is verified, preview, or guidance-only. For terminal commands below, open the installed `skills/career-copilot` folder and run `python3.11 --version`. Replace `python3.11` consistently with another executable only after verifying it is Python 3.11 or later. Set `WORKSPACE` to the private folder chosen in section 4 before using a command that needs it.
 
-Follow your host's guide. Check that the host recognizes `career-copilot` before sharing personal information. If it doesn't appear, check that you're in the intended session or profile and follow the [troubleshooting guide](TROUBLESHOOTING.md) or your host's own verification steps. Once it appears, return here. Don't mix commands across hosts.
+Whether you used the prompt or a manual method, check that the host recognizes `career-copilot` at the expected revision before sharing personal information. If it doesn't appear, check that you're in the intended session or profile and follow the [troubleshooting guide](TROUBLESHOOTING.md) or your host's own verification steps. Once verified, return here. Don't mix commands across hosts.
 
 ## 4. Set up your private workspace
 

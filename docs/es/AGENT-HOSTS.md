@@ -6,7 +6,7 @@ Career Copilot es local-first. Su núcleo portable canónico es `skills/career-c
 
 ## Rutas de instalación soportadas
 
-Usa la guía específica del host, no un comando genérico de marketplace:
+Empieza con el [prompt de instalación por defecto](INSTALL.md#método-por-defecto-instala-con-un-prompt) si tu agente puede instalar skills. El prompt es una solicitud, no evidencia de que un host nuevo sea compatible. Para instalar manualmente, consulta las alternativas por host en la tabla; sus comandos no son intercambiables.
 
 | Host | Clasificación | Ruta de instalación | Guía |
 |---|---|---|---|
