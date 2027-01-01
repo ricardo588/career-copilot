@@ -41,13 +41,13 @@ Te mandan una vacante que sí te interesa. Al leerla, recuerdas un proyecto que 
 
 ## 2. Elige tu host
 
-El host es el asistente desde el que usarás Career Copilot. Abre el [selector de instalación](INSTALL.md) y elige **una sola ruta**. Si no tienes un host y quieres un perfil dedicado, empieza por Hermes Agent; si ya usas Claude Code, OpenClaw o Codex, sigue su guía. [Compara las rutas y sus límites](AGENT-HOSTS.md) si necesitas saber qué se comprobó en cada host. ChatGPT es sólo una guía conversacional: no instala el skill ni accede a tu carpeta local.
+El host es el entorno de agentes donde usarás Career Copilot. Si tu agente puede instalar skills, empieza con el [prompt de instalación por defecto](INSTALL.md#método-por-defecto-instala-con-un-prompt). Si no, elige **un solo** [método alternativo](INSTALL.md#métodos-alternativos-de-instalación). Hermes Agent es una opción si quieres un perfil dedicado. [Compara las rutas y sus límites](AGENT-HOSTS.md) si necesitas saber qué se comprobó en cada host. ChatGPT fuera de Codex es sólo una guía conversacional: no instala el skill ni accede a tu carpeta local.
 
 ## 3. Instala y comprueba que se cargó
 
 El [contrato de capacidades por host](../../contracts/host-capabilities.json) distingue rutas verificadas, vistas previas y sólo orientación. Para los comandos, abre la carpeta instalada `skills/career-copilot` y ejecuta `python3.11 --version`. Si usas otro ejecutable, verifica que sea Python 3.11 o posterior y sustitúyelo de forma consistente. Para comandos que lo requieran, asigna a `WORKSPACE` la ruta de la carpeta privada de la sección 4.
 
-Sigue los comandos de la guía de tu host, no los de otro. Comprueba que el host reconoce `career-copilot` antes de dar acceso a información personal. Si no lo detecta, abre una sesión en el perfil correcto y sigue la [solución de problemas](TROUBLESHOOTING.md) o la verificación de tu propia guía de host. Cuando esté listo, continúa aquí.
+Ya sea con el prompt o con un método manual, comprueba que el host reconoce `career-copilot` en la revisión esperada antes de dar acceso a información personal. Si no lo detecta, abre una sesión en el perfil correcto y sigue la [solución de problemas](TROUBLESHOOTING.md) o la verificación de tu propia guía de host. Una vez verificado, continúa aquí. No mezcles comandos de distintos hosts.
 
 ## 4. Prepara tu carpeta privada
 

@@ -6,7 +6,7 @@ Career Copilot is local-first. Its canonical portable core is `skills/career-cop
 
 ## Supported installation paths
 
-Use the host-specific guide, not a generic marketplace command:
+Start with the [default installation prompt](INSTALL.md#default-install-with-a-prompt) if your agent can install skills. The prompt is a request, not evidence of support on a new host. For manual setup, the table below links the host-specific alternatives; their commands are not interchangeable.
 
 | Host | Classification | Install path | Guide |
 |---|---|---|---|

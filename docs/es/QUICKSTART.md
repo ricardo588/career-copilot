@@ -8,7 +8,7 @@ Para iniciar una búsqueda real, usa la [guía paso a paso](USER-GUIDE.md). Aqu�
 
 ## Instala
 
-Consulta la [guía de Hermes](HERMES.md) o el [selector de host](INSTALL.md).
+Empieza con el [prompt de instalación por defecto](INSTALL.md#método-por-defecto-instala-con-un-prompt) o elige un [método alternativo](INSTALL.md#métodos-alternativos-de-instalación).
 
 ## Inicializa el estado privado
 
